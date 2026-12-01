@@ -22,6 +22,14 @@ class Department extends Model
         'is_active' => 'boolean',
     ];
 
+    public const ADMINISTRATOR_CODE = 'Administrator';
+
+    /** Department lists always show Administrator first, then the rest by code. */
+    public function scopeOrdered($query)
+    {
+        return $query->orderByRaw('CASE WHEN code = ? THEN 0 ELSE 1 END', [self::ADMINISTRATOR_CODE])->orderBy('code');
+    }
+
     public function users()
     {
         return $this->hasMany(User::class);

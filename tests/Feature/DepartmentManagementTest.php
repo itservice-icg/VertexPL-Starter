@@ -18,6 +18,20 @@ class DepartmentManagementTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('departments.index'))->assertForbidden();
     }
 
+    public function test_administrator_department_is_always_listed_first(): void
+    {
+        Department::create(['code' => 'ZZZ', 'name_th' => 'ท้ายสุด', 'is_active' => true]);
+        Department::create(['code' => Department::ADMINISTRATOR_CODE, 'name_th' => 'ผู้ดูแลระบบ', 'is_active' => true]);
+        Department::create(['code' => 'ACC', 'name_th' => 'บัญชี', 'is_active' => true]);
+
+        $this->assertSame(['Administrator', 'ACC', 'ZZZ'], Department::ordered()->pluck('code')->all());
+
+        $this->actingAs($this->userWithPermissions(['departments.view']))
+            ->get(route('departments.index'))
+            ->assertOk()
+            ->assertSeeInOrder(['ผู้ดูแลระบบ', 'บัญชี', 'ท้ายสุด']);
+    }
+
     public function test_authorized_user_can_search_and_filter_departments(): void
     {
         $user = $this->userWithPermissions(['departments.view']);

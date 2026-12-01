@@ -37,7 +37,7 @@ class DepartmentController extends Controller
             })
             ->when(($filters['status'] ?? null) === 'active', fn ($query) => $query->where('is_active', true))
             ->when(($filters['status'] ?? null) === 'inactive', fn ($query) => $query->where('is_active', false))
-            ->orderBy('code')
+            ->ordered()
             ->paginate(15)
             ->withQueryString();
 

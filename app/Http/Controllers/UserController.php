@@ -46,7 +46,7 @@ class UserController extends Controller
             'users' => $users,
             'roles' => Role::query()->orderBy('name')->get(),
             'assignableRoles' => $this->assignableRoles($request->user()),
-            'departments' => Department::query()->where('is_active', true)->orderBy('code')->get(),
+            'departments' => Department::query()->where('is_active', true)->ordered()->get(),
             'departmentRoles' => DepartmentRole::query()->orderBy('name_th')->get(),
             'filters' => $filters,
         ]);
@@ -57,7 +57,7 @@ class UserController extends Controller
         return view('users.create', [
             'roles' => Role::query()->orderBy('name')->get(),
             'assignableRoles' => $this->assignableRoles(request()->user()),
-            'departments' => Department::query()->where('is_active', true)->orderBy('code')->get(),
+            'departments' => Department::query()->where('is_active', true)->ordered()->get(),
             'departmentRoles' => DepartmentRole::query()->orderBy('name_th')->get(),
         ]);
     }

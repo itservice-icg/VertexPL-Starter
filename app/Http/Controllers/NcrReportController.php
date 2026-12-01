@@ -59,7 +59,7 @@ class NcrReportController extends Controller
             : $this->visibility->scope($reportQuery, $request->user());
         $reports = $reports->with(['reporter','relatedDepartment','problemType','items','latestDisposition.type'])
             ->when($filters['search']??null,fn($q,$s)=>$q->where(fn($q)=>$q->where('ncr_no','like',"%{$s}%")->orWhereHas('items',fn($items)=>$items->where('product_name','like',"%{$s}%")->orWhere('product_code','like',"%{$s}%"))->orWhere('problem_description','like',"%{$s}%")))->when($filters['status']??null,fn($q,$v)=>$q->where('current_status',$v))->when($filters['department_id']??null,fn($q,$v)=>$q->where('related_department_id',$v))->when($filters['date_from']??null,fn($q,$v)=>$q->whereDate('report_date','>=',$v))->when($filters['date_to']??null,fn($q,$v)=>$q->whereDate('report_date','<=',$v))->when($filters['overdue']??false,fn($q)=>$q->whereNotIn('current_status',['DRAFT','CLOSED'])->whereDate('due_date','<',now()->toDateString()))->latest('report_date')->latest('id')->paginate(15)->withQueryString();
-        $departments=Department::where('is_active',true)->orderBy('code')->get(); $statuses=['DRAFT','RETURNED_FOR_CORRECTION','INITIAL_REVIEW','PENDING_MANAGER_APPROVAL','RETURNED_FOR_DISPOSITION_REVISION','PENDING_DESTRUCTION_APPROVAL','DISPOSITION_APPROVED','ACTION_IN_PROGRESS','PENDING_ACTION_VERIFICATION','RETURNED_FOR_REWORK','QA_VERIFIED','CLOSED'];
+        $departments=Department::where('is_active',true)->ordered()->get(); $statuses=['DRAFT','RETURNED_FOR_CORRECTION','INITIAL_REVIEW','PENDING_MANAGER_APPROVAL','RETURNED_FOR_DISPOSITION_REVISION','PENDING_DESTRUCTION_APPROVAL','DISPOSITION_APPROVED','ACTION_IN_PROGRESS','PENDING_ACTION_VERIFICATION','RETURNED_FOR_REWORK','QA_VERIFIED','CLOSED'];
         return view('ncr.index',compact('reports','filters','departments','statuses'));
     }
     public function create(){return view('ncr.form',$this->options()+['ncr'=>new NcrReport()]);}
@@ -87,7 +87,7 @@ class NcrReportController extends Controller
         $approvedResponsibleDepartment = $approvedDisposition?->responsibleDepartment;
         $approvedResponsibleDepartmentId = $approvedDisposition?->responsible_department_id;
 
-        $departments = Department::where('is_active', true)->orderBy('code')->get();
+        $departments = Department::where('is_active', true)->ordered()->get();
         $dispositionTypes = DispositionType::where('is_active', true)->orderBy('code')->get();
         $rootCauseTypes = RootCauseType::where('is_active', true)->orderBy('code')->get();
         $actionOwners = User::where('is_active', true)->where('department_id', $approvedResponsibleDepartmentId)->with('department')->orderBy('name')->get();
@@ -182,7 +182,7 @@ class NcrReportController extends Controller
     {
         $itemIds = $ncr ? $ncr->items()->limit(1)->pluck('product_id')->filter()->all() : [];
         return [
-            'departments' => Department::where('is_active', true)->orderBy('code')->get(),
+            'departments' => Department::where('is_active', true)->ordered()->get(),
             'formScopes' => $this->formScopeOptions(null, false),
             'problemTypes' => ProblemType::where('is_active', true)->orderBy('code')->get(),
             'severityLevels' => SeverityLevel::where('is_active', true)->orderBy('sort_order')->get(),
