@@ -56,9 +56,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/ncr/{ncr}/corrective-actions/decision', [NcrReportController::class, 'correctiveActionDecision'])->where('ncr', '[0-9]+')->name('ncr.corrective-actions.decision');
     Route::post('/ncr/{ncr}/corrective-actions/submit-for-verification', [NcrReportController::class, 'submitActionsForVerification'])->where('ncr', '[0-9]+')->name('ncr.corrective-actions.submit');
     Route::post('/ncr/{ncr}/corrective-actions/verify', [NcrReportController::class, 'verifyActions'])->where('ncr', '[0-9]+')->name('ncr.corrective-actions.verify');
-Route::post('/ncr/{ncr}/corrective-actions/start-rework', [NcrReportController::class, 'startRework'])->where('ncr', '[0-9]+')->name('ncr.corrective-actions.start-rework');
-Route::post('/ncr/{ncr}/qa-followup', [NcrReportController::class, 'saveQaFollowup'])->where('ncr', '[0-9]+')->name('ncr.qa-followup.store');
-Route::post('/ncr/{ncr}/qa-followup/return-for-rework', [NcrReportController::class, 'returnForReworkFromQa'])->where('ncr', '[0-9]+')->name('ncr.qa-followup.return');
+    Route::post('/ncr/{ncr}/corrective-actions/start-rework', [NcrReportController::class, 'startRework'])->where('ncr', '[0-9]+')->name('ncr.corrective-actions.start-rework');
+    Route::post('/ncr/{ncr}/qa-followup', [NcrReportController::class, 'saveQaFollowup'])->where('ncr', '[0-9]+')->name('ncr.qa-followup.store');
+    Route::post('/ncr/{ncr}/qa-followup/return-for-rework', [NcrReportController::class, 'returnForReworkFromQa'])->where('ncr', '[0-9]+')->name('ncr.qa-followup.return');
     Route::get('/ncr/{ncr}/corrective-action-attachments/{attachment}', [NcrReportController::class, 'downloadActionAttachment'])->where(['ncr'=>'[0-9]+','attachment'=>'[0-9]+'])->name('ncr.corrective-action-attachments.download');
     Route::get('/ncr/{ncr}/attachments/{attachment}', [NcrReportController::class, 'download'])->where(['ncr'=>'[0-9]+','attachment'=>'[0-9]+'])->name('ncr.attachments.download');
 

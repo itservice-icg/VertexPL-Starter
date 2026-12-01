@@ -51,12 +51,6 @@
     $currentFlowStep = $currentFlowStep === false ? -1 : $currentFlowStep;
     $viewer = auth()->user();
     $isCurrentOwner = (int) $ncr->current_owner_user_id === (int) $viewer->id;
-    $canEditDraft = in_array($ncr->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)
-        && $viewer->hasPermissionTo('ncr.update')
-        && ((int) $ncr->reporter_id === (int) $viewer->id || $viewer->hasRole('Super Admin'));
-    $canSubmitNcr = in_array($ncr->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)
-        && $viewer->hasPermissionTo('ncr.submit')
-        && ((int) $ncr->reporter_id === (int) $viewer->id || $viewer->hasRole('Super Admin'));
     $currentDisposition = $ncr->dispositions->first();
     $currentHistory = $ncr->statusHistory->sortByDesc('id')->first();
     $currentCycleActions = $ncr->correctiveActions->where('corrective_action_cycle_id', $ncr->current_corrective_action_cycle_id);
@@ -92,10 +86,20 @@
     $nextAction = 'ตรวจสอบรายละเอียดและประวัติการดำเนินงาน';
     $nextActionHref = null;
 
-    if ($canEditDraft) {
-    $currentActionRole = 'ผู้รายงาน / เจ้าของ NCR';
-    $currentAction = 'แก้ไขข้อมูล NCR และส่งตรวจสอบอีกครั้ง';
-    $nextAction = 'เปิดแบบฟอร์มแก้ไข แล้วกดส่งตรวจสอบ';
+    if ($canEditDraft || $canSubmitNcr) {
+    $currentActionRole = (int) $ncr->reporter_id === (int) $viewer->id
+        ? 'ผู้รายงาน / เจ้าของ NCR'
+        : 'Super Admin (ดำเนินการแทนเจ้าของ NCR)';
+    if ($canEditDraft && $canSubmitNcr) {
+        $currentAction = 'แก้ไขข้อมูล NCR และส่งตรวจสอบอีกครั้ง';
+        $nextAction = 'เปิดแบบฟอร์มแก้ไข แล้วกดส่งตรวจสอบ';
+    } elseif ($canEditDraft) {
+        $currentAction = 'แก้ไขข้อมูล NCR';
+        $nextAction = 'เปิดแบบฟอร์มแก้ไข (ยังไม่มีสิทธิ์ส่งตรวจ)';
+    } else {
+        $currentAction = 'ส่ง NCR ตรวจสอบ';
+        $nextAction = 'กดส่งตรวจเพื่อเข้าสู่ Initial Review';
+    }
     } elseif ($ncr->current_status === 'INITIAL_REVIEW' && ! $ncr->dispositions->where('status', 'DRAFT')->count()) {
     $currentActionRole = 'ผู้ตรวจสอบ Initial Review';
     $currentAction = $viewer->can('ncr.review') ? 'ตรวจสอบและบันทึกผล Initial Review' : 'รอผู้ตรวจสอบบันทึกผล Initial Review';

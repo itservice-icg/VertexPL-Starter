@@ -72,9 +72,8 @@ class NcrWorkflowService
 
     public function canSubmit(NcrReport $report, User $actor): bool
     {
-        return in_array($report->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)
-            && $actor->hasPermissionTo('ncr.submit')
-            && ((int) $report->reporter_id === (int) $actor->id || $actor->hasRole('Super Admin'));
+        return $this->isDraftFormStatus($report)
+            && $this->canSubmitAs($report, $actor);
     }
 
     public function initialReview(NcrReport $report, User $actor, int $version, array $data): NcrReport
@@ -923,41 +922,48 @@ class NcrWorkflowService
     private function history(NcrReport $r,?string $from,string $to,string $action,User $a,?string $note=null):void { NcrStatusHistory::create(['ncr_report_id'=>$r->id,'from_status'=>$from,'to_status'=>$to,'action_code'=>$action,'action_note'=>$note,'assigned_user_id'=>$r->current_owner_user_id,'assigned_department_id'=>$r->current_owner_department_id,'changed_at'=>now(),'changed_by'=>$a->id]); }
     public function canEditDraft(NcrReport $report, User $actor): bool
     {
-        return in_array($report->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)
-            && $actor->hasPermissionTo('ncr.update')
-            && ((int) $report->reporter_id === (int) $actor->id || $actor->hasRole('Super Admin'));
+        return $this->isDraftFormStatus($report)
+            && $this->canEditDraftAs($report, $actor);
     }
 
-    private function assertCanEditDraft(NcrReport $report, User $actor): void
+    public function assertCanEditDraft(NcrReport $report, User $actor): void
     {
-        if (! $actor->hasPermissionTo('ncr.update')) {
-            throw new AuthorizationException('ไม่มีสิทธิ์แก้ไข NCR');
-        }
-
-        if (! in_array($report->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)) {
-            throw new ConflictHttpException('สถานะปัจจุบันไม่อนุญาตให้แก้ไข');
-        }
-
-        if ((int) $report->reporter_id !== (int) $actor->id && ! $actor->hasRole('Super Admin')) {
+        if (! $this->canEditDraftAs($report, $actor)) {
             throw new AuthorizationException('แก้ไขได้เฉพาะ NCR ของตนเอง');
+        }
+
+        if (! $this->isDraftFormStatus($report)) {
+            throw new ConflictHttpException('สถานะปัจจุบันไม่อนุญาตให้แก้ไข');
         }
     }
 
     private function assertCanSubmit(NcrReport $report, User $actor): void
     {
-        if (! in_array($report->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true)) {
-            throw new ConflictHttpException('สถานะปัจจุบันส่งตรวจไม่ได้');
-        }
-
-        if (! $actor->hasPermissionTo('ncr.submit')) {
-            throw new AuthorizationException('ไม่มีสิทธิ์ส่งตรวจ NCR');
-        }
-
-        if ((int) $report->reporter_id !== (int) $actor->id && ! $actor->hasRole('Super Admin')) {
+        if (! $this->canSubmitAs($report, $actor)) {
             throw new AuthorizationException('ส่งตรวจได้เฉพาะ NCR ของตนเอง');
+        }
+
+        if (! $this->isDraftFormStatus($report)) {
+            throw new ConflictHttpException('สถานะปัจจุบันส่งตรวจไม่ได้');
         }
     }
 
-    private function assertOwner(NcrReport $r,User $a):void { if((int)$r->reporter_id!==(int)$a->id)throw new AuthorizationException('แก้ไขได้เฉพาะ NCR ของตนเอง'); }
+    private function canEditDraftAs(NcrReport $report, User $actor): bool
+    {
+        return $actor->can('ncr.update')
+            && ((int) $report->reporter_id === (int) $actor->id || $actor->hasRole('Super Admin'));
+    }
+
+    private function canSubmitAs(NcrReport $report, User $actor): bool
+    {
+        return $actor->can('ncr.submit')
+            && ((int) $report->reporter_id === (int) $actor->id || $actor->hasRole('Super Admin'));
+    }
+
+    private function isDraftFormStatus(NcrReport $report): bool
+    {
+        return in_array($report->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true);
+    }
+
     private function snapshot(NcrReport $r):array { return $r->only(['ncr_no','report_date','found_date','problem_type_id','severity_level_id','problem_description','current_status','version_no']); }
 }

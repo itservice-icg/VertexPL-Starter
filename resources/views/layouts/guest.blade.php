@@ -11,7 +11,6 @@
         <!-- Styles -->
         <link rel="stylesheet" href="{{ mix('css/fonts.css') }}">
         <link rel="stylesheet" href="{{ mix('css/phosphor-icons.css') }}">
-        <link rel="stylesheet" href="{{ mix('css/sweetalert2.css') }}">
         <link rel="stylesheet" href="{{ mix('css/app.css') }}">
 
         <!-- Scripts -->

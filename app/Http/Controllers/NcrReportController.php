@@ -35,8 +35,11 @@ class NcrReportController extends Controller
     {
         $this->middleware('permission:ncr.view')->only(['index','show','downloadPdf','download','downloadActionAttachment']);
         $this->middleware('permission:ncr.create')->only(['create','store']);
-        $this->middleware('permission:ncr.update')->only(['edit','update']);
-        $this->middleware('permission:ncr.submit')->only('submit');
+        // Check visibility before FormRequest validation or workflow authorization.
+        $this->middleware(function (Request $request, $next) {
+            $this->assertVisible($request->route('ncr'), $request);
+            return $next($request);
+        })->only(['update', 'submit']);
         $this->middleware('permission:ncr.review')->only('initialReview');
         $this->middleware('permission:ncr.disposition.manage')->only(['reviseDisposition','submitDisposition']);
         $this->middleware('permission:ncr.disposition.approve')->only('managerDecision');
@@ -88,10 +91,12 @@ class NcrReportController extends Controller
         $dispositionTypes = DispositionType::where('is_active', true)->orderBy('code')->get();
         $rootCauseTypes = RootCauseType::where('is_active', true)->orderBy('code')->get();
         $actionOwners = User::where('is_active', true)->where('department_id', $approvedResponsibleDepartmentId)->with('department')->orderBy('name')->get();
+        $canEditDraft = $this->workflow->canEditDraft($ncr, $request->user());
+        $canSubmitNcr = $this->workflow->canSubmit($ncr, $request->user());
 
         return view('ncr.show', compact(
             'ncr', 'departments', 'dispositionTypes', 'rootCauseTypes', 'actionOwners',
-            'approvedResponsibleDepartment', 'approvedResponsibleDepartmentId'
+            'approvedResponsibleDepartment', 'approvedResponsibleDepartmentId', 'canEditDraft', 'canSubmitNcr'
         ));
     }
     public function downloadPdf(Request $request, NcrReport $ncr)
@@ -130,8 +135,8 @@ class NcrReportController extends Controller
     }
     public function edit(Request $request, NcrReport $ncr)
     {
-        abort_unless(in_array($ncr->current_status, ['DRAFT', 'RETURNED_FOR_CORRECTION'], true), 409);
-        abort_unless($this->workflow->canEditDraft($ncr, $request->user()), 403);
+        $this->assertVisible($ncr, $request);
+        $this->workflow->assertCanEditDraft($ncr, $request->user());
 
         $returnReason = $ncr->current_status === 'RETURNED_FOR_CORRECTION'
             ? trim((string) $ncr->statusHistory()->latest('id')->value('action_note'))

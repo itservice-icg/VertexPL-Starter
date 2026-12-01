@@ -35,7 +35,7 @@
                 </div>
             </div>
 
-            <p class="relative text-xs text-slate-500">
+            <p class="relative text-xs text-slate-400">
                 &copy; {{ date('Y') }} VertexPL. For authorized personnel only.
             </p>
         </section>
@@ -152,7 +152,7 @@
                     </form>
                 </div>
 
-                <p class="mt-6 text-center text-xs text-slate-500">
+                <p class="mt-6 text-center text-xs text-slate-600">
                     หากไม่สามารถเข้าสู่ระบบได้ กรุณาติดต่อผู้ดูแลระบบ
                 </p>
             </div>

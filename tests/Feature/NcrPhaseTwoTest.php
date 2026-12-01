@@ -345,8 +345,10 @@ class NcrPhaseTwoTest extends TestCase
     public function test_owner_can_update_and_submit_while_other_user_cannot_update():void
     {
         $owner=$this->user(['ncr.create','ncr.update','ncr.submit']);$this->actingAs($owner)->post(route('ncr.store'),$this->payload());$report=NcrReport::firstOrFail();
-        $other=$this->user(['ncr.update', 'ncr.submit']);$this->actingAs($other)->put(route('ncr.update',$report),$this->payload(['version_no'=>$report->version_no]))->assertForbidden();
-        $this->actingAs($other)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertForbidden();
+        $other=$this->user(['ncr.update', 'ncr.submit']);$this->actingAs($other)->put(route('ncr.update',$report),$this->payload(['version_no'=>$report->version_no]))->assertNotFound();
+        $this->actingAs($other)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertNotFound();
+        $this->assertSame('DRAFT', $report->fresh()->current_status);
+        $this->assertSame($report->version_no, $report->fresh()->version_no);
         $this->actingAs($owner)->put(route('ncr.update',$report),$this->payload(['product_name'=>'Updated','version_no'=>$report->version_no]))->assertRedirect();$report->refresh();
         $this->actingAs($owner)->post(route('ncr.submit',$report),['version_no'=>$report->version_no])->assertRedirect();
         $this->assertSame('INITIAL_REVIEW',$report->fresh()->current_status);$this->assertDatabaseHas('ncr_status_history',['ncr_report_id'=>$report->id,'from_status'=>'DRAFT','to_status'=>'INITIAL_REVIEW','action_code'=>'SUBMIT']);
@@ -422,7 +424,7 @@ class NcrPhaseTwoTest extends TestCase
         ]);
     }
 
-    public function test_super_admin_without_submit_permission_does_not_see_or_use_submit_action(): void
+    public function test_super_admin_uses_effective_submit_permission_from_gate_before(): void
     {
         Permission::findOrCreate('ncr.submit');
         $owner = $this->user(['ncr.create']);
@@ -433,10 +435,50 @@ class NcrPhaseTwoTest extends TestCase
 
         $this->actingAs($admin)->get(route('ncr.show', $report))
             ->assertOk()
-            ->assertDontSee(route('ncr.submit', $report), false);
-        $this->actingAs($admin)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertForbidden();
+            ->assertSee(route('ncr.submit', $report), false);
+        $this->actingAs($admin)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertRedirect();
+        $this->assertSame('INITIAL_REVIEW', $report->fresh()->current_status);
+    }
+
+    public function test_super_admin_can_submit_another_reporters_returned_draft(): void
+    {
+        $owner = $this->user(['ncr.create']);
+        $this->actingAs($owner)->post(route('ncr.store'), $this->payload())->assertRedirect();
+        $report = NcrReport::firstOrFail();
+        $report->update(['current_status' => 'RETURNED_FOR_CORRECTION']);
+        $admin = $this->user(['ncr.update']);
+        $admin->assignRole(Role::findOrCreate('Super Admin'));
+
+        $this->actingAs($admin)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertRedirect();
+        $this->assertSame('INITIAL_REVIEW', $report->fresh()->current_status);
+    }
+
+    public function test_visible_non_owner_cannot_update_or_submit_draft(): void
+    {
+        $owner = $this->user(['ncr.create', 'ncr.update', 'ncr.submit']);
+        $this->actingAs($owner)->post(route('ncr.store'), $this->payload())->assertRedirect();
+        $report = NcrReport::firstOrFail();
+        $viewer = $this->user(['ncr.view', 'ncr.view.all', 'ncr.update', 'ncr.submit']);
+
+        $this->actingAs($viewer)->get(route('ncr.show', $report))->assertOk();
+        $this->actingAs($viewer)->put(route('ncr.update', $report), $this->payload(['version_no' => $report->version_no]))->assertForbidden();
+        $this->actingAs($viewer)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertForbidden();
         $this->assertSame('DRAFT', $report->fresh()->current_status);
-        $this->assertSame(1, $report->fresh()->version_no);
+        $this->assertSame($report->version_no, $report->fresh()->version_no);
+    }
+
+    public function test_owner_without_submit_permission_does_not_see_or_use_submit_action(): void
+    {
+        Permission::findOrCreate('ncr.submit');
+        $owner = $this->user(['ncr.create', 'ncr.view']);
+        $this->actingAs($owner)->post(route('ncr.store'), $this->payload())->assertRedirect();
+        $report = NcrReport::firstOrFail();
+
+        $this->actingAs($owner)->get(route('ncr.show', $report))
+            ->assertOk()
+            ->assertDontSee(route('ncr.submit', $report), false);
+        $this->actingAs($owner)->post(route('ncr.submit', $report), ['version_no' => $report->version_no])->assertForbidden();
+        $this->assertSame('DRAFT', $report->fresh()->current_status);
     }
 
     public function test_super_admin_cannot_open_or_update_draft_form_in_other_workflow_states(): void
@@ -464,9 +506,11 @@ class NcrPhaseTwoTest extends TestCase
         $owner=$this->user(['ncr.create','ncr.view']);
         $this->actingAs($owner)->post(route('ncr.store'),$this->payload()+['attachments'=>[UploadedFile::fake()->create('private.pdf',10,'application/pdf')]]);
         $report=NcrReport::firstOrFail();$attachment=$report->attachments()->firstOrFail();
+        $this->actingAs($owner)->get(route('ncr.edit', $report))->assertForbidden();
         $other=$this->user(['ncr.view']);
         $this->actingAs($other)->get(route('ncr.index'))->assertOk()->assertDontSee($report->ncr_no);
         $this->actingAs($other)->get(route('ncr.show',$report))->assertNotFound();
+        $this->actingAs($other)->get(route('ncr.edit', $report))->assertNotFound();
         $this->actingAs($other)->get(route('ncr.pdf',$report))->assertNotFound();
         $this->actingAs($other)->get(route('ncr.pdf',['ncr'=>$report,'preview'=>1]))->assertNotFound();
         $this->actingAs($other)->get(route('ncr.attachments.download',[$report,$attachment]))->assertNotFound();
