@@ -19,7 +19,7 @@ npm.cmd run test:theme # node --test tests/frontend/theme.test.cjs
 
 Playwright E2E lives in its own package under `tests/e2e/` (`playwright.config.js`, `smoke.spec.js`, `workflow.spec.js`; see `tests/e2e/SMOKE-README.md`).
 
-**Test DB caveat:** `phpunit.xml` sets `DB_CONNECTION=sqlite` / `:memory:` and most Feature tests use `RefreshDatabase`, while AGENTS.md mandates MySQL `vertex_pl` as the development DB and forbids wiping it. Never point `RefreshDatabase` tests at `vertex_pl`; check the effective connection before running tests and report this discrepancy when relevant. Never run `migrate:fresh`/`db:wipe` (README mentions it, AGENTS.md forbids it).
+**Test DB:** `phpunit.xml` forces MySQL `vertex_pl_test` (same server as `.env`); most Feature tests use `RefreshDatabase`, which may wipe only that DB. `tests/CreatesApplication.php` aborts unless the connection is `mysql`/`vertex_pl_test` in `testing`, and `tests/TestCase.php` disconnects after each test to avoid exhausting MySQL connections. Never point tests at `vertex_pl`, and never run `migrate:fresh`/`db:wipe` against it. Migrations must stay within MySQL's 64-character identifier limit (pass explicit index/foreign key names when needed).
 
 ## Architecture
 

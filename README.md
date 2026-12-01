@@ -19,7 +19,7 @@
 
 - **Backend:** PHP (`^7.3|^8.0`), Laravel 8, Eloquent ORM, Blade
 - **Frontend:** Tailwind CSS 3, Alpine.js 3, Laravel Mix 6, Webpack 5, PostCSS
-- **Database:** MySQL ตามค่าใน `.env.example` และ SQLite แบบ in-memory สำหรับ Automated tests
+- **Database:** MySQL `vertex_pl` สำหรับ Development และ MySQL `vertex_pl_test` (แยกต่างหาก) สำหรับ Automated tests
 - **Authentication and authorization:** Laravel Sanctum และ Spatie Laravel Permission
 - **Integrations:** Maatwebsite Excel สำหรับไฟล์ Excel, mPDF สำหรับ PDF, SweetAlert2 สำหรับ dialogs
 - **Testing and quality:** PHPUnit 9, Node.js built-in test runner (`npm run test:theme`), Larastan/PHPStan (`composer analyse`)
@@ -47,15 +47,15 @@ php artisan serve
 php artisan db:seed --class=DatabaseSeeder
 ```
 
-#### Reset ฐานข้อมูล Development
+#### ฐานข้อมูลสำหรับ Automated tests
 
-คำสั่งนี้ลบข้อมูลทุก table แล้วสร้าง schema และข้อมูลพื้นฐานใหม่ ใช้เฉพาะฐานข้อมูล Development ที่ยอมรับการลบข้อมูลได้:
+`php artisan test` ใช้ MySQL `vertex_pl_test` บน server เดียวกับ `.env` (กำหนดใน `phpunit.xml`) เทสต์ที่ใช้ `RefreshDatabase` จะล้างเฉพาะฐานข้อมูลนี้ และ `tests/CreatesApplication.php` จะหยุดทันทีถ้า connection ไม่ใช่ `vertex_pl_test` ต้องสร้างฐานข้อมูลก่อนรันครั้งแรก:
 
-```bash
-php artisan migrate:fresh --seed
+```sql
+CREATE DATABASE vertex_pl_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-คำสั่งนี้เรียก `DatabaseSeeder` แต่ไม่เรียก `NcrMockupSeeder` อัตโนมัติ ห้ามใช้กับฐานข้อมูลที่ต้องเก็บข้อมูลไว้
+ห้ามใช้ `migrate:fresh`, `db:wipe` หรือ `migrate:reset` กับ `vertex_pl` (ดู `AGENTS.md`)
 
 #### สร้าง Mock users
 

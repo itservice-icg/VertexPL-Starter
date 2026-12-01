@@ -29,7 +29,9 @@ class CreateNcrCorrectiveActionCycles extends Migration
         if (! Schema::hasTable('ncr_corrective_action_plan_snapshots')) {
             Schema::create('ncr_corrective_action_plan_snapshots', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('corrective_action_cycle_id')->constrained('ncr_corrective_action_cycles')->cascadeOnDelete();
+            // Explicit names: the generated ones exceed MySQL's 64-character identifier limit.
+            $table->unsignedBigInteger('corrective_action_cycle_id');
+            $table->foreign('corrective_action_cycle_id', 'ncr_ca_plan_snapshots_cycle_id_foreign')->references('id')->on('ncr_corrective_action_cycles')->cascadeOnDelete();
             $table->unsignedInteger('revision_no');
             $table->string('plan_hash', 64);
             $table->json('plan_payload');
@@ -37,7 +39,7 @@ class CreateNcrCorrectiveActionCycles extends Migration
             $table->foreignId('submitted_by')->constrained('users')->restrictOnDelete();
             $table->timestamp('submitted_at');
             $table->timestamps();
-            $table->unique(['corrective_action_cycle_id', 'revision_no']);
+            $table->unique(['corrective_action_cycle_id', 'revision_no'], 'ncr_ca_plan_snapshots_cycle_revision_unique');
             });
         }
 
