@@ -415,10 +415,10 @@
                     const total = Number(this.total);
                     return this.defect !== '' && this.total !== '' && Number.isFinite(defect) && Number.isFinite(total) && total > 0 && defect > total;
                 }
-            }" class="ncr-form-items ncr-form-section scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <div class="ncr-form-items__header border-b border-slate-200 px-3 py-3 sm:px-4">
-                    <h2 id="ncr-items-heading" class="text-base font-bold text-slate-900 sm:text-lg">รายการสินค้าและรายละเอียดที่พบ</h2>
-                    <p class="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">กรอกข้อมูลสินค้าและจำนวนที่พบ พร้อมรายละเอียดความผิดปกติ</p>
+            }" class="ncr-form-items ncr-form-section ncr-form-section--compact scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div class="ncr-form-items__header ncr-form-section__header ncr-compact-section-header">
+                    <h2 id="ncr-items-heading" class="ncr-section-title mt-1">รายการสินค้าและรายละเอียดที่พบ</h2>
+                    <p class="ncr-section-description mt-1">กรอกข้อมูลสินค้าและจำนวนที่พบ พร้อมรายละเอียดความผิดปกติ</p>
                 </div>
                 <div class="grid grid-cols-1 gap-4 p-3 sm:grid-cols-2 lg:grid-cols-4 sm:p-4">
                     <input type="hidden" name="items[0][item_id]" value="{{ old('items.0.item_id', $initialItem['id'] ?? '') }}">
@@ -472,6 +472,10 @@
             </section>
 
             <div id="ncr-evidence" class="ncr-form-section ncr-form-section--compact scroll-mt-28 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+                <div class="ncr-form-section__header ncr-compact-section-header -mx-3 -mt-3 mb-3 sm:-mx-4 sm:-mt-4">
+                    <h2 class="ncr-section-title mt-1">สรุปเหตุการณ์และไฟล์แนบ</h2>
+                    <p class="ncr-section-description mt-1">สรุปภาพรวมของเหตุการณ์และแนบหลักฐานประกอบ</p>
+                </div>
 
                 <div class="ncr-description-grid space-y-4">
 
