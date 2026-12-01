@@ -46,7 +46,7 @@
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">V</span>
                     <div>
                         <p class="font-bold leading-tight text-slate-900">VertexPL</p>
-                        <p class="text-xs text-slate-500">Internal Application Platform</p>
+                        <p class="text-xs text-slate-600">Internal Application Platform</p>
                     </div>
                 </div>
 
@@ -122,7 +122,7 @@
                                 >
                                 <button
                                     type="button"
-                                    class="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 transition hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                                    class="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500 transition hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
                                     @click="showPassword = !showPassword"
                                     :aria-label="showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'"
                                 >
