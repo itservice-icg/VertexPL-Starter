@@ -473,30 +473,12 @@
 
             <div id="ncr-evidence" class="ncr-form-section ncr-form-section--compact scroll-mt-28 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <div class="ncr-form-section__header ncr-compact-section-header -mx-3 -mt-3 mb-3 sm:-mx-4 sm:-mt-4">
-                    <h2 class="ncr-section-title mt-1">สรุปเหตุการณ์และไฟล์แนบ</h2>
-                    <p class="ncr-section-description mt-1">สรุปภาพรวมของเหตุการณ์และแนบหลักฐานประกอบ</p>
+                    <h2 class="ncr-section-title mt-1">ไฟล์แนบ</h2>
+                    <p class="ncr-section-description mt-1">แนบหลักฐานประกอบเหตุการณ์</p>
                 </div>
 
                 <div class="ncr-description-grid space-y-4">
-
                     <div>
-                        <x-label for="problem_description"
-                            value="สรุปเหตุการณ์ NCR (ภาพรวม)"
-                            class="text-sm font-semibold text-slate-700" />
-                        <p class="mt-1 text-xs leading-5 text-slate-500">ระบุว่าเกิดอะไรขึ้น เมื่อใดและที่ไหน รวมถึงผลกระทบที่พบ ส่วนรายละเอียดเฉพาะสินค้าให้กรอกในแต่ละรายการ</p>
-
-                        <textarea
-                            id="problem_description"
-                            name="problem_description"
-                            rows="5"
-                            aria-invalid="{{ $errors->has('problem_description') ? 'true' : 'false' }}"
-                            @if($errors->has('problem_description')) aria-describedby="problem-description-error" @endif
-                            class="mt-2 block w-full resize-y rounded-lg border border-slate-300 bg-white text-sm shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500">{{ $v('problem_description') }}</textarea>
-                        @error('problem_description') <p id="problem-description-error" class="mt-1 text-xs text-red-600" role="alert">{{ $message }}</p> @enderror
-                    </div>
-
-
-                    <div class="border-t border-slate-200 pt-3">
                         <x-label for="attachments"
                             value="ไฟล์แนบ"
                             class="text-sm font-semibold text-slate-700" />

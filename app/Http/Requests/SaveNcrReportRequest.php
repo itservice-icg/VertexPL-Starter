@@ -73,7 +73,9 @@ class SaveNcrReportRequest extends FormRequest
             : null;
 
         $this->merge([
-            'problem_description' => $this->input('problem_description') ?? '',
+            // Summary field was removed from the form; keep any existing summary on edit.
+            'problem_description' => $this->input('problem_description')
+                ?? ($report instanceof NcrReport ? (string) $report->problem_description : ''),
             'items' => $items,
             'company_name' => $companyName,
             'legacy_form_scope_code' => $scopeCodes ? implode(',', $scopeCodes) : null,

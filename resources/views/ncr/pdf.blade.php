@@ -395,7 +395,7 @@
                     <tr>
                         <td colspan="23" class="lined-area problem-area">
                             <table class="line-table">
-                                <tr style="height:9.5mm"><td>{{ $ncr->problem_description }}</td></tr>
+                                <tr style="height:9.5mm"><td>{{ $ncr->problem_description ?: $ncr->items->pluck('problem_description')->filter()->implode(' / ') }}</td></tr>
                                 <tr style="height:4.2mm"><td>&nbsp;</td></tr>
                                 <tr style="height:4.2mm"><td>&nbsp;</td></tr>
                                 <tr style="height:4.2mm"><td>&nbsp;</td></tr>

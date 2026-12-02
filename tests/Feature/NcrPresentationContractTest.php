@@ -91,7 +91,7 @@ class NcrPresentationContractTest extends TestCase
         $this->assertStringContainsString('name="corrective_action_detail"', $correctiveActionForm);
 
         $this->assertIsString($reportForm);
-        $this->assertStringContainsString('name="problem_description"', $reportForm);
+        $this->assertStringNotContainsString('name="problem_description"', $reportForm);
         $this->assertStringContainsString('name="items[0][problem_description]"', $reportForm);
     }
 
@@ -124,7 +124,6 @@ class NcrPresentationContractTest extends TestCase
         $this->assertSame(1, substr_count($reportForm, '<form'));
 
         foreach ([
-            'name="problem_description"',
             'name="attachments[]"',
             'name="items[0][product_name]"',
             'name="items[0][defect_quantity]"',
