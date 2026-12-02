@@ -32,8 +32,8 @@ class AuthenticatedSessionController extends Controller
         $usersByDepartment = $users
             ->groupBy(fn (User $user) => optional($user->department)->name_th ?: 'ไม่มีหน่วยงาน')
             ->sortKeys()
-            // Administrator department always goes last.
-            ->sortBy(fn ($departmentUsers) => optional($departmentUsers->first()->department)->code === 'Administrator')
+            // Administrator department always goes first.
+            ->sortBy(fn ($departmentUsers) => optional($departmentUsers->first()->department)->code !== 'Administrator')
             ->map(fn ($departmentUsers) => $departmentUsers
                 ->sortByDesc(fn (User $user) => optional($user->departmentRole)->name_th === 'หัวหน้าหน่วยงาน')
                 ->values());
