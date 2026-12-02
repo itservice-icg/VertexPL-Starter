@@ -5,6 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read \Illuminate\Database\Eloquent\Collection|NcrCorrectiveAction[] $correctiveActions
+ * @property-read \Illuminate\Database\Eloquent\Collection|NcrDisposition[] $dispositions
+ * @property-read \Illuminate\Database\Eloquent\Collection|NcrInitialReview[] $initialReviews
+ * @property-read \Illuminate\Database\Eloquent\Collection|NcrStatusHistory[] $statusHistory
+ * @property-read User|null $currentOwner
+ * @property-read Department|null $currentOwnerDepartment
+ */
 class NcrReport extends Model
 {
     use SoftDeletes;

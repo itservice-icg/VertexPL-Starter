@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\NcrWorkspacePresenter;
 use App\Http\Requests\SaveNcrReportRequest;
 use App\Http\Requests\SaveCorrectiveActionRequest;
 use App\Http\Requests\VerifyNcrActionRequest;
@@ -94,10 +95,13 @@ class NcrReportController extends Controller
         $canEditDraft = $this->workflow->canEditDraft($ncr, $request->user());
         $canSubmitNcr = $this->workflow->canSubmit($ncr, $request->user());
 
-        return view('ncr.show', compact(
-            'ncr', 'departments', 'dispositionTypes', 'rootCauseTypes', 'actionOwners',
+        $workspace = (new NcrWorkspacePresenter($ncr, $request->user(), $canEditDraft, $canSubmitNcr))
+            ->toViewData($dispositionTypes);
+
+        return view('ncr.show', array_merge(compact(
+            'ncr', 'departments', 'rootCauseTypes', 'actionOwners',
             'approvedResponsibleDepartment', 'approvedResponsibleDepartmentId', 'canEditDraft', 'canSubmitNcr'
-        ));
+        ), $workspace));
     }
     public function downloadPdf(Request $request, NcrReport $ncr)
     {

@@ -48,6 +48,10 @@ return [
         'RECALL' => 'RECALL',
         'OTHER' => 'OTHERS / อื่น ๆ',
     ],
+    'initial_review_result_labels' => [
+        'COMPLETE' => 'ข้อมูลครบถ้วน',
+        'INCOMPLETE' => 'ข้อมูลไม่ครบ — ส่งกลับแก้ไข',
+    ],
     'disposition_approver_label' => 'ผู้จัดการโรงงาน / รองกรรมการผู้จัดการ',
     'signoff_result_labels' => [
         'RECORDED' => 'บันทึกแล้ว',

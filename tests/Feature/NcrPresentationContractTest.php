@@ -255,7 +255,8 @@ class NcrPresentationContractTest extends TestCase
         $showView = file_get_contents(resource_path('views/ncr/show.blade.php'));
 
         $this->assertIsString($showView);
-        $this->assertStringContainsString("\$showStageTwo = \$ncr->current_status !== 'DRAFT';", $showView);
+        // Stage visibility is computed in NcrWorkspacePresenter (see NcrWorkspacePresenterTest).
+        $this->assertStringNotContainsString('@php', strtok($showView, "\n").strtok("\n"));
         $this->assertStringContainsString('@if($showStageTwo)', $showView);
         $this->assertStringContainsString('@if($showStageThree)', $showView);
         $this->assertStringContainsString('@if($showStageFour)', $showView);
