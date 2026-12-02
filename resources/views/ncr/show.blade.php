@@ -129,7 +129,7 @@
                                     <th scope="col" class="px-3 py-2 text-right">จากจำนวนทั้งหมด</th>
                                     <th scope="col" class="px-3 py-2 text-right">คิดเป็นร้อยละ (%)</th>
                                     <th scope="col" class="px-3 py-2 text-left">ลักษณะผิดปกติที่พบ / รายละเอียด</th>
-                                    <th scope="col" class="px-3 py-2 text-left">รายละเอียด</th>
+                                    <th scope="col" class="px-3 py-2 text-left">ข้อมูล NCR ทั้งหมด</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y">@foreach($ncr->items->take(1) as $item)<tr>
@@ -143,7 +143,7 @@
                                     <td class="px-3 py-2 text-right" data-label="จำนวนทั้งหมด">{{ $item->total_quantity }} {{ $item->total_unit_name ?: $item->unit_name }}</td>
                                     <td class="px-3 py-2 text-right" data-label="ร้อยละ (%)">{{ $item->defect_percentage===null?'-':number_format($item->defect_percentage,2).'%' }}</td>
                                     <td class="px-3 py-2" data-label="ลักษณะผิดปกติที่พบ / รายละเอียด">{{ $item->problem_description ?: '-' }}</td>
-                                    <td class="px-3 py-2" data-label="รายละเอียด NCR">
+                                    <td class="px-3 py-2" data-label="ข้อมูล NCR ทั้งหมด">
                                         <button type="button" class="ncr-item-dialog-trigger" data-ncr-dialog-open="ncr-item-details-{{ $item->id }}" aria-haspopup="dialog">
                                             รายละเอียด NCR ทั้งหมด
                                         </button>
@@ -190,7 +190,7 @@
             <section class="space-y-6" aria-label="NCR workflow">
                 @if($showStageTwo)
                 <div id="ncr-stage-actions" class="ncr-flow-part-two rounded-xl border border-indigo-200 bg-indigo-50/70 px-5 py-5">
-                    <p class="ncr-stage-kicker">Stage 02 · Control</p>
+                    <p class="ncr-stage-kicker">FM-DQA-06 · ส่วนที่ 2</p>
                     <h2 class="ncr-section-title mt-1 text-indigo-950">การจัดการกับผลิตภัณฑ์ที่ไม่เป็นไปตามข้อกำหนด</h2>
                     <p class="ncr-section-description mt-1 text-indigo-800">Initial Review และ Disposition</p>
                 </div>
@@ -198,7 +198,7 @@
                 <div data-stage-two-summary class="ncr-stage-card overflow-hidden" aria-labelledby="stage-two-summary-heading">
                     <div class="ncr-stage-card__header">
                         <div>
-                            <p class="ncr-stage-kicker">Completed record</p>
+                            <p class="ncr-stage-kicker">Stage 02 · Control</p>
                             <h3 id="stage-two-summary-heading" class="ncr-section-title mt-1">ผลการตรวจสอบและข้อเสนอแนะที่บันทึกไว้</h3>
                         </div>
                     </div>
@@ -389,7 +389,7 @@
                 @can('ncr.disposition.approve')
                 @if($ncr->current_status === 'PENDING_MANAGER_APPROVAL')<form id="disposition-decision" method="POST" action="{{ route('ncr.manager-decision', $ncr) }}" class="ncr-stage-card space-y-4 p-5 xl:col-span-2" data-confirm data-confirm-always data-confirm-title="ยืนยันผลการพิจารณา" data-confirm-text="กรุณาตรวจสอบผลการพิจารณาก่อนยืนยัน" data-confirm-button="ยืนยันผล">@csrf<input type="hidden" name="version_no" value="{{ $ncr->version_no }}">
                     @php($pendingDisposition = $ncr->dispositions->firstWhere('status', 'PENDING'))
-                    <h2 class="font-bold">ข้อเสนอแนะการจัดการที่รอพิจารณา</h2>
+                    <h2 class="ncr-section-title">ข้อเสนอแนะการจัดการที่รอพิจารณา</h2>
                     @if($pendingDisposition)
                     <dl class="grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
                         <div><dt class="text-slate-500">ข้อเสนอแนะ</dt><dd class="font-medium">{{ $fmDispositionLabels[$pendingDisposition->type->code] ?? $pendingDisposition->type->name_th }}</dd></div>
@@ -397,7 +397,7 @@
                         <div class="sm:col-span-2"><dt class="text-slate-500">รายละเอียด / OTHERS</dt><dd class="whitespace-pre-line">{{ $pendingDisposition->disposition_detail }}</dd></div>
                     </dl>
                     @endif
-                    <h2 class="font-bold">ผลการพิจารณา Disposition</h2><p class="text-sm text-slate-600">Disposition คือแนวทางจัดการปัญหาและหน่วยงานรับผิดชอบ เมื่ออนุมัติ หน่วยงานจะจัดทำ Corrective Action; เมื่อไม่อนุมัติ NCR จะกลับไปให้ผู้เสนอแก้ไขและส่งพิจารณาใหม่</p><label for="manager_decision_note" class="block text-sm font-medium">หมายเหตุการพิจารณา</label><textarea id="manager_decision_note" name="decision_note" placeholder="ต้องระบุเหตุผลเมื่อไม่อนุมัติ" class="w-full rounded-lg border-slate-300"></textarea>
+                    <h2 class="ncr-section-title">ผลการพิจารณา Disposition</h2><p class="text-sm text-slate-600">Disposition คือแนวทางจัดการปัญหาและหน่วยงานรับผิดชอบ เมื่ออนุมัติ หน่วยงานจะจัดทำ Corrective Action; เมื่อไม่อนุมัติ NCR จะกลับไปให้ผู้เสนอแก้ไขและส่งพิจารณาใหม่</p><label for="manager_decision_note" class="block text-sm font-medium">หมายเหตุการพิจารณา</label><textarea id="manager_decision_note" name="decision_note" placeholder="ต้องระบุเหตุผลเมื่อไม่อนุมัติ" class="w-full rounded-lg border-slate-300"></textarea>
                     <div class="ncr-decision-buttons grid gap-2 sm:grid-cols-3">
                         <button name="decision" value="APPROVED" class="min-h-[44px] rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700">อนุมัติ</button>
                         <button name="decision" value="REJECTED" class="min-h-[44px] rounded-lg border border-red-300 bg-white px-3 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-50">ไม่อนุมัติ</button>
@@ -409,7 +409,7 @@
                 @if($ncr->current_status === 'PENDING_DESTRUCTION_APPROVAL')
                 <form id="destruction-decision" method="POST" action="{{ route('ncr.destruction-decision', $ncr) }}" class="ncr-stage-card space-y-4 border-amber-200 bg-amber-50 p-5" data-confirm data-confirm-always data-confirm-title="ยืนยันผลการพิจารณาทำลาย" data-confirm-text="กรุณาตรวจสอบผลการพิจารณา SCRAP ก่อนยืนยัน" data-confirm-button="ยืนยันผล">@csrf
                     <input type="hidden" name="version_no" value="{{ $ncr->version_no }}">
-                    <h2 class="font-bold text-amber-900">การอนุมัติกรณีทำลาย (S = Scrap)</h2>
+                    <h2 class="ncr-section-title text-amber-900">การอนุมัติกรณีทำลาย (S = Scrap)</h2>
                     <label for="destruction_decision_note" class="block text-sm font-medium">หมายเหตุการพิจารณา</label>
                     <textarea id="destruction_decision_note" name="decision_note" rows="3" placeholder="ต้องระบุเหตุผลเมื่อไม่อนุมัติ" aria-invalid="{{ $errors->has('decision_note') ? 'true' : 'false' }}" @if($errors->has('decision_note')) aria-describedby="destruction-decision-note-error" @endif class="w-full rounded-lg border-slate-300">{{ old('decision_note') }}</textarea>
                     @error('decision_note') <p id="destruction-decision-note-error" class="text-xs text-red-600" role="alert">{{ $message }}</p> @enderror
@@ -430,15 +430,16 @@
         @include('ncr.action-verification')
         @endif
         @if($showStageFive)
-        <div class="ncr-flow-part-three border-l-4 border-emerald-400 bg-emerald-50/70 px-5 py-4">
-            <h2 class="font-bold text-emerald-900">ส่วนที่ 3 : การติดตามผลการดำเนินการเพื่อให้มั่นใจว่าองค์กรสามารถควบคุมผลิตภัณฑ์ที่ไม่เป็นไปตามข้อกำหนดได้ / การปิดงาน</h2>
-            <p class="mt-1 text-sm text-emerald-800">QA Follow-up และการปิด NCR</p>
+        <div class="ncr-flow-part-three rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-5">
+            <p class="ncr-stage-kicker">FM-DQA-06 · ส่วนที่ 3</p>
+            <h2 class="ncr-section-title mt-1 text-emerald-950">การติดตามผลการดำเนินการเพื่อให้มั่นใจว่าองค์กรสามารถควบคุมผลิตภัณฑ์ที่ไม่เป็นไปตามข้อกำหนดได้ / การปิดงาน</h2>
+            <p class="ncr-section-description mt-1 text-emerald-800">QA Follow-up และการปิด NCR</p>
         </div>
         @include('ncr.qa-followup')
         @endif
         @if($showDispositionHistory)
         <div class="ncr-flow-history rounded-xl border border-slate-200 bg-white p-3">
-            <h2 class="font-bold">ประวัติข้อเสนอแนะและการพิจารณา</h2>
+            <h2 class="ncr-section-title">ประวัติข้อเสนอแนะและการพิจารณา</h2>
             <p class="mt-1 text-sm text-slate-500">แต่ละรอบแสดงข้อเสนอและผลพิจารณาที่เกี่ยวข้อง เรียงตามเวลาที่พิจารณา</p>
             <div class="mt-4 space-y-4">
                 @forelse($ncr->dispositions as $disposition)
@@ -489,7 +490,7 @@
         </div>
         @endif
         @if($ncr->formSignoffs->count())<div class="ncr-flow-signoffs rounded-xl border border-slate-200 bg-white p-5">
-            <h2 class="mb-4 font-bold">FM-DQA-06 Sign-off Trace</h2>
+            <h2 class="ncr-section-title mb-4">FM-DQA-06 Sign-off Trace</h2>
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y text-sm">
                     <thead>
