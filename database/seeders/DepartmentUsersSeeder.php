@@ -15,12 +15,26 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 /**
- * Creates two mock users (head + member) for each department listed in docs/แผนก.md.
- * Password comes from VERTEXPL_ADMIN_PASSWORD. Refuses to overwrite existing accounts.
+ * Creates the departments listed in docs/แผนก.md (if missing) and two mock users
+ * (head + member) for each. Password comes from VERTEXPL_ADMIN_PASSWORD.
+ * Idempotent: existing departments and accounts are left untouched.
+ * Only runs in local/testing environments.
  */
 class DepartmentUsersSeeder extends Seeder
 {
-    private const DEPARTMENTS = ['SHE', 'PUR', 'HRD', 'IT', 'ACC', 'QA', 'PROD', 'LOG', 'RND', 'ENG', 'LAB'];
+    private const DEPARTMENTS = [
+        'SHE' => ['ความปลอดภัยและสิ่งแวดล้อม', 'Safety, Health and Environment'],
+        'PUR' => ['จัดซื้อโรงงาน', 'Plant Purchasing'],
+        'HRD' => ['ทรัพยากร-พัฒนาบุคลากร', 'Human Resources Development'],
+        'IT' => ['เทคโนโลยีสารสนเทศ', 'Information Technology'],
+        'ACC' => ['บัญชี', 'Accounting'],
+        'QA' => ['ประกันคุณภาพ', 'Quality Assurance'],
+        'PROD' => ['ผลิต', 'Production'],
+        'LOG' => ['โลจิสติกส์', 'Logistics'],
+        'RND' => ['วิจัยและพัฒนา', 'Research and Development'],
+        'ENG' => ['วิศวกรรม', 'Engineering'],
+        'LAB' => ['ห้องปฏิบัติการ', 'Laboratory'],
+    ];
 
     private const PROFILES = [
         'head' => [
@@ -37,9 +51,17 @@ class DepartmentUsersSeeder extends Seeder
 
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            $this->command->warn('ข้าม DepartmentUsersSeeder: สร้าง mock users เฉพาะ local/testing');
+
+            return;
+        }
+
         $password = env('VERTEXPL_ADMIN_PASSWORD');
         if (! is_string($password) || $password === '') {
-            throw new RuntimeException('Set VERTEXPL_ADMIN_PASSWORD before running DepartmentUsersSeeder.');
+            $this->command->warn('ข้าม DepartmentUsersSeeder: กรุณากำหนด VERTEXPL_ADMIN_PASSWORD');
+
+            return;
         }
 
         Validator::make(
@@ -61,45 +83,40 @@ class DepartmentUsersSeeder extends Seeder
             throw new RuntimeException('Required department roles are missing: '.implode(', ', $missing));
         }
 
-        $departments = Department::query()->whereIn('code', self::DEPARTMENTS)->where('is_active', true)->get()->keyBy('code');
-        if ($missing = array_diff(self::DEPARTMENTS, $departments->keys()->all())) {
-            throw new RuntimeException('Required active departments are missing: '.implode(', ', $missing));
-        }
+        $created = 0;
 
-        $accounts = [];
-        foreach (self::DEPARTMENTS as $code) {
-            foreach (self::PROFILES as $key => $profile) {
-                $accounts[] = [
-                    'email' => strtolower($code).'.'.$key.'@mock.vertexpl.local',
-                    'name' => $profile['label'].' '.$departments[$code]->name_th,
-                    'department' => $departments[$code],
-                    'profile' => $profile,
-                ];
-            }
-        }
+        DB::transaction(function () use ($roles, $password, &$created): void {
+            $hash = Hash::make($password);
 
-        $existing = User::withTrashed()->whereIn('email', array_column($accounts, 'email'))->pluck('email')->all();
-        if ($existing) {
-            throw new RuntimeException('Refusing to overwrite existing accounts: '.implode(', ', $existing));
-        }
+            foreach (self::DEPARTMENTS as $code => [$nameTh, $nameEn]) {
+                $department = Department::withTrashed()->firstOrCreate(
+                    ['code' => $code],
+                    ['name_th' => $nameTh, 'name_en' => $nameEn, 'is_active' => true]
+                );
 
-        DB::transaction(function () use ($accounts, $roles, $password): void {
-            foreach ($accounts as $account) {
-                $user = User::create([
-                    'name' => $account['name'],
-                    'email' => $account['email'],
-                    'department_id' => $account['department']->id,
-                    'department_role' => $account['profile']['department_role'],
-                    'password' => Hash::make($password),
-                    'email_verified_at' => now(),
-                    'is_active' => true,
-                ]);
+                foreach (self::PROFILES as $key => $profile) {
+                    $email = strtolower($code).'.'.$key.'@mock.vertexpl.local';
+                    if (User::withTrashed()->where('email', $email)->exists()) {
+                        continue;
+                    }
 
-                $user->syncRoles(array_map(fn (string $name) => $roles[$name], $account['profile']['roles']));
+                    $user = User::create([
+                        'name' => $profile['label'].' '.$department->name_th,
+                        'email' => $email,
+                        'department_id' => $department->id,
+                        'department_role' => $profile['department_role'],
+                        'password' => $hash,
+                        'email_verified_at' => now(),
+                        'is_active' => true,
+                    ]);
+
+                    $user->syncRoles(array_map(fn (string $name) => $roles[$name], $profile['roles']));
+                    $created++;
+                }
             }
         });
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
-        $this->command->info('Created '.count($accounts).' department users (head + member per department).');
+        $this->command->info("DepartmentUsersSeeder: created {$created} department users.");
     }
 }

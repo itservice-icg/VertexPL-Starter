@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             NcrFoundationSeeder::class,
             SystemSettingSeeder::class,
+            DepartmentUsersSeeder::class,
         ]);
     }
 }
