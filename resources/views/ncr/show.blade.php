@@ -1,52 +1,24 @@
 <x-app-layout>
     @php
-    $fmDispositionLabels = [
-    'ACCEPT_AS_IS' => 'เสนอขอรับใช้ตามสภาพ',
-    'HOLD_STATUS' => 'เสนอติดสถานะ',
-    'SEND_TO_RD' => 'ส่งให้ RD',
-    'REWORK' => 'REWORK / ให้แก้ไขงาน',
-    'SUPPLIER_COORDINATION' => 'ส่งให้จัดซื้อ-ประสานงานผู้ผลิต',
-    'CUSTOMER_COORDINATION' => 'ส่งฝ่ายขาย-ประสานงานลูกค้า',
-    'CONDITIONAL_ACCEPTANCE' => 'เสนอขอรับภายใต้เงื่อนไข',
-    'RETURN_TO_SUPPLIER' => 'RETURN / ส่งคืน / แลกเปลี่ยน / ลดหนี้ / ชดเชย',
-    'SCRAP' => 'SCRAP / เสนอทำลาย',
-    'RECALL' => 'RECALL',
-    'OTHER' => 'OTHERS / อื่น ๆ',
-    ];
-    $dispositionOrder = array_flip([
-        'ACCEPT_AS_IS',
-        'HOLD_STATUS',
-        'SEND_TO_RD',
-        'REWORK',
-        'SUPPLIER_COORDINATION',
-        'CUSTOMER_COORDINATION',
-        'CONDITIONAL_ACCEPTANCE',
-        'RETURN_TO_SUPPLIER',
-        'SCRAP',
-        'RECALL',
-        'OTHER',
-    ]);
+    $fmDispositionLabels = config('ncr.disposition_type_labels');
+    $dispositionOrder = array_flip(array_keys($fmDispositionLabels));
     $dispositionTypes = $dispositionTypes->sortBy(
         fn ($type) => sprintf('%02d-%s', $dispositionOrder[$type->code] ?? 99, $type->code)
     )->values();
 
-    $flowSteps = [
-    ['status' => 'DRAFT', 'label' => config('ncr.status_labels.DRAFT')],
-    ['status' => 'INITIAL_REVIEW', 'label' => config('ncr.status_labels.INITIAL_REVIEW')],
-    ['status' => 'RETURNED_FOR_CORRECTION', 'label' => config('ncr.status_labels.RETURNED_FOR_CORRECTION')],
-    ['status' => 'PENDING_MANAGER_APPROVAL', 'label' => config('ncr.status_labels.PENDING_MANAGER_APPROVAL')],
-    ['status' => 'RETURNED_FOR_DISPOSITION_REVISION', 'label' => config('ncr.status_labels.RETURNED_FOR_DISPOSITION_REVISION')],
-    ['status' => 'DISPOSITION_APPROVED', 'label' => config('ncr.status_labels.DISPOSITION_APPROVED')],
-    ['status' => 'ACTION_IN_PROGRESS', 'label' => config('ncr.status_labels.ACTION_IN_PROGRESS')],
-    ['status' => 'PENDING_ACTION_VERIFICATION', 'label' => config('ncr.status_labels.PENDING_ACTION_VERIFICATION')],
-    ['status' => 'RETURNED_FOR_REWORK', 'label' => config('ncr.status_labels.RETURNED_FOR_REWORK')],
-    ['status' => 'QA_VERIFIED', 'label' => config('ncr.status_labels.QA_VERIFIED')],
-    ['status' => 'CLOSED', 'label' => config('ncr.status_labels.CLOSED')],
-    ];
-    // Destruction approval is a technical sub-state; the Flow places it in the action branch.
-    $trackerStatus = $ncr->current_status === 'PENDING_DESTRUCTION_APPROVAL'
-    ? 'ACTION_IN_PROGRESS'
-    : $ncr->current_status;
+    // Stepper shows only the main path. Return / sub-states are placed on the step
+    // the NCR is currently sitting at, and flagged so they are not shown as "done".
+    $flowSteps = collect([
+        'DRAFT', 'INITIAL_REVIEW', 'PENDING_MANAGER_APPROVAL', 'DISPOSITION_APPROVED',
+        'ACTION_IN_PROGRESS', 'PENDING_ACTION_VERIFICATION', 'QA_VERIFIED', 'CLOSED',
+    ])->map(fn ($status) => ['status' => $status, 'label' => config('ncr.status_labels.'.$status)])->all();
+    $trackerStatus = [
+        'RETURNED_FOR_CORRECTION' => 'DRAFT',
+        'RETURNED_FOR_DISPOSITION_REVISION' => 'INITIAL_REVIEW',
+        'PENDING_DESTRUCTION_APPROVAL' => 'ACTION_IN_PROGRESS',
+        'RETURNED_FOR_REWORK' => 'ACTION_IN_PROGRESS',
+    ][$ncr->current_status] ?? $ncr->current_status;
+    $isReturnedStatus = \Illuminate\Support\Str::startsWith($ncr->current_status, 'RETURNED_');
     $currentFlowStep = collect($flowSteps)->search(fn ($step) => $step['status'] === $trackerStatus);
     $currentFlowStep = $currentFlowStep === false ? -1 : $currentFlowStep;
     $viewer = auth()->user();
@@ -74,7 +46,7 @@
     ], true) ? trim((string) $currentHistory?->action_note) : '';
     $latestInitialReview = $ncr->initialReviews->sortByDesc('review_round')->first();
     $reviewResultLabels = ['COMPLETE' => 'ข้อมูลครบถ้วน', 'INCOMPLETE' => 'ข้อมูลไม่ครบ — ส่งกลับแก้ไข'];
-    $dispositionStatusLabels = ['DRAFT' => 'ฉบับร่าง', 'PENDING' => 'รอพิจารณา', 'APPROVED' => 'อนุมัติแล้ว', 'REJECTED' => 'ส่งกลับแก้ไข'];
+    $dispositionStatusLabels = config('ncr.disposition_status_labels');
     $ownerDepartment = $currentDisposition?->responsibleDepartment ?: $ncr->reporterDepartment;
     $isCorrectiveActionProposer = $viewer->can('ncr.action.manage')
         && ($viewer->hasRole('Super Admin') || (int) $viewer->department_id === (int) $currentDisposition?->responsible_department_id);
@@ -310,7 +282,7 @@
                 <span class="ncr-progress-details__status">
                     <small>ขั้นที่ {{ $currentFlowStep >= 0 ? $currentFlowStep + 1 : '-' }} / {{ count($flowSteps) }}</small>
                     @if($ncr->current_status !== 'CLOSED')
-                    <strong>{{ config('ncr.status_labels.'.$trackerStatus, $trackerStatus) }}</strong>
+                    <strong>{{ config('ncr.status_labels.'.$ncr->current_status, $ncr->current_status) }}</strong>
                     @elseif($ncr->closure?->closed_at)
                     <small>ปิดเมื่อ {{ \App\Support\ThaiDateFormatter::formatDateTime($ncr->closure->closed_at, config('app.display_timezone')) }}</small>
                     @endif
@@ -323,10 +295,14 @@
                         @if(! $loop->last)
                         <span class="absolute left-1/2 top-4 h-0.5 w-full {{ $index < $currentFlowStep ? 'bg-indigo-500' : 'bg-slate-200' }}" aria-hidden="true"></span>
                         @endif
-                        <span class="relative z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold {{ $index < $currentFlowStep ? 'bg-indigo-600 text-white' : ($index === $currentFlowStep ? 'bg-indigo-100 text-indigo-700 ring-2 ring-indigo-500 ring-offset-2' : 'bg-slate-100 text-slate-500') }}">
+                        @php($isCurrentStep = $index === $currentFlowStep)
+                        <span class="relative z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold {{ $index < $currentFlowStep ? 'bg-indigo-600 text-white' : ($isCurrentStep ? ($isReturnedStatus ? 'bg-amber-100 text-amber-800 ring-2 ring-amber-500 ring-offset-2' : 'bg-indigo-100 text-indigo-700 ring-2 ring-indigo-500 ring-offset-2') : 'bg-slate-100 text-slate-500') }}" @if($isCurrentStep) aria-current="step" @endif>
                             {{ $index + 1 }}
                         </span>
-                        <span class="mt-2 text-xs font-semibold {{ $index === $currentFlowStep ? 'text-indigo-700' : 'text-slate-600' }}">{{ $step['label'] }}</span>
+                        <span class="mt-2 text-xs font-semibold {{ $isCurrentStep ? ($isReturnedStatus ? 'text-amber-800' : 'text-indigo-700') : 'text-slate-600' }}">{{ $step['label'] }}</span>
+                        @if($isCurrentStep && $trackerStatus !== $ncr->current_status)
+                        <span class="mt-1 rounded-full px-2 py-0.5 text-[11px] font-semibold {{ $isReturnedStatus ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' }}">{{ config('ncr.status_labels.'.$ncr->current_status, $ncr->current_status) }}</span>
+                        @endif
                     </li>
                     @endforeach
                 </ol>
@@ -647,7 +623,9 @@
                 <form id="destruction-decision" method="POST" action="{{ route('ncr.destruction-decision', $ncr) }}" class="ncr-stage-card space-y-4 border-amber-200 bg-amber-50 p-5" data-confirm data-confirm-always data-confirm-title="ยืนยันผลการพิจารณาทำลาย" data-confirm-text="กรุณาตรวจสอบผลการพิจารณา SCRAP ก่อนยืนยัน" data-confirm-button="ยืนยันผล">@csrf
                     <input type="hidden" name="version_no" value="{{ $ncr->version_no }}">
                     <h2 class="font-bold text-amber-900">การอนุมัติกรณีทำลาย (S = Scrap)</h2>
-                    <textarea name="decision_note" rows="3" placeholder="หมายเหตุการพิจารณา" class="w-full rounded-lg border-slate-300"></textarea>
+                    <label for="destruction_decision_note" class="block text-sm font-medium">หมายเหตุการพิจารณา</label>
+                    <textarea id="destruction_decision_note" name="decision_note" rows="3" placeholder="ต้องระบุเหตุผลเมื่อไม่อนุมัติ" aria-invalid="{{ $errors->has('decision_note') ? 'true' : 'false' }}" @if($errors->has('decision_note')) aria-describedby="destruction-decision-note-error" @endif class="w-full rounded-lg border-slate-300">{{ old('decision_note') }}</textarea>
+                    @error('decision_note') <p id="destruction-decision-note-error" class="text-xs text-red-600" role="alert">{{ $message }}</p> @enderror
                     <div class="grid gap-2 sm:grid-cols-2">
                         <button name="decision" value="APPROVED" class="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white">อนุมัติทำลาย</button>
                         <button name="decision" value="REJECTED" class="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white">ไม่อนุมัติ / ส่งทบทวน</button>
@@ -739,7 +717,7 @@
                             <td class="px-3 py-2">Part {{ $signoff->form_part }}</td>
                             <td class="px-3 py-2">{{ $signoff->signoff_stage }}</td>
                             <td class="px-3 py-2">{{ $signoff->signer?->name ?: $signoff->signer_name_snapshot ?: '-' }}</td>
-                            <td class="px-3 py-2">{{ $signoff->signoff_result ?: 'RECORDED' }} · {{ \App\Support\ThaiDateFormatter::formatDateTime($signoff->signed_at, config('app.display_timezone')) }}@if($signoff->signoff_note)<br>{{ $signoff->signoff_note }}@endif</td>
+                            <td class="px-3 py-2">{{ config('ncr.signoff_result_labels.'.($signoff->signoff_result ?: 'RECORDED'), $signoff->signoff_result) }} · {{ \App\Support\ThaiDateFormatter::formatDateTime($signoff->signed_at, config('app.display_timezone')) }}@if($signoff->signoff_note)<br>{{ $signoff->signoff_note }}@endif</td>
                         </tr>@endforeach</tbody>
                 </table>
             </div>
@@ -752,9 +730,9 @@
                         <div class="font-semibold" title="{{ $history->to_status }}">{{ $historyLabel }}</div>
                         <div class="text-xs text-slate-500">ดำเนินการโดย: {{ optional($history->changedBy)->name ?: 'ไม่ระบุผู้ใช้' }}</div>
                         @if($history->action_code === 'SUBMIT_DISPOSITION')
-                            <div class="text-xs font-medium text-amber-700">รอการพิจารณาโดย: ผู้จัดการโรงงาน / รองกรรมการผู้จัดการ</div>
+                            <div class="text-xs font-medium text-amber-700">รอการพิจารณาโดย: {{ config('ncr.disposition_approver_label') }}</div>
                         @endif
-                        <div class="text-xs text-slate-500">{{ $history->action_code }} · {{ \App\Support\ThaiDateFormatter::formatDateTime($history->changed_at, config('app.display_timezone')) }}</div>@if($history->action_note)<p class="mt-1 text-sm">{{ $history->action_note }}</p>@endif
+                        <div class="text-xs text-slate-500" title="{{ $history->action_code }}">{{ \App\Support\ThaiDateFormatter::formatDateTime($history->changed_at, config('app.display_timezone')) }}</div>@if($history->action_note)<p class="mt-1 text-sm">{{ $history->action_note }}</p>@endif
                     </li>@endforeach</ol>
             </div>
         </details>

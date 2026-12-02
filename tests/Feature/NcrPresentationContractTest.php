@@ -84,7 +84,8 @@ class NcrPresentationContractTest extends TestCase
 
         $reportView = file_get_contents(resource_path('views/ncr/show.blade.php'));
         $this->assertIsString($reportView);
-        $this->assertStringContainsString('รอการพิจารณาโดย: ผู้จัดการโรงงาน / รองกรรมการผู้จัดการ', $reportView);
+        $this->assertStringContainsString("รอการพิจารณาโดย: {{ config('ncr.disposition_approver_label') }}", $reportView);
+        $this->assertSame('ผู้จัดการโรงงาน / รองกรรมการผู้จัดการ', config('ncr.disposition_approver_label'));
 
         $this->assertIsString($correctiveActionForm);
         $this->assertSame(0, substr_count($correctiveActionForm, 'class="ncr-stage-kicker">Action record'));
