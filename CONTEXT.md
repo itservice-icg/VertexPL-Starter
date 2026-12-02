@@ -2,6 +2,10 @@
 
 This glossary defines the NCR lifecycle terms used by the application.
 
+## Report scope
+
+**One product per NCR**: An NCR covers exactly one product for one customer. When a customer has several non-conforming products, a separate NCR is opened for each. _Avoid_: multi-item NCRs.
+
 ## Lifecycle
 
 **Draft (`DRAFT`)**: An NCR report being prepared by its reporter. Submitting it moves directly into Initial Review; resubmitting after correction returns it to Initial Review as well.

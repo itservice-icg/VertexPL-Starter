@@ -41,7 +41,7 @@ php artisan serve
 
 #### Seed ข้อมูลพื้นฐาน
 
-การสร้างข้อมูลพื้นฐานทั้งหมด (roles, permissions, NCR master data และ settings):
+การสร้างข้อมูลพื้นฐานทั้งหมด (roles, permissions, NCR master data และ settings) และใน `local`/`testing` จะสร้างหน่วยงานพร้อม mock users ของ `DepartmentUsersSeeder` ด้วย (รันซ้ำได้):
 
 ```bash
 php artisan db:seed --class=DatabaseSeeder
@@ -115,7 +115,7 @@ php artisan db:seed --class=NcrMockupSeeder
 ## NCR mock users
 
 หน้า `/dev` ใช้ได้เฉพาะ `APP_ENV=local` หรือ `testing` และแสดงบัญชีที่ active ซึ่งมี email ลงท้าย `@mock.vertexpl.local` หรือ role `Super Admin` / `Administrator`.
-แต่ละบัญชีแสดง email ที่ใช้ระบุตัวผู้ใช้, Role ระบบ, หน่วยงาน และตำแหน่งในหน่วยงาน
+แต่ละบัญชีแสดง email ที่ใช้ระบุตัวผู้ใช้, Role ระบบ, หน่วยงาน และตำแหน่งในหน่วยงาน โดยจัดกลุ่มตามหน่วยงานเรียงตามชื่อ และกลุ่มผู้ดูแลระบบ (Administrator) อยู่บนสุดเสมอ
 กด **เข้าใช้บัญชีนี้** เพื่อเข้าสู่ระบบเป็นบัญชีนั้นทันทีโดยไม่ต้องกรอกรหัสผ่าน; ระบบใช้สิทธิ์เดิมของบัญชีและบันทึก audit action `auth.login.dev`.
 หากไม่มีบัญชีจะแสดงคำแนะนำให้สร้าง mock users ด้วย `NcrMockupSeeder` หรือ `NcrReporterUsersSeeder` ตามขั้นตอนด้านล่าง
 ทั้ง GET และ POST ของ `/dev` จะตอบ 404 ใน environment อื่น ส่วน `/login` ใช้รหัสผ่านตามปกติ
@@ -148,6 +148,22 @@ php artisan db:seed --class=NcrReporterUsersSeeder
 | วิศวกรรม | `eng01`–`eng05`@mock.vertexpl.local |
 | จัดซื้อ | `prc01`–`prc05`@mock.vertexpl.local |
 | คลังสินค้า | `wh01`–`wh05`@mock.vertexpl.local |
+
+### ผู้ใช้หน่วยงานละ 2 บัญชี (หัวหน้า + สมาชิก)
+
+`DepartmentUsersSeeder` สร้างหน่วยงาน 11 หน่วยงานตาม `docs/แผนก.md` (หากยังไม่มี) และบัญชีหน่วยงานละ 2 บัญชี รวม 22 บัญชี รหัสผ่านอ่านจาก `VERTEXPL_ADMIN_PASSWORD`
+seeder นี้รันซ้ำได้ บัญชีหรือหน่วยงานที่มีอยู่แล้วจะถูกข้าม ถ้าไม่ได้ตั้งรหัสผ่านจะข้ามทั้ง seeder และจะไม่ทำงานนอก `local`/`testing` (`DatabaseSeeder` เรียกใช้ให้อัตโนมัติ)
+
+```bash
+php artisan db:seed --class=DepartmentUsersSeeder
+```
+
+| บัญชี | บทบาทในหน่วยงาน | Role ในระบบ |
+|---|---|---|
+| `<code>.head@mock.vertexpl.local` | หัวหน้าหน่วยงาน (`DEPARTMENT_HEAD`) | NCR Reporter + Responsible Department |
+| `<code>.member@mock.vertexpl.local` | สมาชิก (`MEMBER`) | NCR Reporter |
+
+`<code>` คือรหัสหน่วยงานตัวพิมพ์เล็ก: `she`, `pur`, `hrd`, `it`, `acc`, `qa`, `prod`, `log`, `rnd`, `eng`, `lab`
 
 ## NCR permissions และลำดับงาน
 
