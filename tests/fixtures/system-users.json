@@ -1,0 +1,758 @@
+{
+    "departments": [
+        {
+            "code": "MOCK-NCR-PROD",
+            "name_th": "ฝ่ายผลิต",
+            "is_active": false
+        },
+        {
+            "code": "QC",
+            "name_th": "ฝ่ายควบคุมคุณภาพ \/ ประกันคุณภาพ",
+            "is_active": true
+        },
+        {
+            "code": "MOCK-NCR-ENG",
+            "name_th": "ฝ่ายวิศวกรรม",
+            "is_active": false
+        },
+        {
+            "code": "MOCK-NCR-WH",
+            "name_th": "ฝ่ายคลังสินค้า",
+            "is_active": false
+        },
+        {
+            "code": "MOCK-NCR-PRC",
+            "name_th": "ฝ่ายจัดซื้อ",
+            "is_active": false
+        },
+        {
+            "code": "MGMT",
+            "name_th": "ฝ่ายบริหาร",
+            "is_active": true
+        },
+        {
+            "code": "Administrator",
+            "name_th": "ผู้ดูแลระบบ",
+            "is_active": true
+        },
+        {
+            "code": "SHE",
+            "name_th": "ความปลอดภัยและสิ่งแวดล้อม",
+            "is_active": true
+        },
+        {
+            "code": "PUR",
+            "name_th": "จัดซื้อโรงงาน",
+            "is_active": true
+        },
+        {
+            "code": "HRD",
+            "name_th": "ทรัพยากร-พัฒนาบุคลากร",
+            "is_active": true
+        },
+        {
+            "code": "IT",
+            "name_th": "เทคโนโลยีสารสนเทศ",
+            "is_active": true
+        },
+        {
+            "code": "ACC",
+            "name_th": "บัญชี",
+            "is_active": true
+        },
+        {
+            "code": "QA",
+            "name_th": "ประกันคุณภาพ",
+            "is_active": true
+        },
+        {
+            "code": "PROD",
+            "name_th": "ผลิต",
+            "is_active": true
+        },
+        {
+            "code": "LOG",
+            "name_th": "โลจิสติกส์",
+            "is_active": true
+        },
+        {
+            "code": "RND",
+            "name_th": "วิจัยและพัฒนา",
+            "is_active": true
+        },
+        {
+            "code": "ENG",
+            "name_th": "วิศวกรรม",
+            "is_active": true
+        },
+        {
+            "code": "LAB",
+            "name_th": "ห้องปฏิบัติการ",
+            "is_active": true
+        }
+    ],
+    "users": [
+        {
+            "email": "admin@example.com",
+            "name": "VertexPL Administrator",
+            "department": "Administrator",
+            "department_role": "ADMIN",
+            "roles": [
+                "Super Admin"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "production.manager01@mock.vertexpl.local",
+            "name": "ผจก.แผนกที่เปิด NCR",
+            "department": "MOCK-NCR-PROD",
+            "department_role": "PLANT_MANAGER",
+            "roles": [
+                "NCR Initial Reviewer"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "production.reporter01@mock.vertexpl.local",
+            "name": "ผู้รายงาน",
+            "department": "MOCK-NCR-PROD",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "qa.supervisor01@mock.vertexpl.local",
+            "name": "QA",
+            "department": "QC",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "QA"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "engineering.staff01@mock.vertexpl.local",
+            "name": "หน่วยงานรับผิดชอบ - วิศวกรรม",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "warehouse.staff01@mock.vertexpl.local",
+            "name": "หน่วยงานรับผิดชอบ - คลังสินค้า",
+            "department": "MOCK-NCR-WH",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "purchasing.coordinator01@mock.vertexpl.local",
+            "name": "หน่วยงานรับผิดชอบ - จัดซื้อ",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "deputy.managing.director01@mock.vertexpl.local",
+            "name": "รองกรรมการผู้จัดการ",
+            "department": "MGMT",
+            "department_role": "MEMBER",
+            "roles": [
+                "Plant Manager",
+                "Deputy Managing Director"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "plant.manager01@mock.vertexpl.local",
+            "name": "กรรมการผู้จัดการ",
+            "department": "MGMT",
+            "department_role": "EXECUTIVE",
+            "roles": [
+                "Managing Director"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng01@mock.vertexpl.local",
+            "name": "ผู้รายงานวิศวกรรม 01",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng02@mock.vertexpl.local",
+            "name": "ผู้รายงานวิศวกรรม 02",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng03@mock.vertexpl.local",
+            "name": "ผู้รายงานวิศวกรรม 03",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng04@mock.vertexpl.local",
+            "name": "ผู้รายงานวิศวกรรม 04",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng05@mock.vertexpl.local",
+            "name": "ผู้รายงานวิศวกรรม 05",
+            "department": "MOCK-NCR-ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prc01@mock.vertexpl.local",
+            "name": "ผู้รายงานจัดซื้อ 01",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prc02@mock.vertexpl.local",
+            "name": "ผู้รายงานจัดซื้อ 02",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prc03@mock.vertexpl.local",
+            "name": "ผู้รายงานจัดซื้อ 03",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prc04@mock.vertexpl.local",
+            "name": "ผู้รายงานจัดซื้อ 04",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prc05@mock.vertexpl.local",
+            "name": "ผู้รายงานจัดซื้อ 05",
+            "department": "MOCK-NCR-PRC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "wh01@mock.vertexpl.local",
+            "name": "ผู้รายงานคลังสินค้า 01",
+            "department": "MOCK-NCR-WH",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "wh02@mock.vertexpl.local",
+            "name": "ผู้รายงานคลังสินค้า 02",
+            "department": "MOCK-NCR-WH",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "wh03@mock.vertexpl.local",
+            "name": "ผู้รายงานคลังสินค้า 03",
+            "department": "MOCK-NCR-WH",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "wh04@mock.vertexpl.local",
+            "name": "ผู้รายงานคลังสินค้า 04",
+            "department": "MOCK-NCR-WH",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "wh05@mock.vertexpl.local",
+            "name": "ผู้รายงานคลังสินค้า 05",
+            "department": "MOCK-NCR-WH",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "qa.supervisor02@mock.vertexpl.local",
+            "name": "QA2",
+            "department": "QC",
+            "department_role": "MEMBER",
+            "roles": [
+                "QA"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "she.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก ความปลอดภัยและสิ่งแวดล้อม",
+            "department": "SHE",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "she.member@mock.vertexpl.local",
+            "name": "พนักงาน ความปลอดภัยและสิ่งแวดล้อม",
+            "department": "SHE",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "pur.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก จัดซื้อโรงงาน",
+            "department": "PUR",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "pur.member@mock.vertexpl.local",
+            "name": "พนักงาน จัดซื้อโรงงาน",
+            "department": "PUR",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "hrd.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก ทรัพยากร-พัฒนาบุคลากร",
+            "department": "HRD",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "hrd.member@mock.vertexpl.local",
+            "name": "พนักงาน ทรัพยากร-พัฒนาบุคลากร",
+            "department": "HRD",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "it.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก เทคโนโลยีสารสนเทศ",
+            "department": "IT",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "it.member@mock.vertexpl.local",
+            "name": "พนักงาน เทคโนโลยีสารสนเทศ",
+            "department": "IT",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "acc.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก บัญชี",
+            "department": "ACC",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "acc.member@mock.vertexpl.local",
+            "name": "พนักงาน บัญชี",
+            "department": "ACC",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "qa.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก ประกันคุณภาพ",
+            "department": "QA",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "qa.member@mock.vertexpl.local",
+            "name": "พนักงาน ประกันคุณภาพ",
+            "department": "QA",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prod.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก ผลิต",
+            "department": "PROD",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "prod.member@mock.vertexpl.local",
+            "name": "พนักงาน ผลิต",
+            "department": "PROD",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "log.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก โลจิสติกส์",
+            "department": "LOG",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "log.member@mock.vertexpl.local",
+            "name": "พนักงาน โลจิสติกส์",
+            "department": "LOG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "rnd.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก วิจัยและพัฒนา",
+            "department": "RND",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "rnd.member@mock.vertexpl.local",
+            "name": "พนักงาน วิจัยและพัฒนา",
+            "department": "RND",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก วิศวกรรม",
+            "department": "ENG",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "eng.member@mock.vertexpl.local",
+            "name": "พนักงาน วิศวกรรม",
+            "department": "ENG",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "lab.head@mock.vertexpl.local",
+            "name": "หัวหน้าแผนก ห้องปฏิบัติการ",
+            "department": "LAB",
+            "department_role": "DEPARTMENT_HEAD",
+            "roles": [
+                "NCR Reporter",
+                "Responsible Department"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        },
+        {
+            "email": "lab.member@mock.vertexpl.local",
+            "name": "พนักงาน ห้องปฏิบัติการ",
+            "department": "LAB",
+            "department_role": "MEMBER",
+            "roles": [
+                "NCR Reporter"
+            ],
+            "direct_permissions": [],
+            "is_active": true
+        }
+    ],
+    "department_roles": [
+        {
+            "code": "MEMBER",
+            "name_th": "สมาชิก"
+        },
+        {
+            "code": "DEPARTMENT_HEAD",
+            "name_th": "หัวหน้าหน่วยงาน"
+        },
+        {
+            "code": "EXECUTIVE",
+            "name_th": "ผู้บริหาร"
+        },
+        {
+            "code": "PLANT_MANAGER",
+            "name_th": "ผู้จัดการโรงงาน"
+        },
+        {
+            "code": "ADMIN",
+            "name_th": "ผู้ดูแลระบบ"
+        }
+    ],
+    "roles": {
+        "Super Admin": [
+            "dashboard.view",
+            "department-roles.manage",
+            "departments.create",
+            "departments.delete",
+            "departments.update",
+            "departments.view",
+            "imports.create",
+            "imports.view",
+            "ncr.action.manage",
+            "ncr.action.verify",
+            "ncr.close",
+            "ncr.create",
+            "ncr.destruction.approve",
+            "ncr.disposition.approve",
+            "ncr.disposition.manage",
+            "ncr.master.manage",
+            "ncr.qa.followup",
+            "ncr.report",
+            "ncr.review",
+            "ncr.submit",
+            "ncr.update",
+            "ncr.view",
+            "ncr.view.all",
+            "permissions.manage",
+            "permissions.view",
+            "roles.create",
+            "roles.delete",
+            "roles.update",
+            "roles.view",
+            "system.audit.view",
+            "system.settings",
+            "users.create",
+            "users.delete",
+            "users.update",
+            "users.view"
+        ],
+        "Administrator": [
+            "dashboard.view",
+            "departments.create",
+            "departments.update",
+            "departments.view",
+            "imports.create",
+            "imports.view",
+            "ncr.view",
+            "ncr.view.all",
+            "roles.view",
+            "users.create",
+            "users.update",
+            "users.view"
+        ],
+        "Viewer": [
+            "dashboard.view"
+        ],
+        "NCR Reporter": [
+            "dashboard.view",
+            "ncr.create",
+            "ncr.submit",
+            "ncr.update",
+            "ncr.view"
+        ],
+        "NCR Initial Reviewer": [
+            "dashboard.view",
+            "ncr.create",
+            "ncr.disposition.manage",
+            "ncr.review",
+            "ncr.view"
+        ],
+        "Plant Manager": [
+            "dashboard.view",
+            "ncr.create",
+            "ncr.disposition.approve",
+            "ncr.report",
+            "ncr.view"
+        ],
+        "Deputy Managing Director": [
+            "dashboard.view",
+            "ncr.report",
+            "ncr.view"
+        ],
+        "Managing Director": [
+            "dashboard.view",
+            "ncr.destruction.approve",
+            "ncr.report",
+            "ncr.view"
+        ],
+        "Responsible Department": [
+            "dashboard.view",
+            "ncr.action.manage",
+            "ncr.create",
+            "ncr.view"
+        ],
+        "Action Verifier": [
+            "dashboard.view",
+            "ncr.action.verify",
+            "ncr.create",
+            "ncr.view"
+        ],
+        "QA": [
+            "dashboard.view",
+            "ncr.action.verify",
+            "ncr.close",
+            "ncr.create",
+            "ncr.disposition.manage",
+            "ncr.qa.followup",
+            "ncr.report",
+            "ncr.review",
+            "ncr.view"
+        ]
+    }
+}
