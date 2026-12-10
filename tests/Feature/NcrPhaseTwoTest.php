@@ -527,6 +527,6 @@ class NcrPhaseTwoTest extends TestCase
     {
         $item=['product_id'=>$this->product->id,'product_code'=>'P001','product_name'=>'Product A','lot_no'=>'LOT-1','defect_quantity'=>2,'total_quantity'=>10,'unit_name'=>'PCS','problem_description'=>'พบความผิดปกติ'];
         foreach(['product_id','product_code','product_name','lot_no','po_no','batch_no','defect_quantity','total_quantity','unit_name'] as $field)if(array_key_exists($field,$overrides))$item[$field]=$overrides[$field];
-        return array_merge(['report_date'=>'2026-08-20','found_date'=>'2026-08-20','problem_type_id'=>$this->problemType->id,'severity_level_id'=>$this->severity->id,'problem_description'=>'พบความผิดปกติ','customer_id'=>$this->customer->id,'items'=>[$item]],$overrides);
+        return array_merge(['report_date'=>'2026-08-20','found_date'=>'2026-08-20','related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id'=>$this->problemType->id,'severity_level_id'=>$this->severity->id,'problem_description'=>'พบความผิดปกติ','customer_id'=>$this->customer->id,'items'=>[$item]],$overrides);
     }
 }

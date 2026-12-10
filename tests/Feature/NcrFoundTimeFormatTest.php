@@ -43,7 +43,7 @@ class NcrFoundTimeFormatTest extends TestCase
             'found_time' => '11:28:00',
             'reporter_id' => $user->id,
             'reporter_department_id' => $department->id,
-            'problem_type_id' => $problemType->id,
+            'related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id' => $problemType->id,
             'severity_level_id' => $severity->id,
             'defect_quantity' => 1,
             'total_quantity' => 10,

@@ -94,7 +94,7 @@ class NcrFlowBoundaryTest extends TestCase
             'found_date' => '2026-08-20',
             'reporter_id' => $reporter->id,
             'reporter_department_id' => $this->department->id,
-            'problem_type_id' => $this->problemType->id,
+            'related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id' => $this->problemType->id,
             'severity_level_id' => $this->severityLevel->id,
             'defect_quantity' => 1,
             'total_quantity' => 10,

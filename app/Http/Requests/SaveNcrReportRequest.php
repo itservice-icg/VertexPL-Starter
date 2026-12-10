@@ -89,7 +89,7 @@ class SaveNcrReportRequest extends FormRequest
             'legacy_form_scope_code'=>['nullable', $this->formScopeRule()],
             'legacy_form_scope_codes'=>['nullable','array','max:1'],
             'legacy_form_scope_codes.*'=>['required', $this->formScopeRule(), 'distinct'],
-            'reporter_department_id'=>['nullable','exists:departments,id'],'related_department_id'=>['nullable','exists:departments,id'],'problem_type_id'=>['required','exists:problem_types,id'],'severity_level_id'=>['nullable','exists:severity_levels,id'],
+            'reporter_department_id'=>['nullable','exists:departments,id'],'related_department_id'=>['required','exists:departments,id'],'problem_type_id'=>['required','exists:problem_types,id'],'severity_level_id'=>['nullable','exists:severity_levels,id'],
             'customer_id'=>['required','integer','exists:customers,id'],
             'company_name'=>['nullable','string','max:255'],
             'generic_name'=>['nullable','string','max:255'],'supplier_id'=>['nullable','integer','exists:suppliers,id'],'supplier_name'=>['nullable','string','max:255'],'production_date'=>['nullable','date'],'found_location'=>['nullable','string','max:255'],
@@ -172,6 +172,8 @@ class SaveNcrReportRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'related_department_id.required' => 'กรุณาเลือกหน่วยงานที่พบปัญหา',
+            'related_department_id.exists' => 'ไม่พบหน่วยงานที่เลือก',
             'customer_id.required' => 'กรุณาเลือกลูกค้า',
             'customer_id.exists' => 'ไม่พบลูกค้าที่เลือก กรุณาเลือกลูกค้าจากทะเบียน',
             'items.required' => 'กรุณากรอกข้อมูลสินค้า',

@@ -260,7 +260,8 @@
                                 name="related_department_id"
                                 aria-invalid="{{ $errors->has('related_department_id') ? 'true' : 'false' }}"
                                 @if($errors->has('related_department_id')) aria-describedby="related-department-error" @endif
-                                class="mt-2 block min-h-[42px] w-full rounded-lg border border-slate-300 bg-white text-sm text-slate-900 shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500">
+                                class="mt-2 block min-h-[42px] w-full rounded-lg border border-slate-300 bg-white text-sm text-slate-900 shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500"
+                                required>
                                 <option value="">เลือกหน่วยงานที่พบปัญหา</option>
 
                                 @foreach($departments as $x)

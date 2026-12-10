@@ -156,7 +156,7 @@ class NcrBusinessReferenceTest extends TestCase
         return [
             'report_date' => '2026-10-14',
             'found_date' => '2026-10-14',
-            'problem_type_id' => \App\Models\ProblemType::where('code', 'RAW_MATERIAL')->value('id'),
+            'related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id' => \App\Models\ProblemType::where('code', 'RAW_MATERIAL')->value('id'),
             'severity_level_id' => \App\Models\SeverityLevel::where('code', 'MEDIUM')->value('id'),
             'problem_description' => 'พบสินค้าที่ไม่เป็นไปตามข้อกำหนด',
             'supplier_id' => $this->supplier->id,

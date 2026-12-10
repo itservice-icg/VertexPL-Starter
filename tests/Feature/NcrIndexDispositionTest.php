@@ -58,7 +58,7 @@ class NcrIndexDispositionTest extends TestCase
             'reporter_id' => $reporter->id,
             'reporter_department_id' => $department->id,
             'related_department_id' => $department->id,
-            'problem_type_id' => $problemType->id,
+            'related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id' => $problemType->id,
             'severity_level_id' => $severity->id,
             'defect_quantity' => 1,
             'total_quantity' => 10,

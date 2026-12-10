@@ -742,7 +742,7 @@ class NcrPhaseFourTest extends TestCase
         $this->actingAs($reporter)->post(route('ncr.store'), [
             'report_date' => now()->format('Y-m-d'),
             'found_date' => now()->format('Y-m-d'),
-            'problem_type_id' => $this->problem->id,
+            'related_department_id' => \App\Models\Department::query()->value('id'), 'problem_type_id' => $this->problem->id,
             'severity_level_id' => $this->severity->id,
             'problem_description' => 'พบความผิดปกติ',
             'customer_id' => $this->customer->id,
