@@ -23,8 +23,16 @@ test('NCR /dev renders active mock accounts (read-only)', async ({ page }, testI
   expect(count, 'Expected at least one active test account on /dev').toBeGreaterThan(0);
 
   const accounts = [];
+  const blocked = [];
   for (let i = 0; i < count; i++) {
     const form = forms.nth(i);
+    // Accounts in a closed department are shown greyed out with a disabled button and no user_id.
+    if ((await form.getAttribute('data-login-disabled')) === 'true') {
+      await expect(form.locator('button[disabled]')).toHaveCount(1);
+      await expect(form.locator('button[name="user_id"]')).toHaveCount(0);
+      blocked.push(await form.locator('button[disabled]').getAttribute('aria-label'));
+      continue;
+    }
     const userId = await form.locator('button[name="user_id"]').getAttribute('value');
     const label = await form.locator('button[name="user_id"]').getAttribute('aria-label');
     expect(userId, 'Missing user_id for account #' + (i + 1)).toBeTruthy();
@@ -34,8 +42,10 @@ test('NCR /dev renders active mock accounts (read-only)', async ({ page }, testI
 
   console.log('Discovered ' + accounts.length + ' active account(s) on /dev (read-only):');
   accounts.forEach((account) => console.log('- ' + account.label));
+  console.log('Blocked (closed department): ' + blocked.length);
+  expect(accounts.length, 'Expected at least one selectable account on /dev').toBeGreaterThan(0);
   await testInfo.attach('dev-accounts.json', {
-    body: Buffer.from(JSON.stringify(accounts, null, 2), 'utf8'),
+    body: Buffer.from(JSON.stringify({ accounts, blocked }, null, 2), 'utf8'),
     contentType: 'application/json',
   });
 });
