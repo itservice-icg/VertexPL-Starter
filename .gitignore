@@ -53,7 +53,7 @@
 /tests/e2e/reports/*.webm
 /tests/e2e/reports/*.har
 /tests/e2e/reports/*.trace
-
+tests/
 # Project archives and rollback copies are local backups, not source files.
 *.zip
 /VertexPL-old/
