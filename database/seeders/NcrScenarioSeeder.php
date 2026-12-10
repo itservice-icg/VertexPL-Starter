@@ -16,7 +16,7 @@ use RuntimeException;
 
 /**
  * Runs every NCR workflow case (same cases as NcrFullSystemTest) through the
- * real workflow service with active users in active departments only, and
+ * real workflow service with the designated account for each role (active\n * users in active departments only), and
  * keeps the data for manual inspection. Problem descriptions start with
  * [SCENARIO-TEST]. Idempotent; local/testing only.
  *
@@ -24,8 +24,15 @@ use RuntimeException;
  */
 class NcrScenarioSeeder extends Seeder
 {
-    private const MARKER = '[SCENARIO-TEST]';
-    private const ADMIN_EMAIL = 'admin@example.com';
+    private const MARKER = '[SCENARIO-TEST-ROLES]';
+    /** Designated actor per approval role: email => permission that must be present. */
+    private const ACTORS = [
+        'reviewer' => ['qa.supervisor01@mock.vertexpl.local', 'ncr.review'],
+        'manager' => ['deputy.managing.director01@mock.vertexpl.local', 'ncr.disposition.approve'],
+        'destroyer' => ['plant.manager01@mock.vertexpl.local', 'ncr.destruction.approve'],
+        'verifier' => ['qa.supervisor02@mock.vertexpl.local', 'ncr.action.verify'],
+        'qa' => ['qa.supervisor01@mock.vertexpl.local', 'ncr.close'],
+    ];
 
     private const CASES = [
         'happy' => ['happy path + NEED_MORE_TIME', 'she.member', 'PUR'],
@@ -40,7 +47,8 @@ class NcrScenarioSeeder extends Seeder
     ];
 
     private NcrWorkflowService $workflow;
-    private User $admin;
+    /** @var array<string, User> */
+    private array $actors = [];
 
     public function run(NcrWorkflowService $workflow): void
     {
@@ -51,7 +59,13 @@ class NcrScenarioSeeder extends Seeder
         }
 
         $this->workflow = $workflow;
-        $this->admin = $this->activeUser(self::ADMIN_EMAIL);
+        foreach (self::ACTORS as $key => [$email, $permission]) {
+            $user = $this->activeUser($email);
+            if (! $user->can($permission)) {
+                throw new RuntimeException("{$email} ไม่มีสิทธิ์ {$permission}");
+            }
+            $this->actors[$key] = $user;
+        }
 
         foreach (self::CASES as $case => [$label, $reporterKey, $departmentCode]) {
             $description = self::MARKER." {$label}";
@@ -83,19 +97,19 @@ class NcrScenarioSeeder extends Seeder
             $r = $this->workflow->submit($r, $reporter, $r->version_no);
 
             if ($case === 'correction') {
-                $r = $this->workflow->initialReview($r, $this->admin, $r->version_no, ['review_result' => 'INCOMPLETE', 'completeness_note' => 'ข้อมูลไม่ครบ กรุณาแก้ไข']);
+                $r = $this->workflow->initialReview($r, $this->actors['reviewer'], $r->version_no, ['review_result' => 'INCOMPLETE', 'completeness_note' => 'ข้อมูลไม่ครบ กรุณาแก้ไข']);
                 $r = $this->workflow->submit($r->fresh(), $reporter, $r->fresh()->version_no);
             }
 
             $disposition = ['disposition_type_id' => DispositionType::where('code', $scrap ? 'SCRAP' : 'REWORK')->value('id'), 'disposition_detail' => $scrap ? 'เสนอทำลาย' : 'แก้ไขงาน', 'responsible_department_id' => $department->id];
-            $r = $this->workflow->initialReview($r->fresh(), $this->admin, $r->fresh()->version_no, ['review_result' => 'COMPLETE', 'completeness_note' => 'ข้อมูลครบถ้วน'] + $disposition);
+            $r = $this->workflow->initialReview($r->fresh(), $this->actors['reviewer'], $r->fresh()->version_no, ['review_result' => 'COMPLETE', 'completeness_note' => 'ข้อมูลครบถ้วน'] + $disposition);
 
             if ($case === 'dispositionRejected') {
-                $r = $this->workflow->managerDecision($r->fresh(), $this->admin, $r->fresh()->version_no, 'REJECTED', 'ขอให้ปรับ Disposition');
-                $r = $this->workflow->submitDispositionRevision($r->fresh(), $this->admin, $r->fresh()->version_no, array_merge($disposition, ['disposition_detail' => 'Disposition ฉบับแก้ไข']));
+                $r = $this->workflow->managerDecision($r->fresh(), $this->actors['manager'], $r->fresh()->version_no, 'REJECTED', 'ขอให้ปรับ Disposition');
+                $r = $this->workflow->submitDispositionRevision($r->fresh(), $this->actors['reviewer'], $r->fresh()->version_no, array_merge($disposition, ['disposition_detail' => 'Disposition ฉบับแก้ไข']));
             }
 
-            $r = $this->workflow->managerDecision($r->fresh(), $this->admin, $r->fresh()->version_no, 'APPROVED', 'อนุมัติ Disposition');
+            $r = $this->workflow->managerDecision($r->fresh(), $this->actors['manager'], $r->fresh()->version_no, 'APPROVED', 'อนุมัติ Disposition');
             $plan = $this->plan($department, $head);
             $r = $r->fresh();
             $this->workflow->createCorrectiveAction($r, $head, $plan, $r->version_no);
@@ -110,21 +124,21 @@ class NcrScenarioSeeder extends Seeder
 
             if ($scrap) {
                 if ($case === 'scrap') {
-                    $r = $this->workflow->destructionDecision($r->fresh(), $this->admin, $r->fresh()->version_no, 'REJECTED', 'ยังไม่อนุมัติทำลาย');
+                    $r = $this->workflow->destructionDecision($r->fresh(), $this->actors['destroyer'], $r->fresh()->version_no, 'REJECTED', 'ยังไม่อนุมัติทำลาย');
                     $r = $this->submitPlan($r, $head);
                     $r = $this->workflow->correctiveActionDecision($r->fresh(), $head, $r->fresh()->version_no, 'APPROVED', 'อนุมัติแผนอีกครั้ง');
                 }
-                $r = $this->workflow->destructionDecision($r->fresh(), $this->admin, $r->fresh()->version_no, 'APPROVED', 'อนุมัติทำลาย');
+                $r = $this->workflow->destructionDecision($r->fresh(), $this->actors['destroyer'], $r->fresh()->version_no, 'APPROVED', 'อนุมัติทำลาย');
             }
 
             $r = $this->completeAndSubmit($r, $head, $plan);
 
             if (in_array($case, ['verificationFailed', 'scrapRework'], true)) {
-                $r = $this->workflow->verifyActions($r->fresh(), $this->admin, $r->fresh()->version_no, ['result' => 'FAILED', 'verification_detail' => 'หลักฐานไม่ครบ']);
+                $r = $this->workflow->verifyActions($r->fresh(), $this->actors['verifier'], $r->fresh()->version_no, ['result' => 'FAILED', 'verification_detail' => 'หลักฐานไม่ครบ']);
                 $r = $this->rework($r, $head, $plan, $scrap);
             }
 
-            $r = $this->workflow->verifyActions($r->fresh(), $this->admin, $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจหลักฐานแล้วผ่าน']);
+            $r = $this->workflow->verifyActions($r->fresh(), $this->actors['verifier'], $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจหลักฐานแล้วผ่าน']);
 
             if ($case === 'happy') {
                 $this->followup($r, 'NEED_MORE_TIME');
@@ -132,12 +146,12 @@ class NcrScenarioSeeder extends Seeder
             if ($case === 'qaNotEffective') {
                 $this->followup($r, 'NOT_EFFECTIVE');
                 $r = $this->rework($r, $head, $plan, $scrap);
-                $r = $this->workflow->verifyActions($r->fresh(), $this->admin, $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจรอบใหม่ผ่าน']);
+                $r = $this->workflow->verifyActions($r->fresh(), $this->actors['verifier'], $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจรอบใหม่ผ่าน']);
             }
             if ($case === 'qaReturn') {
-                $r = $this->workflow->returnForReworkFromQa($r->fresh(), $this->admin, $r->fresh()->version_no, 'QA ส่งกลับ');
+                $r = $this->workflow->returnForReworkFromQa($r->fresh(), $this->actors['qa'], $r->fresh()->version_no, 'QA ส่งกลับ');
                 $r = $this->rework($r, $head, $plan, $scrap);
-                $r = $this->workflow->verifyActions($r->fresh(), $this->admin, $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจรอบใหม่ผ่าน']);
+                $r = $this->workflow->verifyActions($r->fresh(), $this->actors['verifier'], $r->fresh()->version_no, ['result' => 'PASSED', 'verification_detail' => 'ตรวจรอบใหม่ผ่าน']);
             }
 
             $this->followup($r, 'EFFECTIVE');
@@ -169,7 +183,7 @@ class NcrScenarioSeeder extends Seeder
         $r = $this->submitPlan($r, $head);
         $r = $this->workflow->correctiveActionDecision($r->fresh(), $head, $r->fresh()->version_no, 'APPROVED', 'อนุมัติแผนรอบใหม่');
         if ($scrap) {
-            $r = $this->workflow->destructionDecision($r->fresh(), $this->admin, $r->fresh()->version_no, 'APPROVED', 'อนุมัติทำลายรอบใหม่');
+            $r = $this->workflow->destructionDecision($r->fresh(), $this->actors['destroyer'], $r->fresh()->version_no, 'APPROVED', 'อนุมัติทำลายรอบใหม่');
         }
 
         return $this->completeAndSubmit($r, $head, $plan);
@@ -178,7 +192,7 @@ class NcrScenarioSeeder extends Seeder
     private function followup(NcrReport $r, string $result): void
     {
         $r->refresh();
-        $this->workflow->saveQaFollowup($r, $this->admin, $r->version_no, [
+        $this->workflow->saveQaFollowup($r, $this->actors['qa'], $r->version_no, [
             'followup_date' => now()->toDateString(),
             'effectiveness_result' => $result,
             'followup_detail' => 'ติดตามผล',
