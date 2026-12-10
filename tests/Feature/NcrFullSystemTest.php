@@ -193,6 +193,24 @@ class NcrFullSystemTest extends TestCase
         ));
     }
 
+    public function test_qa_return_for_rework_requires_reason_with_thai_message(): void
+    {
+        $report = NcrReport::create([
+            'ncr_no' => 'NCR-2026-REASON', 'report_date' => now()->toDateString(), 'found_date' => now()->toDateString(),
+            'reporter_id' => $this->users['qa.supervisor01@mock.vertexpl.local']->id,
+            'reporter_department_id' => $this->users['qa.supervisor01@mock.vertexpl.local']->department_id,
+            'defect_quantity' => 1, 'total_quantity' => 1, 'problem_description' => 'reason message',
+            'current_status' => 'QA_VERIFIED', 'version_no' => 1,
+            'created_by' => $this->users['qa.supervisor01@mock.vertexpl.local']->id,
+            'updated_by' => $this->users['qa.supervisor01@mock.vertexpl.local']->id,
+        ]);
+
+        $this->actingAs($this->users['qa.supervisor01@mock.vertexpl.local'])
+            ->post(route('ncr.qa-followup.return', $report), ['version_no' => 1, 'reason' => ''])
+            ->assertSessionHasErrors(['reason' => 'กรุณาระบุเหตุผลที่ส่งกลับให้ทำ Rework']);
+        $this->assertSame('QA_VERIFIED', $report->fresh()->current_status);
+    }
+
     // ---- Workflow steps: every user attempts, then the designated actor performs it ----
 
     private function create(object $ctx): NcrReport

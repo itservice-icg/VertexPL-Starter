@@ -294,7 +294,14 @@ class NcrReportController extends Controller
 
     public function returnForReworkFromQa(Request $request, NcrReport $ncr)
     {
-        $data = $request->validate(['version_no' => ['required', 'integer', 'min:1'], 'reason' => ['required', 'string', 'max:10000']]);
+        $data = $request->validate(
+            ['version_no' => ['required', 'integer', 'min:1'], 'reason' => ['required', 'string', 'max:10000']],
+            [
+                'reason.required' => 'กรุณาระบุเหตุผลที่ส่งกลับให้ทำ Rework',
+                'reason.string' => 'เหตุผลที่ส่งกลับต้องเป็นข้อความ',
+                'reason.max' => 'เหตุผลที่ส่งกลับต้องไม่เกิน 10,000 ตัวอักษร',
+            ]
+        );
         $this->workflow->returnForReworkFromQa($ncr, $request->user(), (int) $data['version_no'], $data['reason']);
         return redirect()->route('ncr.show', $ncr)->with('success', 'ส่ง NCR กลับให้ทำ Rework แล้ว');
     }
