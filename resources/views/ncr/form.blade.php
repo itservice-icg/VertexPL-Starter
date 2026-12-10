@@ -251,9 +251,9 @@
                         </div>
 
                         <div>
-                            <x-label for="related_department_id"
-                                value="หน่วยงานที่พบปัญหา"
-                                class="text-sm font-semibold text-slate-700" />
+                            <x-label for="related_department_id" class="text-sm font-semibold text-slate-700">
+                                หน่วยงานที่พบปัญหา <span class="text-red-600" aria-hidden="true">*</span>
+                            </x-label>
 
                             <select
                                 id="related_department_id"
