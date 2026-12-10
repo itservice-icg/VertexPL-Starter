@@ -73,13 +73,18 @@
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">ผู้ใช้งาน</th>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Role</th>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">หน่วยงาน</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">สถานะ</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">สถานะหน่วยงาน</th>
+                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">สถานะบัญชี</th>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Login ล่าสุด</th>
                                 <th class="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($users as $user)
+                                @php
+                                    $departmentStatus = $user->departmentStatus();
+                                    $userDepartment = $user->departmentWithTrashed;
+                                @endphp
                                 <tr class="transition hover:bg-slate-50">
                                     <td class="whitespace-nowrap px-5 py-4">
                                         <div class="flex items-center gap-3">
@@ -97,10 +102,13 @@
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ $user->getRoleNames()->join(', ') ?: '-' }}</td>
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
-                                        {{ optional($user->department)->name_th ?: '-' }}
+                                        @include('users._department-name', ['status' => $departmentStatus, 'department' => $userDepartment])
                                         @if ($user->departmentRole)
                                             <span class="mt-1 block text-xs font-medium text-indigo-600">{{ $user->departmentRole->name_th }}</span>
                                         @endif
+                                    </td>
+                                    <td class="whitespace-nowrap px-5 py-4" data-department-status="{{ $departmentStatus }}">
+                                        @include('users._department-status-badge', ['status' => $departmentStatus])
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4">
                                         <span class="{{ $user->is_active ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20' : 'bg-slate-100 text-slate-600 ring-slate-500/20' }} inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset">
@@ -144,7 +152,12 @@
                                         <span class="{{ $user->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }} shrink-0 rounded-full px-2 py-1 text-xs font-semibold">{{ $user->is_active ? 'Active' : 'Inactive' }}</span>
                                     </div>
                                     <p class="mt-2 text-xs text-slate-500">Role: {{ $user->getRoleNames()->join(', ') ?: '-' }}</p>
-                                    <p class="mt-1 text-xs text-slate-500">หน่วยงาน: {{ optional($user->department)->name_th ?: '-' }}</p>
+                                    @php($departmentStatus = $user->departmentStatus())
+                                    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500" data-department-status="{{ $departmentStatus }}">
+                                        <span>หน่วยงาน:</span>
+                                        @include('users._department-name', ['status' => $departmentStatus, 'department' => $user->departmentWithTrashed])
+                                        @include('users._department-status-badge', ['status' => $departmentStatus])
+                                    </div>
                                     @if ($user->departmentRole)
                                         <p class="mt-1 text-xs font-medium text-indigo-600">{{ $user->departmentRole->name_th }}</p>
                                     @endif

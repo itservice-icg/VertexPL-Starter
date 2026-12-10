@@ -12,14 +12,22 @@
                     <h2 id="dev-login-accounts-heading" class="text-base font-semibold text-slate-900">บัญชีทดสอบ</h2>
                     <p class="text-sm text-slate-500">{{ number_format($userCount) }} บัญชี · เลือกตามหน่วยงาน</p>
                 </header>
-                @forelse ($usersByDepartment as $departmentName => $departmentUsers)
-                    <section aria-label="บัญชีทดสอบหน่วยงาน {{ $departmentName }}" class="border-b border-slate-200 last:border-b-0">
+                @forelse ($usersByDepartment as $departmentUsers)
+                    @php
+                        $departmentStatus = $departmentUsers->first()->departmentStatus();
+                        $departmentName = $departmentStatus === 'none' ? 'ไม่มีหน่วยงาน' : $departmentUsers->first()->departmentWithTrashed->name_th;
+                    @endphp
+                    <section aria-label="บัญชีทดสอบหน่วยงาน {{ $departmentName }}" class="border-b border-slate-200 last:border-b-0" data-department-status="{{ $departmentStatus }}">
                         <header class="flex items-center justify-between gap-3 bg-slate-50 px-4 py-3 sm:px-5">
-                            <h3 class="text-sm font-bold text-slate-800">{{ $departmentName }}</h3>
+                            <h3 class="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-800">
+                                <span class="{{ $departmentStatus === 'deleted' ? 'text-slate-400 line-through' : '' }}">{{ $departmentName }}</span>
+                                @include('users._department-status-badge', ['status' => $departmentStatus])
+                            </h3>
                             <span class="shrink-0 text-xs font-medium text-slate-500">{{ number_format($departmentUsers->count()) }} บัญชี</span>
                         </header>
                         @foreach ($departmentUsers as $user)
-                            <form method="POST" action="{{ route('dev.store') }}" class="grid gap-3 border-t border-slate-200 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5">
+                            @php($departmentClosed = $departmentStatus === 'inactive')
+                            <form method="POST" action="{{ route('dev.store') }}" data-login-disabled="{{ $departmentClosed ? 'true' : 'false' }}" class="grid gap-3 border-t border-slate-200 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5 {{ $departmentClosed ? 'bg-slate-100 opacity-60 grayscale' : '' }}">
                                 @csrf
                                 <div class="grid min-w-0 grid-cols-2 gap-2 text-xs sm:items-center sm:gap-x-4 sm:gap-y-2 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)]">
                                     <div class="col-span-2 min-w-0 md:col-span-1">
@@ -41,11 +49,20 @@
                                         <dd class="text-slate-700">{{ optional($user->departmentRole)->name_th ?: '—' }}</dd>
                                     </dl>
                                 </div>
-                                <button type="submit" name="user_id" value="{{ $user->id }}"
-                                    aria-label="เข้าสู่ระบบด้วยบัญชี {{ $user->email }}"
-                                    class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto">
-                                    เข้าใช้บัญชีนี้
-                                </button>
+                                @if ($departmentClosed)
+                                    <button type="button" disabled aria-disabled="true"
+                                        aria-label="ไม่สามารถเข้าใช้บัญชี {{ $user->email }} เนื่องจากหน่วยงานปิดใช้งาน"
+                                        title="หน่วยงานปิดใช้งาน"
+                                        class="inline-flex min-h-11 w-full shrink-0 cursor-not-allowed items-center justify-center rounded-lg bg-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 sm:w-auto">
+                                        หน่วยงานปิดใช้งาน
+                                    </button>
+                                @else
+                                    <button type="submit" name="user_id" value="{{ $user->id }}"
+                                        aria-label="เข้าสู่ระบบด้วยบัญชี {{ $user->email }}"
+                                        class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:w-auto">
+                                        เข้าใช้บัญชีนี้
+                                    </button>
+                                @endif
                             </form>
                         @endforeach
                     </section>

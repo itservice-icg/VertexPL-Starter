@@ -26,14 +26,16 @@ class AuthenticatedSessionController extends Controller
     {
         abort_unless(app()->environment(['local', 'testing']), 404);
 
-        $users = $this->devLoginUsers()->with(['roles', 'department', 'departmentRole'])
+        $users = $this->devLoginUsers()->with(['roles', 'departmentWithTrashed', 'departmentRole'])
             ->orderBy('name')
             ->get();
+        // Group by department id (deleted departments included) so a deleted
+        // department is not merged into "no department" or a same-named one.
         $usersByDepartment = $users
-            ->groupBy(fn (User $user) => optional($user->department)->name_th ?: 'ไม่มีหน่วยงาน')
-            ->sortKeys()
+            ->groupBy(fn (User $user) => (int) $user->department_id)
+            ->sortBy(fn ($departmentUsers) => optional($departmentUsers->first()->departmentWithTrashed)->name_th ?? 'ไม่มีหน่วยงาน')
             // Administrator department always goes first.
-            ->sortBy(fn ($departmentUsers) => optional($departmentUsers->first()->department)->code !== 'Administrator')
+            ->sortBy(fn ($departmentUsers) => optional($departmentUsers->first()->departmentWithTrashed)->code !== 'Administrator')
             ->map(fn ($departmentUsers) => $departmentUsers
                 ->sortByDesc(fn (User $user) => optional($user->departmentRole)->name_th === 'หัวหน้าหน่วยงาน')
                 ->values());
@@ -52,6 +54,12 @@ class AuthenticatedSessionController extends Controller
 
         $user = $this->devLoginUsers()
             ->findOrFail($request->input('user_id'));
+
+        if ($user->departmentStatus() === 'inactive') {
+            return redirect()->route('dev')->withErrors([
+                'user_id' => "ไม่สามารถเข้าใช้บัญชี {$user->email} ได้ เนื่องจากหน่วยงานปิดใช้งาน",
+            ]);
+        }
 
         Auth::guard('web')->login($user);
         $request->session()->regenerate();

@@ -52,6 +52,42 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(Department::class);
     }
 
+    /**
+     * Same department, including soft-deleted rows. Used to tell
+     * "no department" apart from "department was deleted".
+     */
+    public function departmentWithTrashed(): BelongsTo
+    {
+        return $this->belongsTo(Department::class, 'department_id')->withTrashed();
+    }
+
+    public const DEPARTMENT_STATUS_LABELS = [
+        'active' => 'เปิด',
+        'inactive' => 'ปิด',
+        'none' => 'ไม่มี',
+        'deleted' => 'ถูกลบ',
+    ];
+
+    /**
+     * Status of the user's department, independent of the user's own is_active.
+     * Eager-load `departmentWithTrashed` on lists to avoid N+1 queries.
+     *
+     * @return 'active'|'inactive'|'none'|'deleted'
+     */
+    public function departmentStatus(): string
+    {
+        $department = $this->department_id ? $this->departmentWithTrashed : null;
+
+        if (! $department) {
+            return 'none';
+        }
+        if ($department->trashed()) {
+            return 'deleted';
+        }
+
+        return $department->is_active ? 'active' : 'inactive';
+    }
+
     public function departmentRole(): BelongsTo
     {
         return $this->belongsTo(DepartmentRole::class, 'department_role', 'code');
