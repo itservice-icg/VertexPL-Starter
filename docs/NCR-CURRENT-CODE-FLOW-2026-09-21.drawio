@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-09-21T00:00:00.000Z" agent="NCR source conversion" version="24.7.17" type="device">
+  <diagram id="ncr-workflow" name="01 NCR Workflow - Editable">
+    <mxGraphModel dx="1400" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1970" pageHeight="4140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TITLE" value="NCR • CURRENT WORKFLOW | extracted from source code • 21 Sep 2026" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="24" width="1670" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="START" value="เริ่ม: ผู้รายงานเปิดฟอร์ม" style="whiteSpace=wrap;html=1;ellipse;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="120" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="CREATE" value="NCR Reporter: store / createDraft&lt;br&gt;NCR = DRAFT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="SUBMIT" value="Reporter: submit&lt;br&gt;NCR = SUBMITTED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="420" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="REVIEW_GATE" value="&quot;Initial Reviewer / QA&lt;br&gt;เริ่มตรวจหรือส่งกลับ?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="570" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="RETURNED" value="RETURNED_FOR_CORRECTION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#CA5F66;fillColor=#FCECED;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="720" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="EDIT" value="Reporter: updateDraft&lt;br&gt;แก้ข้อมูล / version_no" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="870" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="REVIEW" value="INITIAL_REVIEW" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="720" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="REVIEW_RESULT" value="&quot;initialReview&lt;br&gt;review_result?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="870" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="DISP_DRAFT" value="สร้าง Disposition: DRAFT&lt;br&gt;NCR ยังเป็น INITIAL_REVIEW" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1020" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="DISP_SUBMIT" value="submitDisposition&lt;br&gt;Disposition = PENDING&lt;br&gt;NCR = PENDING_MANAGER_APPROVAL" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1170" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="MANAGER" value="&quot;Plant Manager: managerDecision?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1320" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="DISP_RETURN" value="RETURNED_FOR_DISPOSITION_REVISION&lt;br&gt;Disposition = REJECTED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#CA5F66;fillColor=#FCECED;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1470" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="DISP_REVISE" value="Reviewer / QA: reviseDisposition&lt;br&gt;Disposition revision ใหม่ = DRAFT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1620" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="DISP_OK" value="DISPOSITION_APPROVED&lt;br&gt;Cycle 1 = DRAFT" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1470" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="PLAN" value="Responsible Department:&lt;br&gt;create / update Corrective Action&lt;br&gt;Action = OPEN หรือ REJECTED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1620" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="PLAN_SUBMIT" value="submitCorrectiveActionsForApproval&lt;br&gt;Action และ Cycle = PENDING_APPROVAL&lt;br&gt;NCR ยังคง DISPOSITION_APPROVED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1770" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="ACTION_DECISION" value="&quot;Deputy Managing Director&lt;br&gt;correctiveActionDecision?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1920" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="ACTION_REJECT" value="Action และ Cycle = REJECTED&lt;br&gt;NCR = DISPOSITION_APPROVED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#CA5F66;fillColor=#FCECED;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="2070" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="SCRAP" value="&quot;Disposition type code = SCRAP?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="2070" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="DEST_PENDING" value="Action และ Cycle = APPROVED&lt;br&gt;NCR = PENDING_DESTRUCTION_APPROVAL" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="2220" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="DEST_DECISION" value="&quot;Managing Director&lt;br&gt;destructionDecision?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="2370" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="DEST_REJECT" value="Action และ Cycle = REJECTED&lt;br&gt;NCR = DISPOSITION_APPROVED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#CA5F66;fillColor=#FCECED;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="2520" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="EXECUTE" value="NCR = ACTION_IN_PROGRESS&lt;br&gt;SCRAP: Action = IN_PROGRESS&lt;br&gt;อื่น ๆ: Action = APPROVED จนกว่าจะอัปเดต" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="2520" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="EXEC_UPDATE" value="Responsible Department: updateCorrectiveAction&lt;br&gt;อัปเดต progress / completion&lt;br&gt;ห้ามเปลี่ยนแผนอนุมัติแล้ว" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="2670" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="VERIFY_SUBMIT" value="submitActionsForVerification&lt;br&gt;required actions = COMPLETED, 100%&lt;br&gt;NCR = PENDING_ACTION_VERIFICATION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="2820" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="VERIFY_DECISION" value="&quot;Action Verifier / QA: verifyActions?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="2970" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="REWORK_RETURN" value="RETURNED_FOR_REWORK" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#CA5F66;fillColor=#FCECED;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="3120" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="REWORK_START" value="Responsible Department: startRework&lt;br&gt;สร้าง Cycle ใหม่ DRAFT และ clone Action OPEN" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="3270" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="QA_STAGE" value="Action ที่ COMPLETED = VERIFIED&lt;br&gt;NCR = QA_VERIFIED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3120" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="QA_RETURN" value="&quot;QA ส่งกลับเองหรือบันทึก follow-up?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3270" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="QA_RESULT" value="&quot;effectiveness_result?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3420" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="QA_READY" value="readyForClosure&lt;br&gt;ต้องมี follow-up ล่าสุด EFFECTIVE&lt;br&gt;และทุก Action ใน Cycle = VERIFIED" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3570" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="QA_PENDING" value="PENDING_QA_CLOSURE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3720" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="CLOSED" value="&quot;CLOSED&lt;br&gt;บันทึก ncr_closures / closed_at / closed_by&quot;" style="whiteSpace=wrap;html=1;ellipse;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="3870" width="380" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="CLOSURE_MGR" value="&quot;Plant Manager: ตัดสินปิด?&quot;" style="whiteSpace=wrap;html=1;rhombus;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="3870" width="380" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e001" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="START" target="CREATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e002" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CREATE" target="SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e003" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SUBMIT" target="REVIEW_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e004" value="returnForCorrection + reason" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REVIEW_GATE" target="RETURNED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e005" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="RETURNED" target="EDIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e006" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EDIT" target="SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e007" value="startInitialReview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REVIEW_GATE" target="REVIEW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e008" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REVIEW" target="REVIEW_RESULT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e009" value="INCOMPLETE + note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REVIEW_RESULT" target="RETURNED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e010" value="COMPLETE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REVIEW_RESULT" target="DISP_DRAFT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e011" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DISP_DRAFT" target="DISP_SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e012" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DISP_SUBMIT" target="MANAGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e013" value="REJECTED + note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="MANAGER" target="DISP_RETURN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e014" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DISP_RETURN" target="DISP_REVISE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e015" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DISP_REVISE" target="DISP_SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e016" value="APPROVED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="MANAGER" target="DISP_OK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e017" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DISP_OK" target="PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e018" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PLAN" target="PLAN_SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e019" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="PLAN_SUBMIT" target="ACTION_DECISION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e020" value="REJECTED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ACTION_DECISION" target="ACTION_REJECT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e021" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ACTION_REJECT" target="PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e022" value="APPROVED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ACTION_DECISION" target="SCRAP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e023" value="ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SCRAP" target="DEST_PENDING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e024" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEST_PENDING" target="DEST_DECISION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e025" value="REJECTED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEST_DECISION" target="DEST_REJECT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e026" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEST_REJECT" target="PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e027" value="APPROVED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="DEST_DECISION" target="EXECUTE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e028" value="ไม่ใช่" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SCRAP" target="EXECUTE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e029" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EXECUTE" target="EXEC_UPDATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e030" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EXEC_UPDATE" target="VERIFY_SUBMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e031" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="VERIFY_SUBMIT" target="VERIFY_DECISION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e032" value="FAILED + return_reason" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="VERIFY_DECISION" target="REWORK_RETURN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e033" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REWORK_RETURN" target="REWORK_START">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e034" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="REWORK_START" target="PLAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e035" value="PASSED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="VERIFY_DECISION" target="QA_STAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e036" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_STAGE" target="QA_RETURN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e037" value="returnForReworkFromQa + reason" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_RETURN" target="REWORK_RETURN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e038" value="saveQaFollowup" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_RETURN" target="QA_RESULT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e039" value="NOT_EFFECTIVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_RESULT" target="REWORK_RETURN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e040" value="NEED_MORE_TIME" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_RESULT" target="QA_STAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e041" value="EFFECTIVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_RESULT" target="QA_READY">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e042" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_READY" target="QA_PENDING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e043" value="QA: close + checklist" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_PENDING" target="CLOSED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e044" value="ทางเลือก: closureDecision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9272B8;dashed=1;dashPattern=7 5;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="QA_PENDING" target="CLOSURE_MGR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e045" value="APPROVED: คงสถานะเดิม" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9272B8;dashed=1;dashPattern=7 5;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CLOSURE_MGR" target="QA_PENDING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-e046" value="REJECTED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#647B98;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CLOSURE_MGR" target="EXECUTE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NOTE" value="หมายเหตุ: เส้นประ closureDecision เป็นทางเลือก ไม่ใช่ prerequisite ของ close(); CANCELLED พบใน config/seed แต่ไม่พบ route เปลี่ยนสถานะในขอบเขตที่ตรวจ" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="4070" width="1670" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ncr-architecture" name="02 Architecture and Findings">
+    <mxGraphModel dx="1400" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ARCH_TITLE" value="NCR • REQUEST / SERVICE / DATABASE / NOTIFICATION" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="30" width="1660" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="USER" value="ผู้ใช้ / Role + Permission" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="140" width="330" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="ROUTE" value="routes/web.php&lt;br&gt;auth + NCR HTTP endpoints" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="495" y="140" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="CTRL" value="NcrReportController&lt;br&gt;validate + permission" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#4775C7;fillColor=#EAF3FF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="140" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="SVC" value="NcrWorkflowService&lt;br&gt;business transitions" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="140" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="VIS" value="NcrVisibilityService&lt;br&gt;scope / canView" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#8B6BC0;fillColor=#F1ECFF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="325" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="REPORT" value="ncr_reports&lt;br&gt;current_status, version_no" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#44966B;fillColor=#EAF8EE;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="325" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="HISTORY" value="ncr_status_history&lt;br&gt;audit / history" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="485" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="REVIEW_DB" value="reviews + dispositions&lt;br&gt;approvals" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="485" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="ACTION_DB" value="actions + cycles&lt;br&gt;plan snapshots" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="495" y="485" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="VERIFY_DB" value="verifications + QA followups&lt;br&gt;closures" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="485" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="EVENT" value="NcrWorkflowActivity&lt;br&gt;เฉพาะบาง action" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="665" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="LISTENER" value="CreateNcrNotification&lt;br&gt;EventServiceProvider" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="940" y="665" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="NOTIFICATION" value="notifications&lt;br&gt;IN_APP" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="495" y="665" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="FILE" value="NcrFileUploadService&lt;br&gt;attachments" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#8B6BC0;fillColor=#F1ECFF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="665" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e01" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="USER" target="ROUTE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e02" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ROUTE" target="CTRL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e03" value="call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CTRL" target="SVC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e04" value="read visibility" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="CTRL" target="VIS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e05" value="write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="REPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e06" value="transition" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="HISTORY">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e07" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="REVIEW_DB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e08" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="ACTION_DB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e09" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="VERIFY_DB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e10" value="dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="EVENT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e11" value="mapped listener" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="EVENT" target="LISTENER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e12" value="insert" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="LISTENER" target="NOTIFICATION">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-e13" value="store" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#70839A;fontSize=12;fontColor=#34445A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="SVC" target="FILE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDINGS_TITLE" value="CODE FINDINGS / UNCERTAINTIES" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="845" width="1660" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_1" value="01  Disposition label อ้าง Deputy MD แต่ ncr.disposition.approve ใน Seeder ผูก Plant Manager; workflow เก็บ PLANT_MANAGER_APPROVAL" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="920" width="1660" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_2" value="02  closureDecision มี endpoint แต่ close() ไม่บังคับ manager approval; APPROVED คง status PENDING_QA_CLOSURE" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1016" width="1660" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_3" value="03  CANCELLED อยู่ใน config/seed แต่ไม่พบ cancel route / service ในโมดูลที่ตรวจ" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#D39432;fillColor=#FFF4DF;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1112" width="1660" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_4" value="04  submitActionsForVerification ตั้ง required actions เป็น COMPLETED / 100% ใน service เอง" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1208" width="1660" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_5" value="05  Initial Review COMPLETE สร้าง disposition DRAFT โดยสถานะ NCR ยังคง INITIAL_REVIEW" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1304" width="1660" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="FINDING_6" value="06  Static source inspection เท่านั้น ยังไม่ได้ทดสอบ runtime หรือยืนยัน migrations / production permissions" style="whiteSpace=wrap;html=1;rounded=1;arcSize=12;strokeColor=#7B8794;fillColor=#F5F6F8;fontColor=#18283B;fontSize=14;fontFamily=Arial;align=center;verticalAlign=middle;spacing=9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1400" width="1660" height="78" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
