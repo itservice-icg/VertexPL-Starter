@@ -18,19 +18,20 @@ const FRESH_SCENARIO_PATHS = {
   TC09: path.join(__dirname, 'reports', 'fresh-scenario-tc09.json'),
 };
 const TARGETS = [
-  { id: 13, disposition: 'REWORK', department: 'ENGINEERING', departmentLabel: /วิศวกรรม|Engineering/i, qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 8 },
-  { id: 14, disposition: 'SCRAP', department: 'ENGINEERING', departmentLabel: /วิศวกรรม|Engineering/i, qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 8 },
+  { id: 13, disposition: 'REWORK', department: 'ENGINEERING', departmentLabel: /(^|\s)วิศวกรรม$/, qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 8 },
+  { id: 14, disposition: 'SCRAP', department: 'ENGINEERING', departmentLabel: /(^|\s)วิศวกรรม$/, qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 8 },
 ];
 const READ_ONLY_NCR_IDS = new Set([13, 14, 16, 17, 18, 19]);
+// Accounts must be active users in active departments (MOCK-NCR-* departments are closed).
 const USER = {
-  reporter: 'production.reporter01@mock.vertexpl.local',
-  reviewer: 'production.manager01@mock.vertexpl.local',
+  reporter: 'she.member@mock.vertexpl.local',
+  reviewer: 'qa.supervisor02@mock.vertexpl.local',
   dispositionApprover: 'deputy.managing.director01@mock.vertexpl.local',
   qa: 'qa.supervisor01@mock.vertexpl.local',
   md: 'plant.manager01@mock.vertexpl.local',
-  eng: 'engineering.staff01@mock.vertexpl.local',
-  warehouse: 'warehouse.staff01@mock.vertexpl.local',
-  purchasing: 'purchasing.coordinator01@mock.vertexpl.local',
+  eng: 'eng.head@mock.vertexpl.local',
+  warehouse: 'log.head@mock.vertexpl.local',
+  purchasing: 'pur.head@mock.vertexpl.local',
 };
 const DEPARTMENT_USERS = {
   ENGINEERING: USER.eng,
@@ -340,7 +341,14 @@ async function stageAction({ browser, testInfo, result, label, actor, from, to, 
     const controlLocator = typeof control === 'function' ? control(page) : page.locator(control);
     if (!await visible(controlLocator)) throw new Blocked('Permission/action control is not rendered for ' + actor + ': ' + permission);
     if (precondition) await precondition(page);
+    // Every workflow action is a form POST followed by a redirect. Wait for that
+    // navigation to actually happen before reading the URL or the page; otherwise a
+    // redirect still in flight (e.g. to /ncr when the actor loses visibility) is
+    // misread or destroys the execution context mid-read.
+    const navigated = page.waitForEvent('framenavigated', { predicate: frame => frame === page.mainFrame(), timeout: 20000 }).catch(() => null);
     await action(page, controlLocator);
+    await navigated;
+    await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
     if (refreshAfterAction) {
       // The POST redirects to the NCR detail. Wait for that navigation instead
       // of starting a competing page.goto() to the same URL.
@@ -472,10 +480,14 @@ async function recordHistoricalStages(page, result, target) {
   const details = page.locator('#ncr-status-history');
   if (await details.count()) await details.evaluate(element => { element.open = true; });
   const rows = await page.locator('#ncr-status-history .ncr-status-history > li').evaluateAll(items => items.map(item => {
+    // History rows show a Thai label; the raw action code is kept in the title of the date line
+    // (the first titled div carries the target status). Fall back to the old "CODE · ..." text line.
+    const titled = Array.from(item.querySelectorAll('div[title]')).map(node => node.getAttribute('title') || '');
+    const codeFromTitle = titled.length > 1 && /^[A-Z][A-Z0-9_]+$/.test(titled[titled.length - 1]) ? titled[titled.length - 1] : '';
     const codeLine = Array.from(item.querySelectorAll('div')).map(node => node.innerText.trim()).find(text => /^[A-Z][A-Z0-9_]+\s+·/.test(text)) || '';
     const actorLine = Array.from(item.querySelectorAll('div')).map(node => node.innerText.trim()).find(text => text.startsWith('ดำเนินการโดย:')) || '';
     return {
-      actionCode: codeLine.match(/^([A-Z][A-Z0-9_]+)/)?.[1] || '',
+      actionCode: codeFromTitle || codeLine.match(/^([A-Z][A-Z0-9_]+)/)?.[1] || '',
       actorName: actorLine.replace(/^ดำเนินการโดย:\s*/, ''),
       actualStatus: item.querySelector('[title]')?.getAttribute('title') || 'UNKNOWN',
     };
@@ -640,9 +652,10 @@ async function runNcr({ browser, testInfo, target, result }) {
           if (await visible(editLink)) {
             await editLink.click();
             await reporter.page.waitForURL(/\/ncr\/\d+\/edit/);
-            const description = reporter.page.locator('[name="problem_description"]');
+            // The NCR summary field was removed; corrections go into the product description.
+            const description = reporter.page.locator('[name="items[0][problem_description]"]');
             await description.fill((await description.inputValue()) + '\nAUTO-TEST correction after Initial Review feedback.');
-            await clickAndConfirm(reporter.page, reporter.page.getByRole('button', { name: 'บันทึก Draft', exact: true }));
+            await clickAndConfirm(reporter.page, reporter.page.getByRole('button', { name: 'บันทึกเป็นฉบับร่าง', exact: true }));
           }
         } finally { await closeSession(reporter, testInfo, 'NCR-' + ncrId + '-reporter-correction'); }
       }
@@ -666,7 +679,7 @@ async function runNcr({ browser, testInfo, target, result }) {
         if (!revision) await form.locator('input[type="checkbox"][value="COMPLETE"]').check().catch(() => {});
         await selectOption(form.locator('select[name="disposition_type_id"]'), new RegExp(target.disposition, 'i'), target.disposition);
         const departmentCode = departmentCodeFor(target);
-        await selectOption(form.locator('select[name="responsible_department_id"]'), new RegExp('MOCK-NCR-' + departmentCode, 'i'), 'MOCK-NCR-' + departmentCode);
+        await selectOption(form.locator('select[name="responsible_department_id"]'), new RegExp('^' + departmentCode + ' - '), departmentCode);
         await form.locator('textarea[name="disposition_detail"]').fill('AUTO-TEST NCR ' + ncrId + ' resumed UI scenario: ' + target.disposition);
         await clickAndConfirm(page, form.locator('button[type="submit"]').last());
       } });
@@ -1062,31 +1075,25 @@ async function createFreshDraft({ browser, testInfo, result, active, target }) {
     if (submittedDates.report_date !== date || submittedDates.found_date !== date) throw new Error('Localized date controls did not synchronize ISO values: ' + JSON.stringify(submittedDates));
     console.log('FRESH CREATE: selecting problem type');
     await selectOption(form.locator('select[name="problem_type_id"]'), /.+/, 'problem type');
-    console.log('FRESH CREATE: selecting severity');
-    await selectOption(form.locator('select[name="severity_level_id"]'), /.+/, 'severity');
+    // Severity is no longer on the create form (optional field).
     console.log('FRESH CREATE: selecting related department');
     await selectOption(form.locator('select[name="related_department_id"]'), target.departmentLabel, target.department + ' related department');
+    console.log('FRESH CREATE: selecting customer');
+    await selectOption(form.locator('select[name="customer_id"]'), /.+/, 'customer');
     console.log('FRESH CREATE: core form complete');
-    await form.locator('textarea[name="problem_description"]').fill('AUTO-TEST ' + active.marker + ' — controlled Normal Workflow E2E; no customer production issue.');
+    // The NCR summary field was removed; the marker goes into the item description, which /ncr search also covers.
 
-    await page.locator('#ncr-products').getByRole('button', { name: /เพิ่มรายการ/ }).click();
-    const dialog = page.locator('#ncr-products dialog[open]');
-    await expect(dialog).toBeVisible();
-    console.log('FRESH CREATE: item dialog ready');
-    const productSelect = dialog.locator('#item-product-reference');
+    // One NCR = one product: the product fields are inline on the form (no item dialog).
+    const productSelect = form.locator('select[name="items[0][product_id]"]');
     const productId = await productSelect.locator('option').evaluateAll(options => options.find(option => option.value && !option.disabled)?.value || '');
     if (!productId) throw new Blocked('No active registered product is available for the UI draft; no NCR was created.');
     await productSelect.selectOption(productId);
-    await dialog.locator('label').filter({ hasText: 'จำนวนที่พบ' }).locator('input').fill('1');
-    await dialog.locator('label').filter({ hasText: 'จำนวนทั้งหมด' }).locator('input').fill('10');
-    const defectUnit = dialog.locator('label').filter({ hasText: 'หน่วยนับที่พบ' }).locator('select');
-    const totalUnit = dialog.locator('label').filter({ hasText: 'หน่วยนับทั้งหมด' }).locator('select');
-    await selectOption(defectUnit, /.+/, 'defect unit');
-    await selectOption(totalUnit, /.+/, 'total unit');
-    await dialog.locator('textarea').fill('AUTO-TEST ' + active.marker + ' item description.');
-    await dialog.getByRole('button', { name: 'บันทึกรายการ', exact: true }).click();
-    await expect(dialog).toBeHidden();
-    console.log('FRESH CREATE: item saved in draft form');
+    await form.locator('input[name="items[0][defect_quantity]"]').fill('1');
+    await form.locator('input[name="items[0][total_quantity]"]').fill('10');
+    await selectOption(form.locator('select[name="items[0][defect_unit_name]"]'), /.+/, 'defect unit');
+    await selectOption(form.locator('select[name="items[0][total_unit_name]"]'), /.+/, 'total unit');
+    await form.locator('textarea[name="items[0][problem_description]"]').fill('AUTO-TEST ' + active.marker + ' item description.');
+    console.log('FRESH CREATE: product fields filled');
 
     active.status = 'CREATING';
     active.createAttempts = (active.createAttempts || 0) + 1;
@@ -1094,7 +1101,7 @@ async function createFreshDraft({ browser, testInfo, result, active, target }) {
     console.log('FRESH CREATE: submitting one Draft POST');
     await page.screenshot({ path: testInfo.outputPath('fresh-' + active.scenarioKey + '-before-create.png'), fullPage: true });
     const responsePromise = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === '/ncr', { timeout: 20000 });
-    await form.getByRole('button', { name: 'บันทึก Draft', exact: true }).click({ noWaitAfter: true });
+    await form.getByRole('button', { name: 'บันทึกเป็นฉบับร่าง', exact: true }).click({ noWaitAfter: true });
     const draftResponse = await responsePromise;
     await page.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
     const redirectPath = new URL(draftResponse.headers().location || page.url(), BASE).pathname;
@@ -1283,45 +1290,45 @@ async function runFreshScenario({ browser, testInfo }, scenario) {
 const FRESH_SCENARIOS = [
   {
     key: 'TC01', name: 'Initial review correction and Disposition rejection/revision', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       initialIncompleteOnce: true, dispositionRejections: 1,
       qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 1,
     },
   },
   {
     key: 'TC03', name: 'Corrective Action rejection and revision', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       correctiveActionRejections: 1,
       qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 1,
     },
   },
   {
     key: 'TC04', name: 'SCRAP destruction rejection then approval', target: {
-      disposition: 'SCRAP', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'SCRAP', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       destructionRejections: 1, qaVerificationOutcome: 'PASSED', qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 1,
     },
   },
   {
     key: 'TC05', name: 'Action Verification FAILED then one Rework cycle', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       qaVerificationOutcomes: ['FAILED', 'PASSED'], qaFollowupOutcome: 'EFFECTIVE', maxActionCycles: 2,
     },
   },
   {
     key: 'TC06', name: 'QA NOT_EFFECTIVE exactly once then EFFECTIVE', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       qaVerificationOutcomes: ['PASSED', 'PASSED'], qaFollowupOutcomes: ['NOT_EFFECTIVE', 'EFFECTIVE'], maxActionCycles: 2,
     },
   },
   {
     key: 'TC07', name: 'QA NEED_MORE_TIME then EFFECTIVE', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       qaVerificationOutcome: 'PASSED', qaFollowupOutcomes: ['NEED_MORE_TIME', 'EFFECTIVE'], maxActionCycles: 1,
     },
   },
   {
     key: 'TC09', name: 'QA NEED_MORE_TIME then EFFECTIVE once, without duplicate follow-ups', target: {
-      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /วิศวกรรม|Engineering/i,
+      disposition: 'REWORK', department: 'ENGINEERING', departmentCode: 'ENG', departmentLabel: /(^|\s)วิศวกรรม$/,
       qaVerificationOutcome: 'PASSED', qaFollowupOutcomes: ['NEED_MORE_TIME', 'EFFECTIVE'], maxActionCycles: 1,
     },
   },
