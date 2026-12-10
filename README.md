@@ -122,10 +122,10 @@ php artisan db:seed --class=NcrMockupSeeder
 
 | ตำแหน่ง/หน้าที่ในชุดทดสอบ | บทบาทในหน่วยงาน | หน่วยงาน | User account | Role ในระบบ |
 |---|---|---|---|---|
-| กรรมการผู้จัดการ | - | ฝ่ายบริหาร (MOCK-NCR-MGMT) | `plant.manager01@mock.vertexpl.local` | Managing Director |
-| รองกรรมการผู้จัดการ | - | ฝ่ายบริหาร (MOCK-NCR-MGMT) | `deputy.managing.director01@mock.vertexpl.local` | Plant Manager + Deputy Managing Director |
+| กรรมการผู้จัดการ | - | ฝ่ายบริหาร (MGMT) | `plant.manager01@mock.vertexpl.local` | Managing Director |
+| รองกรรมการผู้จัดการ | - | ฝ่ายบริหาร (MGMT) | `deputy.managing.director01@mock.vertexpl.local` | Plant Manager + Deputy Managing Director |
 | ผจก.แผนกที่เปิด NCR | - | ฝ่ายผลิต (MOCK-NCR-PROD) | `production.manager01@mock.vertexpl.local` | NCR Initial Reviewer + Responsible Department |
-| QA | - | ฝ่ายควบคุมคุณภาพ / ประกันคุณภาพ (MOCK-NCR-QA) | `qa.supervisor01@mock.vertexpl.local` | QA |
+| QA | - | ฝ่ายควบคุมคุณภาพ / ประกันคุณภาพ (QC) | `qa.supervisor01@mock.vertexpl.local` | QA |
 | ผู้รับผิดชอบ Corrective Action - วิศวกรรม | - | ฝ่ายวิศวกรรม (MOCK-NCR-ENG) | `engineering.staff01@mock.vertexpl.local` | Responsible Department |
 | ผู้รับผิดชอบ Corrective Action - คลังสินค้า | - | ฝ่ายคลังสินค้า (MOCK-NCR-WH) | `warehouse.staff01@mock.vertexpl.local` | Responsible Department |
 | ผู้รับผิดชอบ Corrective Action - จัดซื้อ | - | ฝ่ายจัดซื้อ (MOCK-NCR-PRC) | `purchasing.coordinator01@mock.vertexpl.local` | Responsible Department |

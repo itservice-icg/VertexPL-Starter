@@ -24,31 +24,37 @@ class NcrMockupSeeder extends Seeder
     private const DEPARTMENTS = [
         'PRODUCTION' => [
             'code' => 'MOCK-NCR-PROD',
+            'is_active' => false,
             'name_th' => 'ฝ่ายผลิต',
             'name_en' => 'Production',
         ],
         'QUALITY' => [
-            'code' => 'MOCK-NCR-QA',
+            'code' => 'QC',
+            'legacy_code' => 'MOCK-NCR-QA',
             'name_th' => 'ฝ่ายควบคุมคุณภาพ / ประกันคุณภาพ',
             'name_en' => 'Quality Control / QA',
         ],
         'ENGINEERING' => [
             'code' => 'MOCK-NCR-ENG',
+            'is_active' => false,
             'name_th' => 'ฝ่ายวิศวกรรม',
             'name_en' => 'Engineering',
         ],
         'WAREHOUSE' => [
             'code' => 'MOCK-NCR-WH',
+            'is_active' => false,
             'name_th' => 'ฝ่ายคลังสินค้า',
             'name_en' => 'Warehouse',
         ],
         'PURCHASING' => [
             'code' => 'MOCK-NCR-PRC',
+            'is_active' => false,
             'name_th' => 'ฝ่ายจัดซื้อ',
             'name_en' => 'Purchasing',
         ],
         'MANAGEMENT' => [
-            'code' => 'MOCK-NCR-MGMT',
+            'code' => 'MGMT',
+            'legacy_code' => 'MOCK-NCR-MGMT',
             'name_th' => 'ฝ่ายบริหาร',
             'name_en' => 'Management',
         ],
@@ -198,7 +204,12 @@ class NcrMockupSeeder extends Seeder
         $departments = [];
 
         foreach (self::DEPARTMENTS as $key => $attributes) {
-            $department = Department::withTrashed()->where('code', $attributes['code'])->first();
+            $legacyCode = $attributes['legacy_code'] ?? null;
+            unset($attributes['legacy_code']);
+
+            // Renamed departments keep their id: reuse the legacy row if the new code does not exist yet.
+            $department = Department::withTrashed()->where('code', $attributes['code'])->first()
+                ?? ($legacyCode ? Department::withTrashed()->where('code', $legacyCode)->first() : null);
 
             if (! $department) {
                 $department = Department::create($attributes + ['is_active' => true]);
