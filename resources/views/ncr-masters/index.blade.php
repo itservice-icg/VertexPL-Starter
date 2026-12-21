@@ -7,7 +7,8 @@
     </x-slot>
 
     <div class="w-full space-y-3">
-        <nav aria-label="ชนิดข้อมูลหลัก NCR" class="flex flex-wrap gap-2">
+        {{-- The sidebar already lists every master type on lg+; keep these tabs for narrow screens only. --}}
+        <nav aria-label="ชนิดข้อมูลหลัก NCR" class="flex flex-wrap gap-2 lg:hidden">
             @foreach(config('ncr.masters') as $masterType => $master)
                 <a href="{{ route('ncr-masters.index', $masterType) }}" @if($type === $masterType) aria-current="page" @endif class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-medium transition {{ $type === $masterType ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50' }}">
                     <x-ncr-master-icon :type="$masterType" />
