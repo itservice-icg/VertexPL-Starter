@@ -119,10 +119,10 @@ class NcrMockupSeeder extends Seeder
 
     private const ROLE_PERMISSIONS = [
         'NCR Reporter' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.update', 'ncr.submit'],
-        'NCR Initial Reviewer' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.review', 'ncr.disposition.manage'],
-        'QA' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.review', 'ncr.disposition.manage', 'ncr.action.verify', 'ncr.qa.followup', 'ncr.close', 'ncr.report'],
-        'Responsible Department' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.action.manage'],
-        'Plant Manager' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.disposition.approve', 'ncr.report'],
+        'NCR Initial Reviewer' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.update', 'ncr.submit', 'ncr.review', 'ncr.disposition.manage'],
+        'QA' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.update', 'ncr.submit', 'ncr.review', 'ncr.disposition.manage', 'ncr.action.verify', 'ncr.qa.followup', 'ncr.close', 'ncr.report'],
+        'Responsible Department' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.update', 'ncr.submit', 'ncr.action.manage'],
+        'Plant Manager' => ['dashboard.view', 'ncr.view', 'ncr.create', 'ncr.update', 'ncr.submit', 'ncr.disposition.approve', 'ncr.report'],
         'Deputy Managing Director' => ['dashboard.view', 'ncr.view', 'ncr.report'],
         'Managing Director' => ['dashboard.view', 'ncr.view', 'ncr.destruction.approve', 'ncr.report'],
     ];

@@ -26,7 +26,7 @@ class NcrVisibilityService
                     ->orWhereHas('correctiveActions', fn (Builder $q) => $q->where('responsible_department_id', $user->department_id));
             }
             $visible->orWhereHas('correctiveActions', fn (Builder $q) => $q->where('owner_user_id', $user->id));
-            if ($user->can('ncr.review') || $user->can('ncr.view')) $visible->orWhere('current_status', 'INITIAL_REVIEW');
+            if ($user->can('ncr.review')) $visible->orWhere('current_status', 'INITIAL_REVIEW');
             if ($user->can('ncr.disposition.approve')) $visible->orWhereIn('current_status', ['PENDING_MANAGER_APPROVAL', 'RETURNED_FOR_DISPOSITION_REVISION', 'PENDING_DESTRUCTION_APPROVAL', 'DISPOSITION_APPROVED', 'ACTION_IN_PROGRESS', 'PENDING_ACTION_VERIFICATION', 'RETURNED_FOR_REWORK', 'QA_VERIFIED', 'CLOSED']);
             if ($user->can('ncr.destruction.approve')) $visible->orWhere('current_status', 'PENDING_DESTRUCTION_APPROVAL');
             if ($user->can('ncr.action.verify')) $visible->orWhere('current_status', 'PENDING_ACTION_VERIFICATION');

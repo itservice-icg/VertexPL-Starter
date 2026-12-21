@@ -23,13 +23,13 @@ class NcrFoundationSeeder extends Seeder
 
         $permissionMap = [
             'NCR Reporter' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit'],
-            'NCR Initial Reviewer' => ['dashboard.view','ncr.view','ncr.create','ncr.review','ncr.disposition.manage'],
-            'Plant Manager' => ['dashboard.view','ncr.view','ncr.create','ncr.disposition.approve','ncr.report'],
+            'NCR Initial Reviewer' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit','ncr.review','ncr.disposition.manage'],
+            'Plant Manager' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit','ncr.disposition.approve','ncr.report'],
             'Deputy Managing Director' => ['dashboard.view','ncr.view','ncr.report'],
             'Managing Director' => ['dashboard.view','ncr.view','ncr.destruction.approve','ncr.report'],
-            'Responsible Department' => ['dashboard.view','ncr.view','ncr.create','ncr.action.manage'],
-            'Action Verifier' => ['dashboard.view','ncr.view','ncr.create','ncr.action.verify'],
-            'QA' => ['dashboard.view','ncr.view','ncr.create','ncr.review','ncr.disposition.manage','ncr.action.verify','ncr.qa.followup','ncr.close','ncr.report'],
+            'Responsible Department' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit','ncr.action.manage'],
+            'Action Verifier' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit','ncr.action.verify'],
+            'QA' => ['dashboard.view','ncr.view','ncr.create','ncr.update','ncr.submit','ncr.review','ncr.disposition.manage','ncr.action.verify','ncr.qa.followup','ncr.close','ncr.report'],
         ];
         foreach (array_unique(array_merge(['ncr.master.manage', 'ncr.view.all'], ...array_values($permissionMap))) as $name) Permission::findOrCreate($name, 'web');
         foreach ($permissionMap as $roleName => $permissions) {

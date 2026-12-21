@@ -105,7 +105,7 @@ flowchart TD
     H --> F
 
     G -- อนุมัติ --> I[หน่วยงานรับผิดชอบ:<br/>เสนอวิธีการแก้ไข<br/>และระยะเวลาดำเนินการ]
-    I --> J{รองกรรมการผู้จัดการ:<br/>อนุมัติ Corrective Action<br/>และระยะเวลาดำเนินการ?}
+    I --> J{หัวหน้าแผนกที่รับผิดชอบ:<br/>อนุมัติ Corrective Action<br/>และระยะเวลาดำเนินการ?}
 
     J -- ไม่อนุมัติ --> I
     J -- อนุมัติ --> K{ระบบตรวจ<br/>Disposition = S ?}
@@ -233,9 +233,11 @@ flowchart TD
 - กำหนดระยะเวลาดำเนินการ
 - ส่งอนุมัติ
 
-**ผู้อนุมัติ Corrective Action:** รองกรรมการผู้จัดการ
+**ผู้อนุมัติ Corrective Action:** หัวหน้าแผนกที่รับผิดชอบ
 
-รองกรรมการผู้จัดการเป็นผู้พิจารณาอนุมัติทั้ง:
+> **ยืนยันแล้ว (2026-12-18):** เจ้าของกระบวนการให้ยึดตามโค้ด ผู้อนุมัติ Corrective Action คือหัวหน้าแผนกที่รับผิดชอบ (`DEPARTMENT_HEAD` หรือ `ADMIN` ของแผนกนั้น ที่มีสิทธิ์ `ncr.action.manage`) หรือ Administrator / Super Admin ตาม `User::canApproveCorrectiveActionIn()` ข้อความ "รองกรรมการผู้จัดการ" ใน source Flow เป็นข้อกำหนดเดิม
+
+หัวหน้าแผนกที่รับผิดชอบเป็นผู้พิจารณาอนุมัติทั้ง:
 
 - วิธีการแก้ไข (Corrective Action)
 - ระยะเวลาดำเนินการ / target time
@@ -434,7 +436,7 @@ SUBMITTED
 |---|---|---|
 | ข้อมูลครบถ้วนและถูกต้อง? | Initial Review | กลับผู้รายงานแก้ไข |
 | อนุมัติ Disposition? | Corrective Action | ทบทวน Disposition ใหม่ |
-| รองกรรมการผู้จัดการอนุมัติ Corrective Action? | ตรวจ `Disposition = S` | กลับปรับ Corrective Action |
+| หัวหน้าแผนกที่รับผิดชอบอนุมัติ Corrective Action? | ตรวจ `Disposition = S` | กลับปรับ Corrective Action |
 | `Disposition = S ?` | ขอกรรมการผู้จัดการอนุมัติทำลาย | ดำเนินการตามแผน |
 | อนุมัติการทำลาย? | ดำเนินการตามแผน | กลับ Corrective Action |
 | QA ตรวจผลผ่าน? | QA ยืนยันผล | Rework |
@@ -472,7 +474,7 @@ SUBMITTED
    - ควรยืนยันว่าผู้อนุมัติจริงคือบทบาทใด
 
 2. **สถานะระหว่างรออนุมัติ Corrective Action**
-   - ผู้อนุมัติ Corrective Action ยืนยันตาม Flow ว่าเป็น `รองกรรมการผู้จัดการ`
+   - ผู้อนุมัติ Corrective Action ยืนยันแล้ว (2026-12-18) ว่าเป็นหัวหน้าแผนกที่รับผิดชอบ ตามโค้ด
    - Flow มีการ `ส่งอนุมัติ`, `อนุมัติ`, `ไม่อนุมัติ`
    - แต่ไม่มี Status เฉพาะสำหรับสถานะ "รออนุมัติ Corrective Action"
    - ดังนั้นจุดที่ยังต้องยืนยันคือรูปแบบ Status ที่ใช้ระหว่างรออนุมัติ ไม่ใช่บทบาทผู้อนุมัติ
@@ -1935,7 +1937,7 @@ The Deputy Managing Director must approve both:
 - corrective action / proposed solution
 - implementation period / target time
 
-> หมายเหตุ (2026-12-10): ข้อกำหนดใน source Flow ข้างต้นระบุรองกรรมการผู้จัดการเป็นผู้อนุมัติ แต่โค้ดปัจจุบันให้หัวหน้าแผนกที่รับผิดชอบ (หรือ Administrator / Super Admin) เป็นผู้อนุมัติ ตาม `User::canApproveCorrectiveActionIn()` ต้องยืนยันกับเจ้าของกระบวนการว่าจะใช้แบบใด
+> **ยืนยันแล้ว (2026-12-18):** เจ้าของกระบวนการให้ยึดตามโค้ด ผู้อนุมัติ Corrective Action คือหัวหน้าแผนกที่รับผิดชอบ (`DEPARTMENT_HEAD` หรือ `ADMIN` ของแผนกนั้น ที่มีสิทธิ์ `ncr.action.manage`) หรือ Administrator / Super Admin ตาม `User::canApproveCorrectiveActionIn()` ข้อความ "รองกรรมการผู้จัดการ" ใน source Flow เป็นข้อกำหนดเดิม
 
 If rejected, the Flow returns to the responsible unit to revise the Corrective Action and target time.
 If approved, the system continues to the `Disposition = S ?` decision.
@@ -3670,27 +3672,27 @@ Required first actions:
 
 | ชื่อ | Username / Email | Password | หน่วยงาน | Role |
 |---|---|---|---|---|
-| ผจก.แผนกที่เปิด NCR | `production.manager01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายผลิต (`MOCK-NCR-PROD`) | NCR Initial Reviewer |
-| ผู้รายงาน | `production.reporter01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายผลิต (`MOCK-NCR-PROD`) | NCR Reporter |
-| QA | `qa.supervisor01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายควบคุมคุณภาพ / ประกันคุณภาพ (`MOCK-NCR-QA`) | QA |
-| หน่วยงานรับผิดชอบ - วิศวกรรม | `engineering.staff01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายวิศวกรรม (`MOCK-NCR-ENG`) | Responsible Department |
-| หน่วยงานรับผิดชอบ - คลังสินค้า | `warehouse.staff01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายคลังสินค้า (`MOCK-NCR-WH`) | Responsible Department |
-| หน่วยงานรับผิดชอบ - จัดซื้อ | `purchasing.coordinator01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายจัดซื้อ (`MOCK-NCR-PRC`) | Responsible Department |
-| รองกรรมการผู้จัดการ | `deputy.managing.director01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายบริหาร (`MOCK-NCR-MGMT`) | Plant Manager + Deputy Managing Director |
-| กรรมการผู้จัดการ | `plant.manager01@mock.vertexpl.local` | `ChangeThisPassword123!` | ฝ่ายบริหาร (`MOCK-NCR-MGMT`) | Managing Director |
+| ผจก.แผนกที่เปิด NCR | `production.manager01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายผลิต (`MOCK-NCR-PROD`) | NCR Initial Reviewer |
+| ผู้รายงาน | `production.reporter01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายผลิต (`MOCK-NCR-PROD`) | NCR Reporter |
+| QA | `qa.supervisor01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายควบคุมคุณภาพ / ประกันคุณภาพ (`MOCK-NCR-QA`) | QA |
+| หน่วยงานรับผิดชอบ - วิศวกรรม | `engineering.staff01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายวิศวกรรม (`MOCK-NCR-ENG`) | Responsible Department |
+| หน่วยงานรับผิดชอบ - คลังสินค้า | `warehouse.staff01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายคลังสินค้า (`MOCK-NCR-WH`) | Responsible Department |
+| หน่วยงานรับผิดชอบ - จัดซื้อ | `purchasing.coordinator01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายจัดซื้อ (`MOCK-NCR-PRC`) | Responsible Department |
+| รองกรรมการผู้จัดการ | `deputy.managing.director01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายบริหาร (`MOCK-NCR-MGMT`) | Plant Manager + Deputy Managing Director |
+| กรรมการผู้จัดการ | `plant.manager01@mock.vertexpl.local` | (แจ้งแยก) | ฝ่ายบริหาร (`MOCK-NCR-MGMT`) | Managing Director |
 
 ## Seeding
 
 กำหนดรหัสผ่านก่อนสร้างบัญชี แล้วรันคำสั่ง:
 
 ```bash
-VERTEXPL_MOCK_PASSWORD='ChangeThisPassword123!' php artisan db:seed --class=NcrMockupSeeder
+VERTEXPL_MOCK_PASSWORD='<รหัสผ่านที่แจ้งแยก>' php artisan db:seed --class=NcrMockupSeeder
 ```
 
 หรือกำหนดค่าใน `.env`:
 
 ```dotenv
-VERTEXPL_MOCK_PASSWORD=ChangeThisPassword123!
+VERTEXPL_MOCK_PASSWORD=<รหัสผ่านที่แจ้งแยก>
 ```
 
 Seeder: `database/seeders/NcrMockupSeeder.php`
