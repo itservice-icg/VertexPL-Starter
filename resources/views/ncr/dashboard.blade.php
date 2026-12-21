@@ -63,12 +63,13 @@
                     <div class="overflow-x-auto">
                         <table class="ncr-dashboard-recent-table w-full min-w-[1120px] table-fixed border-collapse text-left text-sm">
                             <colgroup>
-                                <col class="w-[15%]">
-                                <col class="w-[27%]">
-                                <col class="w-[15%]">
-                                <col class="w-[17%]">
                                 <col class="w-[13%]">
+                                <col class="w-[24%]">
+                                <col class="w-[14%]">
+                                <col class="w-[16%]">
                                 <col class="w-[13%]">
+                                <col class="w-[12%]">
+                                <col class="w-[8%]">
                             </colgroup>
                             <thead>
                                 <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
@@ -78,6 +79,7 @@
                                     <th scope="col" class="px-4 py-3">หน่วยงานรับผิดชอบ</th>
                                     <th scope="col" class="px-4 py-3">สถานะ</th>
                                     <th scope="col" class="px-4 py-3">วันที่ / เวลา</th>
+                                    <th scope="col" class="px-4 py-3">เอกสาร</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200">
@@ -88,12 +90,19 @@
                                         $isOverdue = $report->current_status !== 'CLOSED' && $report->due_date && $report->due_date->lt(today());
                                     @endphp
                                     <tr class="ncr-dashboard-recent-row text-slate-700">
-                                        <td class="px-4 py-3 align-top"><a href="{{ route('ncr.show', $report) }}" class="ncr-dashboard-recent-link font-bold text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="เปิด NCR {{ $report->ncr_no }}">{{ $report->ncr_no }}</a></td>
-                                        <td class="px-4 py-3 align-top"><a href="{{ route('ncr.show', $report) }}" class="ncr-dashboard-recent-link block truncate text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" title="{{ $firstItem?->product_name ?: ($report->problem_description ?: $firstItem?->problem_description) }}">{{ $firstItem?->product_name ?: \Illuminate\Support\Str::limit($report->problem_description ?: $firstItem?->problem_description, 120) }}</a></td>
+                                        <td class="px-4 py-3 align-top"><span class="whitespace-nowrap font-bold text-slate-800">{{ $report->ncr_no }}</span></td>
+                                        <td class="px-4 py-3 align-top"><span class="block truncate text-slate-700" title="{{ $firstItem?->product_name ?: ($report->problem_description ?: $firstItem?->problem_description) }}">{{ $firstItem?->product_name ?: \Illuminate\Support\Str::limit($report->problem_description ?: $firstItem?->problem_description, 120) }}</span></td>
                                         <td class="px-4 py-3 align-top"><span class="block truncate" title="{{ $report->reporter?->name ?: '-' }}">{{ $report->reporter?->name ?: '-' }}</span></td>
                                         <td class="px-4 py-3 align-top"><span class="block truncate" title="{{ $responsibleDepartment?->name_th ?: '-' }}">{{ $responsibleDepartment?->name_th ?: '-' }}</span></td>
                                         <td class="px-4 py-3 align-top"><span class="ncr-status-chip max-w-full truncate" title="{{ $report->current_status }}">{{ config('ncr.status_labels.'.$report->current_status, $report->current_status) }}</span>@if($report->current_status !== 'CLOSED' && $report->due_date)<span class="mt-1 block text-xs {{ $isOverdue ? 'ncr-danger-text' : 'text-slate-500' }}">{{ $isOverdue ? 'เกินกำหนด · ' : 'กำหนด ' }}{{ \App\Support\ThaiDateFormatter::formatDate($report->due_date, config('app.display_timezone')) }}</span>@endif</td>
                                         <td class="px-4 py-3 align-top"><time class="text-xs text-slate-500" datetime="{{ $report->updated_at?->toIso8601String() }}" aria-label="อัปเดตล่าสุด">{{ \App\Support\ThaiDateFormatter::formatDateTime($report->updated_at, config('app.display_timezone')) }}</time></td>
+                                        <td class="ncr-recent-action px-4 py-3 align-top">
+                                            <div class="ncr-pdf-actions">
+                                                <a href="{{ route('ncr.show', $report) }}" title="ดูรายละเอียด" aria-label="ดูรายละเอียด {{ $report->ncr_no }}">
+                                                    <i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i>
+                                                </a>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

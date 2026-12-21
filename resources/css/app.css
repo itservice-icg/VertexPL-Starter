@@ -231,10 +231,17 @@ body { color: rgb(var(--theme-text-slate-800)); }
 .ncr-dashboard-recent-row { transition: background-color 140ms ease; }
 .ncr-dashboard-recent-row:hover,
 .ncr-dashboard-recent-row:focus-within { background-color: rgb(var(--theme-background-indigo-50)); }
+/* Keep the detail action reachable when the wide table scrolls horizontally (mobile). */
+.ncr-dashboard-recent-table .ncr-recent-action { position: sticky; right: 0; background: var(--ncr-surface); box-shadow: -1px 0 0 var(--ncr-line); }
 .ncr-dashboard-recent-link { border-radius: 2px; text-decoration: none; text-underline-offset: 3px; }
 .ncr-dashboard-recent-row:hover .ncr-dashboard-recent-link,
 .ncr-dashboard-recent-link:hover { text-decoration: none; }
 .ncr-dashboard-recent-link:focus-visible { outline: 2px solid rgb(var(--theme-border-indigo-500)); outline-offset: 2px; }
+/* The sticky action cell is opaque, so repaint the row hover tint on top of it. */
+.ncr-dashboard-recent-row:hover .ncr-recent-action,
+.ncr-dashboard-recent-row:focus-within .ncr-recent-action { background-image: linear-gradient(rgb(var(--theme-background-indigo-50)), rgb(var(--theme-background-indigo-50))); }
+[data-theme="dark"] .ncr-dashboard-recent-row:hover .ncr-recent-action,
+[data-theme="dark"] .ncr-dashboard-recent-row:focus-within .ncr-recent-action { background-image: linear-gradient(rgb(var(--theme-background-indigo-500) / 0.12), rgb(var(--theme-background-indigo-500) / 0.12)); }
 [data-theme="dark"] .ncr-dashboard-recent-row:hover,
 [data-theme="dark"] .ncr-dashboard-recent-row:focus-within { background-color: rgb(var(--theme-background-indigo-500) / 0.12); }
 
