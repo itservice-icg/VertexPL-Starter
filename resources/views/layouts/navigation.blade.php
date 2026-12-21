@@ -42,30 +42,31 @@
                 รายการ NCR
             </a>
             
+            {{-- Plain links and collapsible groups share the top level; only an expanded group indents its children. --}}
             @php($isNcrTasksActive = request()->routeIs('ncr.tasks'))
-            <a href="{{ route('ncr.tasks') }}" class="{{ $isNcrTasksActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if($isNcrTasksActive) aria-current="page" @endif>
-                <i class="ph ph-list-checks h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
+            <a href="{{ route('ncr.tasks') }}" class="{{ $isNcrTasksActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if($isNcrTasksActive) aria-current="page" @endif>
+                <i class="ph ph-list-checks h-5 w-5 shrink-0 text-xl leading-none" aria-hidden="true"></i>
                 งาน NCR ของฉัน
             </a>
             @php($isNotificationsActive = request()->routeIs('notifications.*'))
-            <a href="{{ route('notifications.index') }}" class="{{ $isNotificationsActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if($isNotificationsActive) aria-current="page" @endif>
-                <i class="ph ph-bell h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
+            <a href="{{ route('notifications.index') }}" class="{{ $isNotificationsActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if($isNotificationsActive) aria-current="page" @endif>
+                <i class="ph ph-bell h-5 w-5 shrink-0 text-xl leading-none" aria-hidden="true"></i>
                 การแจ้งเตือน
             </a>
             @can('ncr.master.manage')
                 @php($isNcrMasterMenuActive = request()->routeIs('ncr-masters.*'))
                 <details class="dropdown-disclosure ncr-master-navigation" data-ncr-master-navigation>
-                    <summary class="{{ $isNcrMasterMenuActive ? 'bg-slate-800 text-white' : 'text-slate-200 hover:bg-slate-800 hover:text-white' }} flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-semibold transition">
+                    <summary class="{{ $isNcrMasterMenuActive ? 'bg-slate-800 text-white' : 'text-slate-200 hover:bg-slate-800 hover:text-white' }} flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition">
                         <span class="flex min-w-0 items-center gap-3">
-                            <i class="ph ph-notebook h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
+                            <i class="ph ph-notebook h-5 w-5 shrink-0 text-xl leading-none" aria-hidden="true"></i>
                             <span>ข้อมูลหลัก NCR</span>
                         </span>
                         <i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i>
                     </summary>
-                    <div class="mt-1 space-y-1">
+                    <div class="ml-[22px] mt-1 space-y-1 border-l border-slate-700 pl-2">
                         @foreach(config('ncr.masters') as $masterType => $master)
                             @php($isNcrMasterItemActive = request()->routeIs('ncr-masters.*') && request()->route('type') === $masterType)
-                            <a href="{{ route('ncr-masters.index', $masterType) }}" class="{{ $isNcrMasterItemActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2 pl-14 text-sm font-medium transition" @if($isNcrMasterItemActive) aria-current="page" @endif>
+                            <a href="{{ route('ncr-masters.index', $masterType) }}" class="{{ $isNcrMasterItemActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition" @if($isNcrMasterItemActive) aria-current="page" @endif>
                                 <x-ncr-master-icon :type="$masterType" />
                                 {{ $master['title'] }}
                             </a>
@@ -105,27 +106,27 @@
                     </span>
                     <i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i>
                 </summary>
-                <div class="mt-1 space-y-1">
+                <div class="ml-[22px] mt-1 space-y-1 border-l border-slate-700 pl-2">
                     @can('users.view')
-                        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if(request()->routeIs('users.*')) aria-current="page" @endif>
+                        <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if(request()->routeIs('users.*')) aria-current="page" @endif>
                             <i class="ph ph-user-list h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
                             ผู้ใช้งาน
                         </a>
                     @endcan
                     @can('department-roles.manage')
-                        <a href="{{ route('department-roles.index') }}" class="{{ request()->routeIs('department-roles.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if(request()->routeIs('department-roles.*')) aria-current="page" @endif>
+                        <a href="{{ route('department-roles.index') }}" class="{{ request()->routeIs('department-roles.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if(request()->routeIs('department-roles.*')) aria-current="page" @endif>
                             <i class="ph ph-identification-card h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
                             บทบาทในหน่วยงาน
                         </a>
                     @endcan
                     @can('departments.view')
-                        <a href="{{ route('departments.index') }}" class="{{ request()->routeIs('departments.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if(request()->routeIs('departments.*')) aria-current="page" @endif>
+                        <a href="{{ route('departments.index') }}" class="{{ request()->routeIs('departments.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if(request()->routeIs('departments.*')) aria-current="page" @endif>
                             <i class="ph ph-buildings h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
                             หน่วยงาน
                         </a>
                     @endcan
                     @can('roles.view')
-                        <a href="{{ route('roles.index') }}" class="{{ request()->routeIs('roles.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition" @if(request()->routeIs('roles.*')) aria-current="page" @endif>
+                        <a href="{{ route('roles.index') }}" class="{{ request()->routeIs('roles.*') ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if(request()->routeIs('roles.*')) aria-current="page" @endif>
                             <i class="ph ph-shield-check h-4 w-4 shrink-0 text-base leading-none" aria-hidden="true"></i>
                             สิทธิ์
                         </a>

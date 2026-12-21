@@ -82,7 +82,7 @@ class NavigationSecurityTest extends TestCase
             $html
         );
         $this->assertStringContainsString(
-            'href="'.route('ncr.tasks').'" class="bg-indigo-500 text-white flex items-center gap-3 rounded-lg px-3 py-2.5 pl-11 text-sm font-medium transition"',
+            'href="'.route('ncr.tasks').'" class="bg-indigo-500 text-white flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition"',
             $html
         );
         $this->assertSame(1, substr_count($html, 'aria-current="page"'));
