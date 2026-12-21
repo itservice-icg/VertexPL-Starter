@@ -64,12 +64,12 @@
                         <table class="ncr-dashboard-recent-table w-full min-w-[1120px] table-fixed border-collapse text-left text-sm">
                             <colgroup>
                                 <col class="w-[13%]">
-                                <col class="w-[24%]">
-                                <col class="w-[14%]">
-                                <col class="w-[16%]">
+                                <col class="w-[22%]">
+                                <col class="w-[13%]">
+                                <col class="w-[15%]">
                                 <col class="w-[13%]">
                                 <col class="w-[12%]">
-                                <col class="w-[8%]">
+                                <col class="w-[12%]">
                             </colgroup>
                             <thead>
                                 <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
@@ -79,7 +79,7 @@
                                     <th scope="col" class="px-4 py-3">หน่วยงานรับผิดชอบ</th>
                                     <th scope="col" class="px-4 py-3">สถานะ</th>
                                     <th scope="col" class="px-4 py-3">วันที่ / เวลา</th>
-                                    <th scope="col" class="px-4 py-3">เอกสาร</th>
+                                    <th scope="col" class="px-3 py-3">เอกสาร</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200">
@@ -96,11 +96,19 @@
                                         <td class="px-4 py-3 align-top"><span class="block truncate" title="{{ $responsibleDepartment?->name_th ?: '-' }}">{{ $responsibleDepartment?->name_th ?: '-' }}</span></td>
                                         <td class="px-4 py-3 align-top"><span class="ncr-status-chip max-w-full truncate" title="{{ $report->current_status }}">{{ config('ncr.status_labels.'.$report->current_status, $report->current_status) }}</span>@if($report->current_status !== 'CLOSED' && $report->due_date)<span class="mt-1 block text-xs {{ $isOverdue ? 'ncr-danger-text' : 'text-slate-500' }}">{{ $isOverdue ? 'เกินกำหนด · ' : 'กำหนด ' }}{{ \App\Support\ThaiDateFormatter::formatDate($report->due_date, config('app.display_timezone')) }}</span>@endif</td>
                                         <td class="px-4 py-3 align-top"><time class="text-xs text-slate-500" datetime="{{ $report->updated_at?->toIso8601String() }}" aria-label="อัปเดตล่าสุด">{{ \App\Support\ThaiDateFormatter::formatDateTime($report->updated_at, config('app.display_timezone')) }}</time></td>
-                                        <td class="ncr-recent-action px-4 py-3 align-top">
-                                            <div class="ncr-pdf-actions">
+                                        <td class="ncr-recent-action px-3 py-3 align-top">
+                                            <div class="ncr-pdf-actions" style="flex-wrap:wrap">
                                                 <a href="{{ route('ncr.show', $report) }}" title="ดูรายละเอียด" aria-label="ดูรายละเอียด {{ $report->ncr_no }}">
                                                     <i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i>
                                                 </a>
+                                                @if($report->current_status === 'CLOSED')
+                                                    <a href="{{ route('ncr.pdf', ['ncr' => $report, 'preview' => 1]) }}" target="_blank" rel="noopener" title="ดู PDF" aria-label="ดู PDF {{ $report->ncr_no }} (เปิดในแท็บใหม่)">
+                                                        <i class="ph ph-file-text h-4 w-4 text-base leading-none" aria-hidden="true"></i>
+                                                    </a>
+                                                    <a href="{{ route('ncr.pdf', $report) }}" title="โหลด PDF" aria-label="โหลด PDF {{ $report->ncr_no }}">
+                                                        <i class="ph ph-download-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i>
+                                                    </a>
+                                                @endif
                                             </div>
                                         </td>
                                     </tr>
