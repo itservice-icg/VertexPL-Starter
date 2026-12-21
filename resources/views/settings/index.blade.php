@@ -66,12 +66,12 @@
                                         @endif
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-right">
-                                        <div class="inline-flex gap-2">
-                                            <a href="{{ route('settings.edit', $setting) }}" aria-label="แก้ไข {{ $setting->key }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
+                                        <div class="ncr-pdf-actions">
+                                            <a href="{{ route('settings.edit', $setting) }}" aria-label="แก้ไข {{ $setting->key }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
                                             <form method="POST" action="{{ route('settings.destroy', $setting) }}" data-confirm data-confirm-always data-confirm-title="ลบการตั้งค่า?" data-confirm-text="การตั้งค่า {{ $setting->key }} จะถูกลบ" data-confirm-button="ลบ">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" aria-label="ลบ {{ $setting->key }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                <button type="submit" aria-label="ลบ {{ $setting->key }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                             </form>
                                         </div>
                                     </td>

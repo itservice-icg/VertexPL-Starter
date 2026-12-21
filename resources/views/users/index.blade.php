@@ -117,16 +117,16 @@
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-500">{{ $user->last_login_at ? \App\Support\ThaiDateFormatter::formatDateTime($user->last_login_at, config('app.display_timezone')) : '-' }}</td>
                                     <td class="whitespace-nowrap px-5 py-4 text-right">
-                                        <div class="inline-flex items-center gap-2">
+                                        <div class="ncr-pdf-actions">
                                             @can('users.update')
-                                                <button type="button" data-ncr-dialog-open="edit-user-{{ $user->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $user->name }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                <button type="button" data-ncr-dialog-open="edit-user-{{ $user->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $user->name }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                             @endcan
                                             @can('users.delete')
                                                 @unless (auth()->user()->is($user))
                                                     <form method="POST" action="{{ route('users.destroy', $user) }}" data-confirm data-confirm-always data-confirm-title="ลบผู้ใช้งาน?" data-confirm-text="บัญชี {{ $user->name }} จะถูกลบแบบ Soft Delete" data-confirm-button="ลบผู้ใช้งาน">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" aria-label="ลบ {{ $user->name }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                        <button type="submit" aria-label="ลบ {{ $user->name }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                                     </form>
                                                 @endunless
                                             @endcan
@@ -161,16 +161,16 @@
                                     @if ($user->departmentRole)
                                         <p class="mt-1 text-xs font-medium text-indigo-600">{{ $user->departmentRole->name_th }}</p>
                                     @endif
-                                    <div class="mt-3 flex flex-wrap gap-2">
+                                    <div class="ncr-pdf-actions mt-3">
                                         @can('users.update')
-                                            <button type="button" data-ncr-dialog-open="edit-user-{{ $user->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $user->name }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                            <button type="button" data-ncr-dialog-open="edit-user-{{ $user->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $user->name }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                         @endcan
                                         @can('users.delete')
                                             @unless (auth()->user()->is($user))
                                                 <form method="POST" action="{{ route('users.destroy', $user) }}" data-confirm data-confirm-always data-confirm-title="ลบผู้ใช้งาน?" data-confirm-text="บัญชี {{ $user->name }} จะถูกลบแบบ Soft Delete" data-confirm-button="ลบผู้ใช้งาน">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" aria-label="ลบ {{ $user->name }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                    <button type="submit" aria-label="ลบ {{ $user->name }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                                 </form>
                                             @endunless
                                         @endcan

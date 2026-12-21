@@ -67,15 +67,15 @@
                                     <td class="min-w-56 px-5 py-4 text-slate-700">{{ $departmentRole->name_th }}</td>
                                     <td class="whitespace-nowrap px-5 py-4 text-center text-slate-600">{{ number_format($departmentRole->users_count) }} คน</td>
                                     <td class="whitespace-nowrap px-5 py-4 text-right">
-                                        <div class="inline-flex items-center gap-2">
-                                            <button type="button" data-ncr-dialog-open="edit-department-role-{{ $departmentRole->id }}" aria-haspopup="dialog" aria-label="แก้ไขบทบาท {{ $departmentRole->name_th }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                        <div class="ncr-pdf-actions">
+                                            <button type="button" data-ncr-dialog-open="edit-department-role-{{ $departmentRole->id }}" aria-haspopup="dialog" aria-label="แก้ไขบทบาท {{ $departmentRole->name_th }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                             @if ($departmentRole->code === 'DEPARTMENT_HEAD')
                                                 <span class="inline-flex min-h-11 items-center rounded-lg px-3 text-xs font-semibold text-slate-500" title="บทบาทระบบที่ใช้ระบุหัวหน้าหน่วยงานผู้อนุมัติแผน">บทบาทระบบ</span>
                                             @else
                                                 <form method="POST" action="{{ route('department-roles.destroy', $departmentRole) }}" data-confirm data-confirm-always data-confirm-title="ลบบทบาทนี้?" data-confirm-text="{{ $departmentRole->users_count ? 'บทบาทนี้ยังมีผู้ใช้ ระบบจะไม่อนุญาตให้ลบ' : 'ลบบทบาท '.$departmentRole->name_th.' ออกจากรายการหรือไม่' }}" data-confirm-button="ลบบทบาท">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" aria-label="ลบบทบาท {{ $departmentRole->name_th }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                    <button type="submit" aria-label="ลบบทบาท {{ $departmentRole->name_th }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                                 </form>
                                             @endif
                                         </div>
@@ -97,15 +97,15 @@
                             <p class="mt-4 text-sm font-semibold text-slate-700">{{ $departmentRole->name_th }}</p>
 
                             <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                <div class="flex flex-1 gap-2 sm:flex-none">
-                                    <button type="button" data-ncr-dialog-open="edit-department-role-{{ $departmentRole->id }}" aria-haspopup="dialog" aria-label="แก้ไขบทบาท {{ $departmentRole->name_th }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                <div class="ncr-pdf-actions flex-1 sm:flex-none">
+                                    <button type="button" data-ncr-dialog-open="edit-department-role-{{ $departmentRole->id }}" aria-haspopup="dialog" aria-label="แก้ไขบทบาท {{ $departmentRole->name_th }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                     @if ($departmentRole->code === 'DEPARTMENT_HEAD')
                                         <span class="inline-flex min-h-12 items-center rounded-lg px-3 text-sm font-semibold text-slate-500" title="บทบาทระบบที่ใช้ระบุหัวหน้าหน่วยงานผู้อนุมัติแผน">บทบาทระบบ</span>
                                     @else
                                         <form method="POST" action="{{ route('department-roles.destroy', $departmentRole) }}" data-confirm data-confirm-always data-confirm-title="ลบบทบาทนี้?" data-confirm-text="{{ $departmentRole->users_count ? 'บทบาทนี้ยังมีผู้ใช้ ระบบจะไม่อนุญาตให้ลบ' : 'ลบบทบาท '.$departmentRole->name_th.' ออกจากรายการหรือไม่' }}" data-confirm-button="ลบบทบาท">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" aria-label="ลบบทบาท {{ $departmentRole->name_th }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                            <button type="submit" aria-label="ลบบทบาท {{ $departmentRole->name_th }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                         </form>
                                     @endif
                                 </div>

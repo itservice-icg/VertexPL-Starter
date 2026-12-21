@@ -72,16 +72,16 @@
                                         <span class="inline-flex min-w-[2.25rem] justify-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">{{ $role->permissions_count }}</span>
                                     </td>
                                     <td class="px-5 py-4 text-right">
-                                        <div class="inline-flex items-center gap-2">
+                                        <div class="ncr-pdf-actions">
                                             @if (auth()->user()->can('roles.update') && auth()->user()->can('permissions.view'))
-                                                <a href="{{ route('roles.edit', $role) }}" aria-label="แก้ไข {{ $role->name }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
+                                                <a href="{{ route('roles.edit', $role) }}" aria-label="แก้ไข {{ $role->name }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
                                             @endif
                                             @can('roles.delete')
                                                 @if ($role->name !== 'Super Admin')
                                                     <form method="POST" action="{{ route('roles.destroy', $role) }}" data-confirm data-confirm-always data-confirm-title="ลบ Role?" data-confirm-text="{{ $role->users_count ? 'Role นี้ยังมีผู้ใช้งานและระบบจะไม่อนุญาตให้ลบ' : 'Role '.$role->name.' จะถูกลบออกจากระบบ' }}" data-confirm-button="ลบ Role">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" aria-label="ลบ {{ $role->name }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                        <button type="submit" aria-label="ลบ {{ $role->name }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                                     </form>
                                                 @endif
                                             @endcan
@@ -111,16 +111,16 @@
                                         <span>ผู้ใช้ {{ $role->users_count }}</span>
                                         <span>สิทธิ์ {{ $role->permissions_count }}</span>
                                     </div>
-                                    <div class="mt-3 flex flex-wrap gap-2">
+                                    <div class="ncr-pdf-actions mt-3">
                                         @if (auth()->user()->can('roles.update') && auth()->user()->can('permissions.view'))
-                                            <a href="{{ route('roles.edit', $role) }}" aria-label="แก้ไข {{ $role->name }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
+                                            <a href="{{ route('roles.edit', $role) }}" aria-label="แก้ไข {{ $role->name }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
                                         @endif
                                         @can('roles.delete')
                                             @if ($role->name !== 'Super Admin')
                                                 <form method="POST" action="{{ route('roles.destroy', $role) }}" data-confirm data-confirm-always data-confirm-title="ลบ Role?" data-confirm-text="{{ $role->users_count ? 'Role นี้ยังมีผู้ใช้งานและระบบจะไม่อนุญาตให้ลบ' : 'Role '.$role->name.' จะถูกลบออกจากระบบ' }}" data-confirm-button="ลบ Role">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" aria-label="ลบ {{ $role->name }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                    <button type="submit" aria-label="ลบ {{ $role->name }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                                 </form>
                                             @endif
                                         @endcan

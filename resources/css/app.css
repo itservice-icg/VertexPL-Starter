@@ -442,6 +442,21 @@ select:focus-visible {
     outline-offset: 2px;
 }
 
+/* Destructive variant of the shared row-action button. */
+.ncr-pdf-actions .ncr-action-danger {
+    border-color: rgb(var(--theme-border-red-200));
+    background: rgb(var(--theme-background-red-50));
+    color: rgb(var(--theme-text-red-700));
+}
+.ncr-pdf-actions .ncr-action-danger:hover { background: rgb(var(--theme-background-red-100)); }
+[data-theme="dark"] .ncr-pdf-actions .ncr-action-danger {
+    border-color: rgb(var(--theme-border-red-500) / 0.45);
+    background: rgb(var(--theme-background-red-600) / 0.16);
+    color: rgb(var(--theme-text-red-600));
+}
+[data-theme="dark"] .ncr-pdf-actions .ncr-action-danger:hover { background: rgb(var(--theme-background-red-600) / 0.28); }
+.ncr-pdf-actions .ncr-action-danger:focus-visible { outline-color: rgb(var(--theme-border-red-600)); }
+
 @media (pointer: coarse) {
     .ncr-pdf-actions a,
     .ncr-pdf-actions button { width: 40px; height: 40px; }

@@ -60,12 +60,12 @@
                                     <td class="px-5 py-4"><p class="text-sm font-medium text-slate-800">{{ $department->name_th }}</p><p class="text-xs text-slate-500">{{ $department->name_en ?: '-' }}</p></td>
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ number_format($department->users_count) }}</td>
                                     <td class="whitespace-nowrap px-5 py-4"><span class="{{ $department->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }} rounded-full px-2.5 py-1 text-xs font-semibold">{{ $department->is_active ? 'Active' : 'Inactive' }}</span></td>
-                                    <td class="whitespace-nowrap px-5 py-4 text-right"><div class="inline-flex gap-2">
-                                        @can('departments.update')<button type="button" data-ncr-dialog-open="edit-department-{{ $department->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $department->name_th }}" title="แก้ไข" class="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>@endcan
+                                    <td class="whitespace-nowrap px-5 py-4 text-right"><div class="ncr-pdf-actions">
+                                        @can('departments.update')<button type="button" data-ncr-dialog-open="edit-department-{{ $department->id }}" aria-haspopup="dialog" aria-label="แก้ไข {{ $department->name_th }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>@endcan
                                         @can('departments.delete')
                                             <form method="POST" action="{{ route('departments.destroy', $department) }}" data-confirm data-confirm-always data-confirm-title="ลบหน่วยงาน?" data-confirm-text="ลบได้เฉพาะหน่วยงานที่ไม่มีผู้ใช้งาน" data-confirm-button="ลบหน่วยงาน">
                                                 @csrf @method('DELETE')
-                                                <button type="submit" aria-label="ลบ {{ $department->name_th }}" title="ลบ" class="inline-flex items-center justify-center rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
+                                                <button type="submit" aria-label="ลบ {{ $department->name_th }}" title="ลบ" class="ncr-action-danger"><i class="ph ph-trash h-4 w-4 text-base leading-none" aria-hidden="true"></i></button>
                                             </form>
                                         @endcan
                                     </div></td>
