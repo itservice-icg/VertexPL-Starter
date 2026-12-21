@@ -50,6 +50,7 @@ class NotificationCenterTest extends TestCase
     {
         $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
         $user = User::factory()->create(['department_id' => $department->id]);
+        $user->givePermissionTo(Permission::findOrCreate('ncr.disposition.approve'));
         $report = NcrReport::create([
             'ncr_no' => 'NCR-NOTIFICATION-002', 'report_date' => now()->toDateString(),
             'found_date' => now()->toDateString(), 'reporter_id' => $user->id,
@@ -79,6 +80,7 @@ class NotificationCenterTest extends TestCase
         $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
         $actor = User::factory()->create(['department_id' => $department->id]);
         $colleague = User::factory()->create(['department_id' => $department->id]);
+        $colleague->givePermissionTo(Permission::findOrCreate('ncr.disposition.approve'));
         $report = NcrReport::create([
             'ncr_no' => 'NCR-NOTIFICATION-003', 'report_date' => now()->toDateString(),
             'found_date' => now()->toDateString(), 'reporter_id' => $actor->id,
@@ -123,5 +125,34 @@ class NotificationCenterTest extends TestCase
         $this->actingAs($user)->get(route('notifications.index'))->assertOk()
             ->assertSee('data-notification-settled', false)
             ->assertSee('NCR ปิดแล้ว ไม่ต้องดำเนินการเพิ่ม');
+    }
+
+    public function test_department_members_without_the_acting_permission_are_not_notified(): void
+    {
+        $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
+        $approver = User::factory()->create(['department_id' => $department->id]);
+        $approver->givePermissionTo(Permission::findOrCreate('ncr.disposition.approve'));
+        $bystander = User::factory()->create(['department_id' => $department->id]);
+        $bystander->givePermissionTo(Permission::findOrCreate('ncr.view'));
+        $assigned = User::factory()->create(['department_id' => null]);
+        $report = NcrReport::create([
+            'ncr_no' => 'NCR-NOTIFICATION-005', 'report_date' => now()->toDateString(),
+            'found_date' => now()->toDateString(), 'reporter_id' => $bystander->id,
+            'reporter_department_id' => $department->id, 'problem_description' => 'Test',
+            'current_status' => 'PENDING_MANAGER_APPROVAL', 'version_no' => 1,
+            'defect_quantity' => 1, 'total_quantity' => 10,
+            'current_owner_user_id' => $assigned->id, 'current_owner_department_id' => $department->id,
+            'created_by' => $bystander->id, 'updated_by' => $bystander->id,
+        ]);
+
+        event(new \App\Events\NcrWorkflowActivity($report, 'SUBMIT_DISPOSITION'));
+
+        $this->assertSame(1, NcrNotification::where('user_id', $approver->id)->count());
+        $this->assertSame(0, NcrNotification::where('user_id', $bystander->id)->count());
+        $this->assertSame(1, NcrNotification::where('user_id', $assigned->id)->count(), 'explicit owner is always notified');
+
+        $report->update(['current_status' => 'CLOSED']);
+        event(new \App\Events\NcrWorkflowActivity($report, 'CLOSE_NCR'));
+        $this->assertSame(1, NcrNotification::where('user_id', $bystander->id)->count(), 'closed notice reaches the whole department');
     }
 }

@@ -12,8 +12,14 @@ class CreateNcrNotification
     public function handle(NcrWorkflowActivity $event): void
     {
         $report = $event->report;
+        $required = config('ncr.notification_permissions.'.$report->current_status);
+        $departmentIds = $report->current_owner_department_id
+            ? User::where('department_id', $report->current_owner_department_id)->where('is_active', true)->get()
+                ->filter(fn (User $u) => ! $required || collect($required)->contains(fn ($permission) => $u->can($permission)))
+                ->pluck('id')
+            : [];
         $ids = collect($report->current_owner_user_id ? [$report->current_owner_user_id] : [])
-            ->merge($report->current_owner_department_id ? User::where('department_id', $report->current_owner_department_id)->where('is_active', true)->pluck('id') : [])
+            ->merge($departmentIds)
             ->reject(fn ($id) => Auth::id() !== null && (int) $id === (int) Auth::id())
             ->unique();
         // Once an NCR is closed nothing is left to act on: earlier alerts are marked read

@@ -11,6 +11,22 @@ return [
         'APPROVED' => 'อนุมัติ',
         'REJECTED' => 'ไม่อนุมัติ / ส่งกลับแก้ไข',
     ],
+    // Department members are notified only if they hold a permission that lets them act on the
+    // status the NCR just entered. A status not listed here (e.g. CLOSED) notifies the whole department.
+    // The explicitly assigned owner user is always notified regardless.
+    'notification_permissions' => [
+        'DRAFT' => ['ncr.update', 'ncr.submit'],
+        'RETURNED_FOR_CORRECTION' => ['ncr.update', 'ncr.submit'],
+        'INITIAL_REVIEW' => ['ncr.review'],
+        'RETURNED_FOR_DISPOSITION_REVISION' => ['ncr.disposition.manage'],
+        'PENDING_MANAGER_APPROVAL' => ['ncr.disposition.approve'],
+        'PENDING_DESTRUCTION_APPROVAL' => ['ncr.destruction.approve'],
+        'DISPOSITION_APPROVED' => ['ncr.action.manage'],
+        'ACTION_IN_PROGRESS' => ['ncr.action.manage'],
+        'RETURNED_FOR_REWORK' => ['ncr.action.manage'],
+        'PENDING_ACTION_VERIFICATION' => ['ncr.action.verify'],
+        'QA_VERIFIED' => ['ncr.qa.followup', 'ncr.close'],
+    ],
     'status_labels' => [
         'DRAFT' => 'ฉบับร่าง',
         'RETURNED_FOR_CORRECTION' => 'ส่งกลับแก้ไขข้อมูล',
