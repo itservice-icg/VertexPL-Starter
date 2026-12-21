@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Events\NcrWorkflowActivity;
 use App\Models\NcrNotification;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class CreateNcrNotification
 {
@@ -13,6 +14,7 @@ class CreateNcrNotification
         $report = $event->report;
         $ids = collect($report->current_owner_user_id ? [$report->current_owner_user_id] : [])
             ->merge($report->current_owner_department_id ? User::where('department_id', $report->current_owner_department_id)->where('is_active', true)->pluck('id') : [])
+            ->reject(fn ($id) => Auth::id() !== null && (int) $id === (int) Auth::id())
             ->unique();
         $event_label = config('ncr.history_action_labels.'.$event->action, $event->action);
         $status_label = config('ncr.status_labels.'.$report->current_status, $report->current_status);

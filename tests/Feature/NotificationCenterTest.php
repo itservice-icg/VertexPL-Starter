@@ -73,4 +73,26 @@ class NotificationCenterTest extends TestCase
         $n = new NcrNotification(['message' => 'สถานะเปลี่ยนเป็น CLOSED']);
         $this->assertSame('สถานะเปลี่ยนเป็น '.config('ncr.status_labels.CLOSED'), $n->display_message);
     }
+
+    public function test_actor_is_not_notified_about_their_own_action_but_colleagues_are(): void
+    {
+        $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
+        $actor = User::factory()->create(['department_id' => $department->id]);
+        $colleague = User::factory()->create(['department_id' => $department->id]);
+        $report = NcrReport::create([
+            'ncr_no' => 'NCR-NOTIFICATION-003', 'report_date' => now()->toDateString(),
+            'found_date' => now()->toDateString(), 'reporter_id' => $actor->id,
+            'reporter_department_id' => $department->id, 'problem_description' => 'Test',
+            'current_status' => 'PENDING_MANAGER_APPROVAL', 'version_no' => 1,
+            'defect_quantity' => 1, 'total_quantity' => 10,
+            'current_owner_user_id' => $actor->id, 'current_owner_department_id' => $department->id,
+            'created_by' => $actor->id, 'updated_by' => $actor->id,
+        ]);
+
+        $this->actingAs($actor);
+        event(new \App\Events\NcrWorkflowActivity($report, 'SUBMIT_DISPOSITION'));
+
+        $this->assertSame(0, NcrNotification::where('user_id', $actor->id)->count());
+        $this->assertSame(1, NcrNotification::where('user_id', $colleague->id)->count());
+    }
 }
