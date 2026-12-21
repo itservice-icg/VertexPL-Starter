@@ -10,7 +10,7 @@
         </div>
     </x-slot>
 
-    <div class="ncr-page ncr-register mx-auto w-full max-w-7xl space-y-4 px-4 py-4 sm:px-6 sm:py-6">
+    <div class="ncr-page ncr-register w-full space-y-4 p-4 sm:p-6">
 
         @php($isOverdueFilter = (bool) ($filters['overdue'] ?? false))
         @php($isDashboardScope = (bool) ($filters['dashboard_scope'] ?? false))

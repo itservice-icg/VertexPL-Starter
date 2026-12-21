@@ -24,7 +24,7 @@
                                 <th class="px-4 py-3 text-left" style="width: 18%">NCR / สถานะ</th>
                                 <th class="px-4 py-3 text-left" style="width: 31%">งานถัดไป</th>
                                 <th class="px-4 py-3 text-left" style="width: 22%">ผู้รับผิดชอบ</th>
-                                <th class="px-4 py-3 text-right" style="width: 10%">เปิด</th>
+                                <th class="px-4 py-3 text-right" style="width: 10%">เอกสาร</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y">
@@ -64,7 +64,7 @@
                                         <div class="mt-1 text-xs {{ $isOverdue ? 'font-semibold text-red-600' : 'text-slate-700' }}">{{ \App\Support\ThaiDateFormatter::formatDate($report->due_date) ?: 'ยังไม่กำหนด' }}</div>
                                     </td>
                                     <td class="px-4 py-3 align-top" data-label="NCR / สถานะ">
-                                        <a class="font-semibold text-indigo-600 hover:text-indigo-700" href="{{ route('ncr.show', $report) }}">{{ $report->ncr_no }}</a>
+                                        <span class="whitespace-nowrap font-semibold text-slate-800">{{ $report->ncr_no }}</span>
                                         <div class="mt-1 text-xs text-slate-600" title="{{ $report->current_status }}">{{ config('ncr.status_labels.'.$report->current_status, $report->current_status) }}</div>
                                     </td>
                                     <td class="px-4 py-3 align-top" data-label="งานถัดไป">
@@ -74,8 +74,12 @@
                                         <div class="font-medium text-slate-800">{{ $isTaskOwner ? 'คุณ' : $taskRole }}</div>
                                         @unless($isTaskOwner)<div class="mt-1 text-xs text-slate-500">บทบาทตาม Workflow</div>@endunless
                                     </td>
-                                    <td class="px-4 py-3 text-right align-top" data-label="เปิด">
-                                        <a href="{{ route('ncr.show', $report) }}" class="inline-flex min-h-[40px] items-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">ดำเนินการ</a>
+                                    <td class="px-4 py-3 text-right align-top" data-label="เอกสาร">
+                                        <div class="ncr-pdf-actions" style="justify-content:flex-end">
+                                            <a href="{{ route('ncr.show', $report) }}" title="ดูรายละเอียด" aria-label="ดูรายละเอียด {{ $report->ncr_no }}">
+                                                <i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
