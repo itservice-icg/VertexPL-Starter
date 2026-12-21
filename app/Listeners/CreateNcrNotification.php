@@ -16,6 +16,12 @@ class CreateNcrNotification
             ->merge($report->current_owner_department_id ? User::where('department_id', $report->current_owner_department_id)->where('is_active', true)->pluck('id') : [])
             ->reject(fn ($id) => Auth::id() !== null && (int) $id === (int) Auth::id())
             ->unique();
+        // Once an NCR is closed nothing is left to act on: earlier alerts are marked read
+        // (history stays) so the unread badge does not linger. The closing notice below stays unread.
+        if ($report->current_status === 'CLOSED') {
+            NcrNotification::where('ncr_report_id', $report->id)->where('is_read', false)
+                ->update(['is_read' => true, 'read_at' => now()]);
+        }
         $event_label = config('ncr.history_action_labels.'.$event->action, $event->action);
         $status_label = config('ncr.status_labels.'.$report->current_status, $report->current_status);
         $message = "{$event_label} · สถานะ: {$status_label}";

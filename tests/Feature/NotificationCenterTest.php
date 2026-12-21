@@ -95,4 +95,33 @@ class NotificationCenterTest extends TestCase
         $this->assertSame(0, NcrNotification::where('user_id', $actor->id)->count());
         $this->assertSame(1, NcrNotification::where('user_id', $colleague->id)->count());
     }
+
+    public function test_closing_marks_earlier_alerts_read_keeps_close_notice_unread_and_dims_settled_rows(): void
+    {
+        $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
+        $user = User::factory()->create(['department_id' => $department->id]);
+        $user->givePermissionTo(Permission::findOrCreate('ncr.view'));
+        $report = NcrReport::create([
+            'ncr_no' => 'NCR-NOTIFICATION-004', 'report_date' => now()->toDateString(),
+            'found_date' => now()->toDateString(), 'reporter_id' => $user->id,
+            'reporter_department_id' => $department->id, 'problem_description' => 'Test',
+            'current_status' => 'ACTION_IN_PROGRESS', 'version_no' => 1,
+            'defect_quantity' => 1, 'total_quantity' => 10,
+            'current_owner_department_id' => $department->id,
+            'created_by' => $user->id, 'updated_by' => $user->id,
+        ]);
+        $old = NcrNotification::create([
+            'user_id' => $user->id, 'ncr_report_id' => $report->id, 'notification_type' => 'SUBMIT',
+            'title' => 't', 'message' => 'm', 'channel' => 'IN_APP', 'is_read' => false, 'created_at' => now(),
+        ]);
+
+        $report->update(['current_status' => 'CLOSED']);
+        event(new \App\Events\NcrWorkflowActivity($report, 'CLOSE_NCR'));
+
+        $this->assertTrue($old->fresh()->is_read);
+        $this->assertSame(1, NcrNotification::where('user_id', $user->id)->where('is_read', false)->count());
+        $this->actingAs($user)->get(route('notifications.index'))->assertOk()
+            ->assertSee('data-notification-settled', false)
+            ->assertSee('NCR ปิดแล้ว ไม่ต้องดำเนินการเพิ่ม');
+    }
 }

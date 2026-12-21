@@ -8,7 +8,8 @@
     <div class="space-y-2">
         <section aria-label="รายการแจ้งเตือน" class="overflow-hidden rounded-xl border border-slate-200 bg-white divide-y divide-slate-200">
             @forelse($notifications as $notification)
-                <article class="px-3 py-2 {{ $notification->is_read ? '' : 'bg-indigo-50' }}">
+                @php($isSettled = $notification->is_read && $notification->report?->current_status === 'CLOSED')
+                <article class="px-3 py-2 {{ $notification->is_read ? '' : 'bg-indigo-50' }} {{ $isSettled ? 'opacity-60' : '' }}" @if($isSettled) data-notification-settled @endif>
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                             <h2 class="text-sm font-semibold">
@@ -29,7 +30,7 @@
                             @endif
                         </div>
                     </div>
-                    <p class="text-xs leading-relaxed text-slate-500">เหตุการณ์เมื่อแจ้งเตือน: {{ $notification->display_message }}</p>
+                    <p class="text-xs leading-relaxed text-slate-500">เหตุการณ์เมื่อแจ้งเตือน: {{ $notification->display_message }}@if($isSettled) · NCR ปิดแล้ว ไม่ต้องดำเนินการเพิ่ม @endif</p>
                 </article>
             @empty
                 <p class="p-4 text-center text-sm text-slate-500">ไม่มีการแจ้งเตือน</p>
