@@ -61,7 +61,7 @@
                 <div class="ncr-stage-card__header"><div><h2 id="dashboard-recent-title" class="ncr-section-title">รายการอัปเดตล่าสุด</h2><p class="mt-1 text-xs text-slate-500">{{ auth()->user()->can('ncr.view.all') ? 'รายการจากทุกหน่วยงาน สูงสุด 10 รายการ' : (auth()->user()->department_id ? 'รายการที่เกี่ยวข้องกับหน่วยงานของคุณ สูงสุด 10 รายการ' : 'รายการที่คุณมีสิทธิ์เข้าถึง สูงสุด 10 รายการ') }}</p></div><a href="{{ route('ncr.index') }}" class="text-sm font-bold text-indigo-600 hover:text-indigo-700">ดู NCR ทั้งหมด →</a></div>
                 @if($recent->isNotEmpty())
                     <div class="overflow-x-auto">
-                        <table class="ncr-dashboard-recent-table w-full min-w-[1120px] table-fixed border-collapse text-left text-sm">
+                        <table class="ncr-data-table ncr-dashboard-recent-table w-full min-w-[1120px] table-fixed border-collapse text-left text-sm">
                             <colgroup>
                                 <col class="w-[13%]">
                                 <col class="w-[22%]">

@@ -17,7 +17,7 @@
                 </div>
 
                 <div class="ncr-table-shell__body">
-                    <table class="ncr-mobile-cards w-full min-w-[900px] divide-y text-sm" style="table-layout: fixed">
+                    <table class="ncr-data-table ncr-mobile-cards w-full min-w-[900px] divide-y text-sm" style="table-layout: fixed">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th class="px-4 py-3 text-left" style="width: 19%">กำหนดเสร็จ / ความเร่งด่วน</th>
@@ -88,7 +88,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="p-4">{{ $reports->links() }}</div>
+                <div class="px-4 py-3">{{ $reports->links() }}</div>
             </section>
     </div>
 </x-app-layout>

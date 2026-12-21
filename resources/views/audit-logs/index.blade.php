@@ -85,14 +85,14 @@
         </form>
 
         <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                 <p class="text-sm font-semibold text-slate-800">พบ {{ number_format($logs->total()) }} รายการ</p>
                 <p class="text-xs text-slate-500">เก็บรายละเอียดโดยไม่บันทึกรหัสผ่าน</p>
             </div>
 
             @if ($logs->count())
                 <div class="hidden overflow-x-auto lg:block">
-                    <table class="min-w-full divide-y divide-slate-200">
+                    <table class="ncr-data-table min-w-full divide-y divide-slate-200">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">วันเวลา</th>
@@ -166,7 +166,7 @@
                     @endforeach
                 </div>
 
-                <div class="border-t border-slate-200 px-4 py-4">{{ $logs->links() }}</div>
+                <div class="border-t border-slate-200 px-4 py-3">{{ $logs->links() }}</div>
             @else
                 <div class="px-6 py-16 text-center">
                     <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">

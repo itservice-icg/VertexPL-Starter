@@ -61,13 +61,13 @@
         </form>
 
         <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div class="border-b border-slate-200 px-5 py-4">
+            <div class="border-b border-slate-200 px-4 py-3">
                 <p class="text-sm font-semibold text-slate-800">พบ {{ number_format($users->total()) }} รายการ</p>
             </div>
 
             @if ($users->count())
                 <div class="hidden overflow-x-auto md:block">
-                    <table class="min-w-full divide-y divide-slate-200">
+                    <table class="ncr-data-table min-w-full divide-y divide-slate-200">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">ผู้ใช้งาน</th>
@@ -181,7 +181,7 @@
                     @endforeach
                 </div>
 
-                <div class="border-t border-slate-200 px-4 py-4">
+                <div class="border-t border-slate-200 px-4 py-3">
                     {{ $users->links() }}
                 </div>
             @else

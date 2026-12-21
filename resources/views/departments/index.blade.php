@@ -45,7 +45,7 @@
         <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             @if($departments->count())
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200">
+                    <table class="ncr-data-table min-w-full divide-y divide-slate-200">
                         <thead class="bg-slate-50"><tr>
                             <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">รหัส</th>
                             <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">ชื่อหน่วยงาน</th>
@@ -74,7 +74,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="border-t border-slate-200 px-4 py-4">{{ $departments->links() }}</div>
+                <div class="border-t border-slate-200 px-4 py-3">{{ $departments->links() }}</div>
             @else
                 <div class="px-6 py-16 text-center"><p class="text-sm font-semibold text-slate-700">ไม่พบหน่วยงาน</p><p class="mt-1 text-sm text-slate-500">เพิ่มหน่วยงานหรือเปลี่ยนตัวกรองแล้วลองอีกครั้ง</p></div>
             @endif

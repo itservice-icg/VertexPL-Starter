@@ -1258,6 +1258,14 @@ html[data-theme="dark"] .ncr-item-dialog.ncr-corrective-edit-dialog .ncr-correct
     transition: background-color 150ms ease;
 }
 
+/* Shared data-table spacing: header 12/16px, cells 14/16px (card layout on phones keeps its own). */
+.ncr-data-table:not(.ncr-mobile-cards) th { padding: 0.75rem 1rem; }
+.ncr-data-table:not(.ncr-mobile-cards) td { padding: 0.875rem 1rem; }
+@media (min-width: 768px) {
+    .ncr-data-table.ncr-mobile-cards th { padding: 0.75rem 1rem; }
+    .ncr-data-table.ncr-mobile-cards td { padding: 0.875rem 1rem; }
+}
+
 /* One row-hover tint for every data table (same as the dashboard). */
 .ncr-page table tbody tr:hover,
 .ncr-page table tbody tr:focus-within,
@@ -2184,7 +2192,7 @@ html[data-theme="dark"] .ncr-item-dialog.ncr-corrective-edit-dialog .ncr-correct
     justify-content: space-between;
     gap: 1rem;
     border-bottom: 1px solid var(--ncr-line);
-    padding: 1.1rem 1.25rem;
+    padding: 0.75rem 1rem;
 }
 
 .ncr-table-shell__body { overflow-x: auto; }

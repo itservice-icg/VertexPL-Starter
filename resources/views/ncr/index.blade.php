@@ -36,7 +36,7 @@
                     <span class="ncr-status-chip">{{ $reports->total() }} รายการ</span>
                 </div>
             </div>
-            <div class="ncr-table-shell__body"><table class="ncr-mobile-cards divide-y text-sm" style="width:100%; table-layout:fixed">
+            <div class="ncr-table-shell__body"><table class="ncr-data-table ncr-mobile-cards divide-y text-sm" style="width:100%; table-layout:fixed">
                 <colgroup><col style="width:12%"><col style="width:12%"><col style="width:9%"><col style="width:12%"><col style="width:21%"><col style="width:12%"><col style="width:10%"><col style="width:12%"></colgroup>
                 <thead><tr><th class="px-2 py-3 text-left">เลข NCR</th><th class="px-4 py-3 text-left">ข้อเสนอแนะ</th><th class="px-2 py-3 text-left">วันที่</th><th class="px-4 py-3 text-left">ผู้สร้าง</th><th class="px-4 py-3 text-left">สินค้า / ปัญหา</th><th class="px-4 py-3 text-left">หน่วยงานที่พบปัญหา</th><th class="px-4 py-3 text-left">สถานะ</th><th class="px-3 py-3 text-left">การดำเนินการ</th></tr></thead>
                 <tbody class="divide-y">

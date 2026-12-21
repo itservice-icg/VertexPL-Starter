@@ -31,13 +31,13 @@
         </form>
 
         <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div class="border-b border-slate-200 px-5 py-4">
+            <div class="border-b border-slate-200 px-4 py-3">
                 <p class="text-sm font-semibold text-slate-800">พบ {{ number_format($settings->total()) }} รายการ</p>
             </div>
 
             @if ($settings->count())
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200">
+                    <table class="ncr-data-table min-w-full divide-y divide-slate-200">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">การตั้งค่า</th>
@@ -80,7 +80,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="border-t border-slate-200 px-4 py-4">{{ $settings->links() }}</div>
+                <div class="border-t border-slate-200 px-4 py-3">{{ $settings->links() }}</div>
             @else
                 <div class="px-6 py-16 text-center">
                     <p class="text-sm font-semibold text-slate-700">ยังไม่มีการตั้งค่า</p>

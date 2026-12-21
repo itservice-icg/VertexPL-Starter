@@ -29,7 +29,7 @@
         @endif
 
         <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="department-role-list-heading">
-            <div class="flex flex-col gap-4 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div class="flex flex-col gap-4 border-b border-slate-200 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h2 id="department-role-list-heading" class="text-base font-bold text-slate-800">รายการบทบาท</h2>
                     <p class="mt-1 text-sm text-slate-500">{{ number_format($departmentRoles->total()) }} รายการ</p>
@@ -49,7 +49,7 @@
 
             @if ($departmentRoles->count())
                 <div class="hidden overflow-x-auto xl:block">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <table class="ncr-data-table min-w-full divide-y divide-slate-200 text-sm">
                         <thead class="bg-slate-50">
                             <tr>
                                 <th scope="col" class="px-5 py-3 text-left text-xs font-semibold text-slate-500">รหัส</th>
@@ -114,7 +114,7 @@
                     @endforeach
                 </div>
 
-                <div class="border-t border-slate-200 p-4 sm:px-5">
+                <div class="border-t border-slate-200 px-4 py-3">
                     <x-page-navigation :paginator="$departmentRoles" />
                 </div>
             @else
