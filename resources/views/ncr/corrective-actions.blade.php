@@ -135,8 +135,12 @@
         @endcan
 
         @if($ncr->correctiveActions->count())
+            <div class="ncr-corrective-table-head">
+                <h3 id="ncr-corrective-table-title" class="ncr-corrective-table-head__title">รายการ Corrective Action</h3>
+                <span class="ncr-corrective-table-head__meta">{{ $ncr->correctiveActions->count() }} รายการ</span>
+            </div>
             <div class="ncr-corrective-table-wrap">
-                <table class="ncr-corrective-table min-w-[1100px] w-full text-left text-sm">
+                <table class="ncr-corrective-table min-w-[760px] w-full text-left text-sm" aria-labelledby="ncr-corrective-table-title">
                     <thead>
                         <tr>
                             <th scope="col">Action / สถานะ</th>
@@ -174,11 +178,9 @@
                                 <td class="ncr-corrective-table__detail">{{ $action->corrective_action_detail ?: '-' }}</td>
                                 <td>
                                     <div class="ncr-corrective-table__attachments">
-                                        @forelse($action->attachments as $attachment)
+                                        @foreach($action->attachments as $attachment)
                                             <a href="{{ route('ncr.corrective-action-attachments.download', [$ncr, $attachment]) }}">{{ $attachment->original_filename }}</a>
-                                        @empty
-                                            <span>ยังไม่มีไฟล์แนบ</span>
-                                        @endforelse
+                                        @endforeach
                                     </div>
 
                                     @php
@@ -209,7 +211,7 @@
                                                 </form>
                                             </dialog>
                                     @else
-                                        <button type="button" class="ncr-corrective-edit-trigger" data-ncr-dialog-open="view-corrective-action-{{ $action->id }}" aria-haspopup="dialog">ดูรายละเอียด</button>
+                                        <div class="ncr-pdf-actions mt-1"><button type="button" data-ncr-dialog-open="view-corrective-action-{{ $action->id }}" aria-haspopup="dialog" title="ดูรายละเอียด" aria-label="ดูรายละเอียด Action #{{ $action->action_no }}"><i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i></button></div>
                                         <dialog id="view-corrective-action-{{ $action->id }}" class="ncr-item-dialog" aria-labelledby="view-corrective-action-title-{{ $action->id }}" closedby="any">
                                             <div class="ncr-item-dialog__header">
                                                 <div>
@@ -237,16 +239,16 @@
                                                         <div><dt>Preventive Action</dt><dd class="whitespace-pre-line">{{ $action->preventive_action_detail ?: '-' }}</dd></div>
                                                     </dl>
                                                 </div>
+                                                @if($action->attachments->isNotEmpty())
                                                 <div>
                                                     <h3 class="ncr-item-dialog__section-title">หลักฐานแนบ</h3>
                                                     <div class="ncr-report-attachment-list">
-                                                        @forelse($action->attachments as $attachment)
+                                                        @foreach($action->attachments as $attachment)
                                                             <a href="{{ route('ncr.corrective-action-attachments.download', [$ncr, $attachment]) }}">{{ $attachment->original_filename }}</a>
-                                                        @empty
-                                                            <p>ไม่มีไฟล์แนบ</p>
-                                                        @endforelse
+                                                        @endforeach
                                                     </div>
                                                 </div>
+                                                @endif
                                             </div>
                                         </dialog>
                                     @endif

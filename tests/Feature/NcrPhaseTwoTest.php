@@ -321,7 +321,7 @@ class NcrPhaseTwoTest extends TestCase
         $this->actingAs($user)->get(route('ncr.index'))
             ->assertOk()
             ->assertSee('โหลด PDF')
-            ->assertSee('View PDF')
+            ->assertSee('ดู PDF')
             ->assertSee(route('ncr.pdf',['ncr'=>$report,'preview'=>1]),false)
             ->assertSee(route('ncr.pdf',$report),false);
 
@@ -516,6 +516,30 @@ class NcrPhaseTwoTest extends TestCase
         $this->actingAs($other)->get(route('ncr.attachments.download',[$report,$attachment]))->assertNotFound();
         $this->actingAs($owner)->get(route('ncr.index'))->assertOk()->assertSee($report->ncr_no);
         $this->actingAs($owner)->get(route('ncr.show',$report))->assertOk();
+    }
+    public function test_report_attachment_preview_is_inline_for_images_only_to_visible_users():void
+    {
+        Storage::fake('local');
+        $owner=$this->user(['ncr.create','ncr.view']);
+        $this->actingAs($owner)->post(route('ncr.store'),$this->payload()+['attachments'=>[UploadedFile::fake()->image('defect.png',20,20)]]);
+        $report=NcrReport::firstOrFail();$attachment=$report->attachments()->firstOrFail();
+        $previewUrl=route('ncr.attachments.download',[$report,$attachment,'preview'=>1]);
+
+        $this->actingAs($owner)->get(route('ncr.show',$report))->assertOk()
+            ->assertSee('ncr-report-attachment__thumb',false)
+            ->assertSee(e($previewUrl),false)
+            ->assertSee('data-ncr-dialog-open="attachment-preview-'.$attachment->id.'"',false)
+            ->assertSee('id="attachment-preview-'.$attachment->id.'"',false);
+
+        $preview=$this->actingAs($owner)->get($previewUrl)->assertOk();
+        $this->assertStringStartsWith('inline',(string)$preview->headers->get('Content-Disposition'));
+        $this->assertSame('image/png',$preview->headers->get('Content-Type'));
+        $this->assertSame('nosniff',$preview->headers->get('X-Content-Type-Options'));
+
+        $download=$this->actingAs($owner)->get(route('ncr.attachments.download',[$report,$attachment]))->assertOk();
+        $this->assertStringStartsWith('attachment',(string)$download->headers->get('Content-Disposition'));
+
+        $this->actingAs($this->user(['ncr.view']))->get($previewUrl)->assertNotFound();
     }
     public function test_stale_version_is_rejected_with_conflict():void
     {

@@ -70,7 +70,7 @@ tests/
 /.agents/
 /.impeccable/
 /.serena/
-
+.serena.block
 # Runtime logs and operating-system metadata.
 *.log
 .DS_Store

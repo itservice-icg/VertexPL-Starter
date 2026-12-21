@@ -235,8 +235,11 @@ class NcrPresentationContractTest extends TestCase
         $this->assertStringContainsString('หน่วยงานผู้รายงาน:', $showView);
         $this->assertStringContainsString('<dt>หน่วยงานที่พบปัญหา</dt>', $showView);
         $this->assertStringNotContainsString('<dt>ความรุนแรง</dt>', $showView);
-        $this->assertStringContainsString('<caption class="sr-only">รายการผลิตภัณฑ์ที่เกี่ยวข้องกับ NCR</caption>', $showView);
-        $this->assertSame(8, substr_count($showView, 'scope="col"'));
+        // 1 NCR = 1 product: the product is a labeled summary, not a one-row wide table.
+        $this->assertStringContainsString('aria-label="ข้อมูลผลิตภัณฑ์ที่เกี่ยวข้องกับ NCR"', $showView);
+        foreach (['Lot No.', 'Batch No.', 'PO No.', 'จำนวนที่พบ', 'จากจำนวนทั้งหมด', 'คิดเป็นร้อยละ (%)', 'ลักษณะผิดปกติที่พบ / รายละเอียด'] as $label) {
+            $this->assertStringContainsString('<dt>'.$label.'</dt>', $showView);
+        }
         $this->assertStringContainsString('aria-haspopup="dialog"', $showView);
     }
 

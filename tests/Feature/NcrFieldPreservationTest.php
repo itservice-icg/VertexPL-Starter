@@ -75,7 +75,7 @@ class NcrFieldPreservationTest extends TestCase
             ->assertDontSee('เลขที่อ้างอิง')
             ->assertDontSee('เครื่องจักร/กระบวนการ')
             ->assertSee('20.00%')
-            ->assertSee('FM-DQA-06');
+            ->assertDontSee('Rev. 03');
 
         $updatePayload = $this->reportPayload('UP');
         $updatePayload['items'][0]['item_id'] = $item->id;
@@ -245,7 +245,7 @@ class NcrFieldPreservationTest extends TestCase
             ->assertOk()
             ->assertSee('วันที่รับทราบ')
             ->assertSee(\App\Support\ThaiDateFormatter::formatDateTime($report->correctiveActions()->firstOrFail()->responsible_acknowledged_at, config('app.display_timezone')))
-            ->assertSee('FM-DQA-06 Sign-off Trace')
+            ->assertSee('Sign-off Trace')
             ->assertSee('DEPUT_MD_FACTORY_ACK');
     }
 

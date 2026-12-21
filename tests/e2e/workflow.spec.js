@@ -665,7 +665,7 @@ async function runNcr({ browser, testInfo, target, result }) {
     if (status === 'INITIAL_REVIEW' && target.initialIncompleteOnce && !(result.historyEvidence || '').includes('INITIAL_REVIEW_INCOMPLETE')) {
       await stageAction({ browser, testInfo, result, label: 'Initial Reviewer marks INCOMPLETE', actor: USER.reviewer, from: status, to: 'RETURNED_FOR_CORRECTION', control: '#initial-review', permission: 'ncr.review', action: async page => {
         const form = page.locator('#initial-review');
-        await form.locator('input[type="checkbox"][value="INCOMPLETE"]').check();
+        await form.locator('input[type="radio"][name="review_result"][value="INCOMPLETE"]').check();
         await form.locator('textarea[name="completeness_note"]').fill('AUTO-TEST: attach missing inspection evidence before disposition.');
         await clickAndConfirm(page, form.locator('button[type="submit"]'));
       } });
@@ -676,7 +676,7 @@ async function runNcr({ browser, testInfo, target, result }) {
       const selector = revision ? '#disposition-revision' : '#initial-review';
       await stageAction({ browser, testInfo, result, label: revision ? 'Initial Reviewer revise Disposition' : 'Initial Reviewer + Disposition', actor: USER.reviewer, from: status, to: 'PENDING_MANAGER_APPROVAL', control: selector, permission: 'ncr.review / ncr.disposition.manage', action: async page => {
         const form = page.locator(selector);
-        if (!revision) await form.locator('input[type="checkbox"][value="COMPLETE"]').check().catch(() => {});
+        if (!revision) await form.locator('input[type="radio"][name="review_result"][value="COMPLETE"]').check().catch(() => {});
         await selectOption(form.locator('select[name="disposition_type_id"]'), new RegExp(target.disposition, 'i'), target.disposition);
         const departmentCode = departmentCodeFor(target);
         await selectOption(form.locator('select[name="responsible_department_id"]'), new RegExp('^' + departmentCode + ' - '), departmentCode);
