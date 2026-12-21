@@ -14,12 +14,15 @@ class CreateNcrNotification
         $ids = collect($report->current_owner_user_id ? [$report->current_owner_user_id] : [])
             ->merge($report->current_owner_department_id ? User::where('department_id', $report->current_owner_department_id)->where('is_active', true)->pluck('id') : [])
             ->unique();
+        $event_label = config('ncr.history_action_labels.'.$event->action, $event->action);
+        $status_label = config('ncr.status_labels.'.$report->current_status, $report->current_status);
+        $message = "{$event_label} · สถานะ: {$status_label}";
         foreach ($ids as $userId) {
             NcrNotification::create([
                 'user_id' => $userId, 'ncr_report_id' => $report->id,
                 'notification_type' => $event->action,
                 'title' => "แจ้งเตือน {$report->ncr_no}",
-                'message' => "สถานะเปลี่ยนเป็น {$report->current_status}",
+                'message' => $message,
                 'channel' => 'IN_APP', 'is_read' => false, 'sent_at' => now(), 'created_at' => now(),
             ]);
         }

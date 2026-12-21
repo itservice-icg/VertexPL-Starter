@@ -41,7 +41,36 @@ class NotificationCenterTest extends TestCase
             ->assertSee('สถานะปัจจุบัน')
             ->assertSee(config('ncr.status_labels.CLOSED'))
             ->assertSee('เหตุการณ์เมื่อแจ้งเตือน')
-            ->assertSee('สถานะเปลี่ยนเป็น INITIAL_REVIEW');
+            ->assertSee('สถานะเปลี่ยนเป็น '.config('ncr.status_labels.INITIAL_REVIEW'))
+            ->assertSee('data-notification-badge', false);
         $this->assertSame('สถานะเปลี่ยนเป็น INITIAL_REVIEW', $notification->fresh()->message);
+    }
+
+    public function test_listener_writes_thai_event_and_status_message(): void
+    {
+        $department = Department::create(['code' => 'QA', 'name_th' => 'QA', 'is_active' => true]);
+        $user = User::factory()->create(['department_id' => $department->id]);
+        $report = NcrReport::create([
+            'ncr_no' => 'NCR-NOTIFICATION-002', 'report_date' => now()->toDateString(),
+            'found_date' => now()->toDateString(), 'reporter_id' => $user->id,
+            'reporter_department_id' => $department->id, 'problem_description' => 'Test',
+            'current_status' => 'PENDING_MANAGER_APPROVAL', 'version_no' => 1,
+            'defect_quantity' => 1, 'total_quantity' => 10,
+            'current_owner_department_id' => $department->id,
+            'created_by' => $user->id, 'updated_by' => $user->id,
+        ]);
+
+        event(new \App\Events\NcrWorkflowActivity($report, 'SUBMIT_DISPOSITION'));
+
+        $message = NcrNotification::where('user_id', $user->id)->value('message');
+        $this->assertStringContainsString(config('ncr.history_action_labels.SUBMIT_DISPOSITION'), $message);
+        $this->assertStringContainsString(config('ncr.status_labels.PENDING_MANAGER_APPROVAL'), $message);
+        $this->assertStringNotContainsString('PENDING_MANAGER_APPROVAL', $message);
+    }
+
+    public function test_legacy_raw_status_message_is_translated_for_display(): void
+    {
+        $n = new NcrNotification(['message' => 'สถานะเปลี่ยนเป็น CLOSED']);
+        $this->assertSame('สถานะเปลี่ยนเป็น '.config('ncr.status_labels.CLOSED'), $n->display_message);
     }
 }

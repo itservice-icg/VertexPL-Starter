@@ -51,7 +51,10 @@
             @php($isNotificationsActive = request()->routeIs('notifications.*'))
             <a href="{{ route('notifications.index') }}" class="{{ $isNotificationsActive ? 'bg-indigo-500 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" @if($isNotificationsActive) aria-current="page" @endif>
                 <i class="ph ph-bell h-5 w-5 shrink-0 text-xl leading-none" aria-hidden="true"></i>
-                การแจ้งเตือน
+                <span class="flex-1">การแจ้งเตือน</span>
+                @if(($unreadNotificationCount ?? 0) > 0)
+                    <span class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-rose-500 px-1.5 text-xs font-bold leading-5 text-white" data-notification-badge aria-label="ยังไม่อ่าน {{ $unreadNotificationCount }} รายการ">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                @endif
             </a>
             @can('ncr.master.manage')
                 @php($isNcrMasterMenuActive = request()->routeIs('ncr-masters.*'))

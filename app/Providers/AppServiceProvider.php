@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\NcrNotification;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        view()->composer('layouts.navigation', function ($view) {
+            $view->with('unreadNotificationCount', Auth::check()
+                ? NcrNotification::where('user_id', Auth::id())->where('is_read', false)->count()
+                : 0);
+        });
     }
 }

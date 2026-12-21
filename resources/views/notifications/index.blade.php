@@ -29,7 +29,7 @@
                             @endif
                         </div>
                     </div>
-                    <p class="text-xs leading-relaxed text-slate-500">เหตุการณ์เมื่อแจ้งเตือน: {{ $notification->message }}</p>
+                    <p class="text-xs leading-relaxed text-slate-500">เหตุการณ์เมื่อแจ้งเตือน: {{ $notification->display_message }}</p>
                 </article>
             @empty
                 <p class="p-4 text-center text-sm text-slate-500">ไม่มีการแจ้งเตือน</p>
