@@ -181,7 +181,19 @@ class NcrReportController extends Controller
     public function destructionDecision(Request $request, NcrReport $ncr){$data=$request->validate(['version_no'=>['required','integer'],'decision'=>['required','in:APPROVED,REJECTED'],'decision_note'=>['nullable','required_if:decision,REJECTED','string','max:2000']]);$updated=$this->workflow->destructionDecision($ncr,$request->user(),(int)$data['version_no'],$data['decision'],$data['decision_note']??null);$redirect=$this->visibility->canView($updated,$request->user())?redirect()->route('ncr.show',$updated):redirect()->route('ncr.index');return $redirect->with('success','บันทึกผลการพิจารณาทำลายแล้ว');}
     public function submitCorrectiveActionsForApproval(Request $request, NcrReport $ncr){$data=$request->validate(['version_no'=>['required','integer']]);$this->workflow->submitCorrectiveActionsForApproval($ncr,$request->user(),(int)$data['version_no']);return redirect()->route('ncr.show',$ncr)->with('success','ส่ง Corrective Action และระยะเวลาดำเนินการเพื่ออนุมัติแล้ว');}
     public function correctiveActionDecision(Request $request, NcrReport $ncr){$data=$request->validate(['version_no'=>['required','integer'],'decision'=>['required','in:APPROVED,REJECTED'],'decision_note'=>['nullable','required_if:decision,REJECTED','string','max:2000']],['decision_note.required_if'=>'กรุณาระบุเหตุผลเมื่อไม่อนุมัติ Corrective Action']);$this->workflow->correctiveActionDecision($ncr,$request->user(),(int)$data['version_no'],$data['decision'],$data['decision_note']??null);return redirect()->route('ncr.show',$ncr)->with('success','บันทึกผลพิจารณา Corrective Action แล้ว');}
-    public function download(Request $request,NcrReport $ncr,NcrAttachment $attachment){$this->assertVisible($ncr,$request);abort_unless((int)$attachment->ncr_report_id===(int)$ncr->id&&$attachment->is_active,404);abort_unless(Storage::disk('local')->exists($attachment->storage_path),404);return Storage::disk('local')->download($attachment->storage_path,$attachment->original_filename);}
+    public function download(Request $request,NcrReport $ncr,NcrAttachment $attachment){$this->assertVisible($ncr,$request);abort_unless((int)$attachment->ncr_report_id===(int)$ncr->id&&$attachment->is_active,404);abort_unless(Storage::disk('local')->exists($attachment->storage_path),404);
+        if ($request->boolean('preview')) {
+            // Inline only for safe, browser-renderable types; SVG/HTML are never rendered inline.
+            $mime = (string) Storage::disk('local')->mimeType($attachment->storage_path);
+            abort_unless(in_array($mime, self::PREVIEWABLE_MIME_TYPES, true), 415);
+            return Storage::disk('local')->response($attachment->storage_path, $attachment->original_filename, [
+                'Content-Type' => $mime,
+                'X-Content-Type-Options' => 'nosniff',
+            ], 'inline');
+        }
+        return Storage::disk('local')->download($attachment->storage_path,$attachment->original_filename);}
+
+    public const PREVIEWABLE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
     private function options(?NcrReport $ncr = null): array
     {
         $itemIds = $ncr ? $ncr->items()->limit(1)->pluck('product_id')->filter()->all() : [];
