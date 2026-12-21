@@ -38,7 +38,7 @@
             </div>
             <div class="ncr-table-shell__body"><table class="ncr-mobile-cards divide-y text-sm" style="width:100%; table-layout:fixed">
                 <colgroup><col style="width:12%"><col style="width:12%"><col style="width:9%"><col style="width:12%"><col style="width:21%"><col style="width:12%"><col style="width:10%"><col style="width:12%"></colgroup>
-                <thead><tr><th class="px-2 py-3 text-left">เลข NCR</th><th class="px-4 py-3 text-left">ข้อเสนอแนะ</th><th class="px-2 py-3 text-left">วันที่</th><th class="px-4 py-3 text-left">ผู้สร้าง</th><th class="px-4 py-3 text-left">สินค้า / ปัญหา</th><th class="px-4 py-3 text-left">หน่วยงานที่พบปัญหา</th><th class="px-4 py-3 text-left">สถานะ</th><th class="px-3 py-3 text-left">เอกสาร</th></tr></thead>
+                <thead><tr><th class="px-2 py-3 text-left">เลข NCR</th><th class="px-4 py-3 text-left">ข้อเสนอแนะ</th><th class="px-2 py-3 text-left">วันที่</th><th class="px-4 py-3 text-left">ผู้สร้าง</th><th class="px-4 py-3 text-left">สินค้า / ปัญหา</th><th class="px-4 py-3 text-left">หน่วยงานที่พบปัญหา</th><th class="px-4 py-3 text-left">สถานะ</th><th class="px-3 py-3 text-left">การดำเนินการ</th></tr></thead>
                 <tbody class="divide-y">
                 @forelse($reports as $r)
                     @php($firstItem = $r->items->first())
@@ -62,7 +62,7 @@
                         <td class="px-4 py-4" data-label="สินค้า / ปัญหา"><div>{{ $firstItem?->product_name ?: '-' }}</div><div class="max-w-md truncate text-slate-500">{{ $r->problem_description ?: $firstItem?->problem_description }}</div></td>
                         <td class="px-4 py-4" data-label="หน่วยงานที่พบปัญหา">{{ optional($r->relatedDepartment)->name_th?:'-' }}</td>
                         <td class="px-4 py-4" data-label="สถานะ"><span class="ncr-status-chip" title="{{ $r->current_status }}">{{ config('ncr.status_labels.'.$r->current_status, $r->current_status) }}</span></td>
-                        <td class="px-3 py-4" data-label="เอกสาร">
+                        <td class="px-3 py-4" data-label="การดำเนินการ">
 <div class="ncr-pdf-actions" style="flex-wrap:wrap">
     <a href="{{ route('ncr.show', $r) }}" title="ดูรายละเอียด" aria-label="ดูรายละเอียด {{ $r->ncr_no }}">
         <i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i>

@@ -79,7 +79,7 @@
                                     <th scope="col" class="px-4 py-3">หน่วยงานรับผิดชอบ</th>
                                     <th scope="col" class="px-4 py-3">สถานะ</th>
                                     <th scope="col" class="px-4 py-3">วันที่ / เวลา</th>
-                                    <th scope="col" class="px-3 py-3">เอกสาร</th>
+                                    <th scope="col" class="px-3 py-3">การดำเนินการ</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200">

@@ -24,7 +24,7 @@
                                 <th class="px-4 py-3 text-left" style="width: 18%">NCR / สถานะ</th>
                                 <th class="px-4 py-3 text-left" style="width: 31%">งานถัดไป</th>
                                 <th class="px-4 py-3 text-left" style="width: 22%">ผู้รับผิดชอบ</th>
-                                <th class="px-3 py-3 text-left" style="width: 10%">เอกสาร</th>
+                                <th class="px-3 py-3 text-left" style="width: 10%">การดำเนินการ</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y">
@@ -74,7 +74,7 @@
                                         <div class="font-medium text-slate-800">{{ $isTaskOwner ? 'คุณ' : $taskRole }}</div>
                                         @unless($isTaskOwner)<div class="mt-1 text-xs text-slate-500">บทบาทตาม Workflow</div>@endunless
                                     </td>
-                                    <td class="px-3 py-3 align-top" data-label="เอกสาร">
+                                    <td class="px-3 py-3 align-top" data-label="การดำเนินการ">
                                         <div class="ncr-pdf-actions" style="flex-wrap:wrap">
                                             <a href="{{ route('ncr.show', $report) }}" title="ดูรายละเอียด" aria-label="ดูรายละเอียด {{ $report->ncr_no }}">
                                                 <i class="ph ph-eye h-4 w-4 text-base leading-none" aria-hidden="true"></i>
