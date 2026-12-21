@@ -60,7 +60,7 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($departmentRoles as $departmentRole)
-                                <tr class="transition hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="whitespace-nowrap px-5 py-4">
                                         <code class="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">{{ $departmentRole->code }}</code>
                                     </td>

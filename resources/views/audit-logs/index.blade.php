@@ -105,7 +105,7 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($logs as $log)
-                                <tr class="align-top transition hover:bg-slate-50">
+                                <tr class="align-top ncr-table-row">
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
                                         <p class="font-medium">{{ \App\Support\ThaiDateFormatter::formatDate($log->created_at, config('app.display_timezone')) }}</p>
                                         <p class="text-xs text-slate-400">{{ $log->created_at->timezone(config('app.display_timezone'))->format('H:i:s') }}</p>

@@ -55,7 +55,7 @@
                         </tr></thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach($departments as $department)
-                                <tr class="hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="whitespace-nowrap px-5 py-4 text-sm font-semibold text-slate-900">{{ $department->code }}</td>
                                     <td class="px-5 py-4"><p class="text-sm font-medium text-slate-800">{{ $department->name_th }}</p><p class="text-xs text-slate-500">{{ $department->name_en ?: '-' }}</p></td>
                                     <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">{{ number_format($department->users_count) }}</td>

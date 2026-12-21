@@ -1059,7 +1059,7 @@ select:focus-visible {
     overflow-wrap: anywhere;
 }
 .ncr-corrective-table tbody tr:last-child td { border-bottom: 0; }
-.ncr-corrective-table tbody tr:hover { background: rgb(var(--theme-background-slate-50) / 0.75); }
+.ncr-corrective-table tbody tr:hover { background: rgb(var(--theme-background-indigo-50)); }
 .ncr-corrective-table__action-title { font-weight: 750; color: rgb(var(--theme-text-slate-900)); }
 .ncr-corrective-table__stack { display: grid; gap: 0.35rem; }
 .ncr-corrective-table__stack > div { border: 0 !important; padding: 0 !important; }
@@ -1239,9 +1239,22 @@ html[data-theme="dark"] .ncr-item-dialog.ncr-corrective-edit-dialog .ncr-correct
     transition: background-color 150ms ease;
 }
 
-.ncr-page table tbody tr:hover {
-    background-color: rgb(var(--theme-background-slate-50));
+/* One row-hover tint for every data table (same as the dashboard). */
+.ncr-page table tbody tr:hover,
+.ncr-page table tbody tr:focus-within,
+.ncr-table-row:hover,
+.ncr-table-row:focus-within {
+    background-color: rgb(var(--theme-background-indigo-50));
 }
+
+[data-theme="dark"] .ncr-page table tbody tr:hover,
+[data-theme="dark"] .ncr-page table tbody tr:focus-within,
+[data-theme="dark"] .ncr-table-row:hover,
+[data-theme="dark"] .ncr-table-row:focus-within {
+    background-color: rgb(var(--theme-background-indigo-500) / 0.12);
+}
+
+.ncr-table-row { transition: background-color 150ms ease; }
 
 .ncr-page table td {
     vertical-align: top;

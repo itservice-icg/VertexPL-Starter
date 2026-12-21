@@ -58,7 +58,7 @@
                                         default => 'ตรวจสอบรายละเอียด NCR',
                                     };
                                 @endphp
-                                <tr class="hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="px-4 py-3 align-top" data-label="กำหนดเสร็จ / ความเร่งด่วน">
                                         @if($taskPriority)<span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold {{ $taskPriorityClass }}">{{ $taskPriority }}</span>@endif
                                         <div class="mt-1 text-xs {{ $isOverdue ? 'font-semibold text-red-600' : 'text-slate-700' }}">{{ \App\Support\ThaiDateFormatter::formatDate($report->due_date) ?: 'ยังไม่กำหนด' }}</div>

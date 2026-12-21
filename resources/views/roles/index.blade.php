@@ -49,7 +49,7 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($roles as $role)
-                                <tr class="transition hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="px-5 py-4">
                                         <div class="flex items-center gap-3">
                                             <span class="{{ $role->name === 'Super Admin' ? 'bg-amber-50 text-amber-700' : 'bg-indigo-50 text-indigo-700' }} flex h-10 w-10 items-center justify-center rounded-lg">

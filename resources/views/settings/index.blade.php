@@ -48,7 +48,7 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($settings as $setting)
-                                <tr class="hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="px-5 py-4">
                                         <p class="text-sm font-semibold text-slate-900">{{ $setting->label }}</p>
                                         <code class="text-xs text-indigo-600">{{ $setting->key }}</code>

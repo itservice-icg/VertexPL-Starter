@@ -85,7 +85,7 @@
                                     $departmentStatus = $user->departmentStatus();
                                     $userDepartment = $user->departmentWithTrashed;
                                 @endphp
-                                <tr class="transition hover:bg-slate-50">
+                                <tr class="ncr-table-row">
                                     <td class="whitespace-nowrap px-5 py-4">
                                         <div class="flex items-center gap-3">
                                             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-700">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
