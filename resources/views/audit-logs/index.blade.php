@@ -91,16 +91,17 @@
             </div>
 
             @if ($logs->count())
-                <div class="hidden overflow-x-auto lg:block">
+                <div class="hidden overflow-x-auto xl:block">
                     <table class="ncr-data-table min-w-full divide-y divide-slate-200">
+                        <caption class="sr-only">บันทึกการตรวจสอบ เรียงตามวันเวลาล่าสุด</caption>
                         <thead class="bg-slate-50">
                             <tr>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">วันเวลา</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">ผู้ดำเนินการ</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">หมวด / การดำเนินการ</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">รายละเอียด</th>
-                                <th class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">หมายเลข IP</th>
-                                <th class="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500"><span class="sr-only">ดูข้อมูลเพิ่มเติม</span></th>
+                                <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">วันเวลา</th>
+                                <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">ผู้ดำเนินการ</th>
+                                <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">หมวด / การดำเนินการ</th>
+                                <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">รายละเอียด</th>
+                                <th scope="col" class="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">หมายเลข IP</th>
+                                <th scope="col" class="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-500"><span class="sr-only">ดูข้อมูลเพิ่มเติม</span></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -108,7 +109,7 @@
                                 <tr class="align-middle ncr-table-row">
                                     <td class="whitespace-nowrap px-4 py-2.5 text-sm text-slate-600">
                                         <p class="font-medium">{{ \App\Support\ThaiDateFormatter::formatDate($log->created_at, config('app.display_timezone')) }}</p>
-                                        <p class="text-xs text-slate-400">{{ $log->created_at->timezone(config('app.display_timezone'))->format('H:i:s') }}</p>
+                                        <p class="text-xs text-slate-500">{{ $log->created_at->timezone(config('app.display_timezone'))->format('H:i:s') }}</p>
                                     </td>
                                     <td class="px-4 py-2.5">
                                         <p class="text-sm font-semibold text-slate-800">{{ optional($log->actor)->name ?: 'ไม่ระบุผู้ดำเนินการ' }}</p>
@@ -126,7 +127,7 @@
                                     <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-slate-500">{{ $log->ip_address ?: '-' }}</td>
                                     <td class="px-4 py-2.5 text-right">
                                         <details class="dropdown-disclosure relative inline-block text-left">
-                                            <summary class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">ดูรายละเอียด<i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i></summary>
+                                            <summary class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">ดูรายละเอียด<i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i></summary>
                                             <div class="mt-2 w-80 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-xl">
                                                 @include('audit-logs.partials.detail', ['log' => $log])
                                             </div>
@@ -138,7 +139,7 @@
                     </table>
                 </div>
 
-                <div class="divide-y divide-slate-100 lg:hidden">
+                <div class="divide-y divide-slate-100 xl:hidden">
                     @foreach ($logs as $log)
                         <article class="px-4 py-3">
                             <div class="flex items-start justify-between gap-2">
@@ -155,7 +156,7 @@
                             <p class="mt-2 break-words text-sm font-semibold text-slate-800">{{ $log->description }}</p>
                             <p class="mt-1 break-words text-xs text-slate-500">{{ optional($log->actor)->name ?: 'ไม่ระบุผู้ดำเนินการ' }} · <span class="break-all">{{ optional($log->actor)->email ?: '-' }}</span> · <span class="whitespace-nowrap font-mono">{{ $log->ip_address ?: '-' }}</span></p>
                             <details class="dropdown-disclosure mt-2">
-                                <summary class="inline-flex min-h-8 cursor-pointer items-center gap-1.5 text-xs font-semibold text-indigo-600">ดูรายละเอียด<i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i></summary>
+                                <summary class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-xs font-semibold text-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">ดูรายละเอียด<i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i></summary>
                                 <div class="mt-3 rounded-lg bg-slate-50 p-3">
                                     @include('audit-logs.partials.detail', ['log' => $log])
                                 </div>
