@@ -30,7 +30,7 @@ PHPUnit 309/309 ผ่าน (MySQL `vertex_pl_test`, 2026-12-28); ผลตร�
 
 | เรื่อง | หมายเหตุ |
 | --- | --- |
-| ตรวจ UI หน้า NCR show บนเบราว์เซอร์ (Light/Dark × 1440/375px) | ยังไม่ verify หลัง `ba2798c`, `bee8ac7` ตาม AGENTS.md |
+| ตรวจ UI หน้า NCR show บนเบราว์เซอร์ (Light/Dark × 1440/375px) | ยังไม่ verify หลัง `ba2798c`, `bee8ac7` |
 | NCR-UX-011 | stepper เลื่อนแนวนอนบนมือถือ (8 × 102px) |
 | `signoff_stage` ดิบใน Sign-off Trace | แปลงเป็นไทยใน `config/ncr.php` (planning/06 ข้อ 2.4); ตาราง `ncr_form_signoffs` ว่าง ไม่มีโค้ดเขียน |
 | Playwright | TC09/resume/read-only อ้าง NCR id ตายตัว; ช้าเพราะ login ซ้ำและติดโควต้า Dev Login 10/นาที → เก็บ session ใช้ซ้ำ |
