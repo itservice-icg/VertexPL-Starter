@@ -3,7 +3,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="text-sm font-medium text-indigo-600">จัดการระบบ</p>
-                <h1 class="mt-1 text-2xl font-bold text-slate-900">System Settings</h1>
+                <h1 class="mt-1 text-2xl font-bold text-slate-900">ตั้งค่าระบบ</h1>
                 <p class="mt-1 text-sm text-slate-500">จัดการค่ากลางที่โมดูลต่าง ๆ ใช้ร่วมกัน</p>
             </div>
             <a href="{{ route('settings.create') }}" class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">เพิ่มการตั้งค่า</a>
@@ -40,32 +40,33 @@
                     <table class="ncr-data-table min-w-full divide-y divide-slate-200">
                         <thead class="bg-slate-50">
                             <tr>
-                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">การตั้งค่า</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">กลุ่ม/ชนิด</th>
-                                <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">ค่า</th>
-                                <th class="px-5 py-3 text-right text-xs font-semibold uppercase text-slate-500">จัดการ</th>
+                                <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase text-slate-500 sm:px-5">การตั้งค่า</th>
+                                <th scope="col" class="hidden px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500 md:table-cell">กลุ่ม/ชนิด</th>
+                                <th scope="col" class="px-3 py-3 text-left text-xs font-semibold uppercase text-slate-500 sm:px-5">ค่า</th>
+                                <th scope="col" class="px-3 py-3 text-right text-xs font-semibold uppercase text-slate-500 sm:px-5">จัดการ</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @foreach ($settings as $setting)
                                 <tr class="ncr-table-row">
-                                    <td class="px-5 py-4">
+                                    <td class="px-3 py-4 sm:px-5">
                                         <p class="text-sm font-semibold text-slate-900">{{ $setting->label }}</p>
-                                        <code class="text-xs text-indigo-600">{{ $setting->key }}</code>
+                                        <code class="break-all text-xs text-indigo-600">{{ $setting->key }}</code>
+                                        <p class="mt-1 text-xs text-slate-500 md:hidden">{{ $setting->group }} · {{ $setting->type }}</p>
                                         @if ($setting->description)<p class="mt-1 max-w-md text-xs text-slate-500">{{ $setting->description }}</p>@endif
                                     </td>
-                                    <td class="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                                    <td class="hidden whitespace-nowrap px-5 py-4 text-sm text-slate-600 md:table-cell">
                                         <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold">{{ $setting->group }}</span>
                                         <span class="ml-1 text-xs">{{ $setting->type }}</span>
                                     </td>
-                                    <td class="max-w-xs truncate px-5 py-4 text-sm text-slate-700">
+                                    <td class="max-w-[8rem] truncate px-3 py-4 text-sm text-slate-700 sm:max-w-xs sm:px-5">
                                         @if ($setting->type === 'boolean')
                                             {{ $setting->value === '1' ? 'เปิด' : 'ปิด' }}
                                         @else
                                             {{ $setting->value ?? '-' }}
                                         @endif
                                     </td>
-                                    <td class="whitespace-nowrap px-5 py-4 text-right">
+                                    <td class="whitespace-nowrap px-3 py-4 text-right sm:px-5">
                                         <div class="ncr-pdf-actions">
                                             <a href="{{ route('settings.edit', $setting) }}" aria-label="แก้ไข {{ $setting->key }}" title="แก้ไข"><i class="ph ph-pencil-simple h-4 w-4 text-base leading-none" aria-hidden="true"></i></a>
                                             <form method="POST" action="{{ route('settings.destroy', $setting) }}" data-confirm data-confirm-always data-confirm-title="ลบการตั้งค่า?" data-confirm-text="การตั้งค่า {{ $setting->key }} จะถูกลบ" data-confirm-button="ลบ">
