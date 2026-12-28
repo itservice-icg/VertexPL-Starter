@@ -4,7 +4,7 @@ setlocal
 rem Always run from the project directory, even when double-clicked elsewhere.
 cd /d "%~dp0"
 
-set "APP_HOST=0.0.0.0"
+set "APP_HOST=127.0.0.1"
 set "APP_PORT=8000"
 set "PHP_EXE=C:\xampp\php\php.exe"
 
@@ -85,12 +85,7 @@ if not exist "public\mix-manifest.json" (
 echo [READY] Login:     http://localhost:%APP_PORT%/login
 echo         Dev Login: http://localhost:%APP_PORT%/dev
 echo.
-echo [LAN] Dev Login URLs for this computer:
-for /f "delims=" %%I in ('powershell.exe -NoProfile -Command "[System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()).Where({$_.AddressFamily -eq 'InterNetwork' -and $_.IPAddressToString -ne '127.0.0.1'}).IPAddressToString"') do (
-    echo         http://%%I:%APP_PORT%/dev
-)
-echo         Use the IP on the same network as your device.
-echo         If blocked, check Windows Firewall for TCP port %APP_PORT%.
+echo         Listening on 127.0.0.1 only: other devices on the network cannot connect.
 echo         Dev Login requires APP_ENV=local or testing.
 echo         Press Ctrl+C to stop the server.
 echo.
