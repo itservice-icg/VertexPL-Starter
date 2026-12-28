@@ -55,7 +55,7 @@ php artisan db:seed --class=DatabaseSeeder
 CREATE DATABASE vertex_pl_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-ห้ามใช้ `migrate:fresh`, `db:wipe` หรือ `migrate:reset` กับ `vertex_pl` (ดู `AGENTS.md`)
+ห้ามใช้ `migrate:fresh`, `db:wipe` หรือ `migrate:reset` กับ `vertex_pl`
 
 #### สร้าง Mock users
 

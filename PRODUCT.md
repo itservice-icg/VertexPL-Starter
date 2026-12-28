@@ -38,7 +38,7 @@ VertexPL เป็นระบบจัดการ Non-Conformance Report แ�
 - ข้อมูลประวัติ หลักฐาน การอนุมัติ และผลการตรวจยืนยันต้องคงอยู่เพื่อการตรวจสอบย้อนหลัง
 - ระบบใช้งานเป็น web application ภายในองค์กรและต้องรองรับหน้าจอ Desktop, Tablet และ Mobile
 
-รายการข้างต้นเป็นข้อสรุปจาก `CONTEXT.md`, `AGENTS.md`, route definitions และ NCR views/services ปัจจุบัน
+รายการข้างต้นเป็นข้อสรุปจาก `CONTEXT.md`, route definitions และ NCR views/services ปัจจุบัน
 
 ## Capabilities and Constraints
 
@@ -64,7 +64,6 @@ VertexPL เป็นระบบจัดการ Non-Conformance Report แ�
 
 ## Evidence on Hand
 
-- `AGENTS.md` — development standards, NCR workflow contracts, authorization และ UI rules
 - `CONTEXT.md` — NCR terminology และ lifecycle context
 - `routes/web.php` — authenticated routes, NCR operations และ permission boundaries
 - `app/Http/Controllers/NcrReportController.php` — NCR request entry points
@@ -96,4 +95,4 @@ VertexPL เป็นระบบจัดการ Non-Conformance Report แ�
 - รองรับ responsive layout สำหรับ Desktop, Tablet และ Mobile
 - รักษา native dialog, scrollable content และ action ที่เข้าถึงได้
 
-ข้อกำหนดนี้อ้างอิงจาก UI/accessibility standards ใน `AGENTS.md` และ acceptance criteria ของงาน UI ล่าสุด
+ข้อกำหนดนี้อ้างอิงจาก UI/accessibility standards ใน `DESIGN.md` และ acceptance criteria ของงาน UI ล่าสุด
