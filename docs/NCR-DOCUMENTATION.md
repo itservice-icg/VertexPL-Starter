@@ -1762,8 +1762,8 @@ Before NCR implementation work:
    - special Disposition rules
    - unclear/ambiguous business rules
 5. Record the extracted model in:
-   - `.codex/ncr-gap-analysis.md`
-   - `.codex/ncr-flow-validation.md`
+   - [`.codex/ncr-gap-analysis.md`](#source-11)
+   - [`.codex/ncr-flow-validation.md`](#source-12)
 
 If `NCR-Online-Flow.md` is missing or unreadable:
 
@@ -1833,7 +1833,7 @@ During discovery:
 2. map current values to the canonical business statuses
 3. identify missing/extra/conflicting states
 4. decide whether a safe mapping is sufficient or schema/code changes are required
-5. record the decision in `.codex/ncr-gap-analysis.md`
+5. record the decision in [`.codex/ncr-gap-analysis.md`](#source-11)
 
 Do not rename persisted production statuses blindly.
 
@@ -2095,7 +2095,7 @@ Map these business actors to the actual Spatie roles/permissions or project auth
 
 Do not assume role names in the database are identical to the Thai labels above.
 
-Build an explicit mapping in `.codex/ncr-gap-analysis.md`.
+Build an explicit mapping in [`.codex/ncr-gap-analysis.md`](#source-11).
 
 Example structure:
 
@@ -2417,7 +2417,7 @@ Do not repeatedly rediscover completed work unless new evidence invalidates it.
 
 ---
 
-# `.codex/project-map.md`
+# [`.codex/project-map.md`](#source-14)
 
 Record:
 
@@ -2441,7 +2441,7 @@ Record:
 
 ---
 
-# `.codex/work-queue.md`
+# [`.codex/work-queue.md`](#source-09)
 
 Track:
 
@@ -2482,7 +2482,7 @@ BUILD-   build/tooling
 
 ---
 
-# `.codex/file-ownership.md`
+# [`.codex/file-ownership.md`](#source-13)
 
 Track:
 
@@ -2503,7 +2503,7 @@ RELEASED
 
 ---
 
-# `.codex/progress.md`
+# [`.codex/progress.md`](#source-10)
 
 For every completed/reworked/blocked task record:
 
@@ -3625,12 +3625,12 @@ Required first actions:
 2. Inspect the Laravel repository structure.
 3. Verify the technical stack.
 4. Locate the current NCR implementation.
-5. Build `.codex/project-map.md`.
-6. Build `.codex/ncr-gap-analysis.md`.
-7. Build `.codex/ncr-flow-validation.md`.
-8. Build/update `.codex/work-queue.md`.
-9. Initialize/update `.codex/file-ownership.md`.
-10. Initialize/update `.codex/progress.md`.
+5. Build [`.codex/project-map.md`](#source-14).
+6. Build [`.codex/ncr-gap-analysis.md`](#source-11).
+7. Build [`.codex/ncr-flow-validation.md`](#source-12).
+8. Build/update [`.codex/work-queue.md`](#source-09).
+9. Initialize/update [`.codex/file-ownership.md`](#source-13).
+10. Initialize/update [`.codex/progress.md`](#source-10).
 11. Identify shared/core files.
 12. Identify the highest-priority non-overlapping NCR tasks.
 13. Lock likely affected files.
