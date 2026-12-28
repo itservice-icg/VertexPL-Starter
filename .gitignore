@@ -1,13 +1,11 @@
 # Dependencies installed by Composer and npm; reinstall from the lockfiles.
 /node_modules/
 /vendor/
+/tests/e2e/node_modules/
 
 # Laravel Mix development marker and public storage symlink.
 /public/hot
 /public/storage
-
-# E2E browser dependencies are installed separately from the application.
-/tests/e2e/node_modules/
 
 # Local runtime configuration. Keep example templates available to Git.
 .env
@@ -29,23 +27,21 @@
 *.sqlite3
 *.db
 
-# PHPUnit writes these local result caches.
+# Test caches and machine-generated E2E result artifacts.
 /.phpunit.result.cache
 /.phpunit.cache
-
-# Playwright output and machine-generated E2E result artifacts.
 /tests/e2e/playwright-report/
 /tests/e2e/test-results/
 /tests/e2e/reports/playwright-html*/
+/tests/e2e/reports/archive-*/
 /tests/e2e/reports/*.json
+/tests/e2e/reports/*.html
+/tests/e2e/reports/*.log
 /tests/e2e/reports/AUTO-TEST-*.md
 /tests/e2e/reports/NCR-*.md
 /tests/e2e/reports/fresh-scenario-*.md
-/tests/e2e/reports/*.html
-/tests/e2e/reports/*.log
 /tests/e2e/reports/*-visual-validation-*/
 /tests/e2e/reports/dev-ui-improvement-*/
-# Screenshot, video, network capture, and trace artifacts saved at report root.
 /tests/e2e/reports/*.png
 /tests/e2e/reports/*.jpg
 /tests/e2e/reports/*.jpeg
@@ -53,100 +49,47 @@
 /tests/e2e/reports/*.webm
 /tests/e2e/reports/*.har
 /tests/e2e/reports/*.trace
-# Dated archives of earlier generated E2E runs.
-/tests/e2e/reports/archive-*/
-# Project archives and rollback copies are local backups, not source files.
+
+# Local backups, archives, scratch output and logs.
 *.zip
+*.log
 /VertexPL-old/
 /VertexPL-rollback-backup-*/
-/output/pdf/
+/output/
 /tmp/
+/screenshots/
+/.doc-archive/
+/docs/*.xlsx
 
-# Machine-specific configuration and local agent/editor state.
+# Machine-specific editor and environment configuration.
 /docker-compose.override.yml
 /Homestead.json
 /Homestead.yaml
 /.idea/
 /.vscode/
-/.agents/
-/.impeccable/
-/.serena/
-.serena.block
-# Runtime logs and operating-system metadata.
-*.log
 .DS_Store
 Thumbs.db
 Desktop.ini
 
-# Local mock-account notes may contain test-user data.
+# Local helper scripts, mock-account notes and temporary validation pages.
 /NCR_MOCK_USERS.md
-
-
-zip-project.bat
-
-# Agent instruction and prompt files are local workspace guidance.
-AGENTS
-AGENTS.*
-**/AGENTS
-**/AGENTS.*
-
-# Local maintenance helpers and temporary validation pages.
-/AGENTS.md_bak
-/AGENTS_PROMPT.TXT
 /artisan-clear-migrate.bat
 /zip-project.bat
 /public/date-format-check.html
 
-# Generated output and scratch workspace files.
-/output/
-/tmp/
-/docs/
-
-
-/node_modules
-/public/hot
-/public/storage
-/storage/*.key
-/vendor
-.env
-.env.backup
-.phpunit.result.cache
-docker-compose.override.yml
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/.idea
-/.vscode
-.codex
-*.TXT
-DESIGN.md
-/screenshots
-AGENTS.md
-
-# Local, non-project files: document archives.
-/.doc-archive/
-
-# AI agent tools: config, skills, hooks, memory and state of Claude Code, Codex,
-# Impeccable, Serena, Cursor, Gemini, Copilot, Windsurf, Cline and similar.
+# AI agent tools are a local developer environment, not project source:
+# config, skills, hooks, MCP, memory, instructions and prompt files.
 /.claude/
 /.codex/
 /.agents/
 /.impeccable/
-/.serena/
+/.serena*/
 /.cursor/
 /.gemini/
-/.windsurf/
-/.cline/
-/.clinerules
-/.roo/
-/.continue/
-/.aider*
-/.kiro/
-/.opencode/
 /.playwright-mcp/
 /.mcp.json
-/.github/copilot-instructions.md
-/GEMINI.md
-/CLAUDE.md
-CLAUDE.local.md
+AGENTS*
+CLAUDE*.md
+GEMINI.md
+*PROMPT*.TXT
+*-TASK.txt
