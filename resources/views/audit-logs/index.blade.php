@@ -153,7 +153,7 @@
                                 </time>
                             </div>
                             <p class="mt-2 break-words text-sm font-semibold text-slate-800">{{ $log->description }}</p>
-                            <p class="mt-1 break-all text-xs text-slate-500">{{ optional($log->actor)->name ?: 'ไม่ระบุผู้ดำเนินการ' }} · {{ optional($log->actor)->email ?: '-' }} · <span class="font-mono">{{ $log->ip_address ?: '-' }}</span></p>
+                            <p class="mt-1 break-words text-xs text-slate-500">{{ optional($log->actor)->name ?: 'ไม่ระบุผู้ดำเนินการ' }} · <span class="break-all">{{ optional($log->actor)->email ?: '-' }}</span> · <span class="whitespace-nowrap font-mono">{{ $log->ip_address ?: '-' }}</span></p>
                             <details class="dropdown-disclosure mt-2">
                                 <summary class="inline-flex min-h-8 cursor-pointer items-center gap-1.5 text-xs font-semibold text-indigo-600">ดูรายละเอียด<i class="ph ph-caret-down dropdown-chevron" aria-hidden="true"></i></summary>
                                 <div class="mt-3 rounded-lg bg-slate-50 p-3">
