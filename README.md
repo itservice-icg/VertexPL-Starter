@@ -174,14 +174,14 @@ php artisan db:seed --class=DepartmentUsersSeeder
 | ลำดับ | Permission | การใช้งาน | ผู้ใช้งานหลัก |
 |---:|---|---|---|
 | 1 | `ncr.view` | ดูรายการและรายละเอียด NCR ที่เกี่ยวข้องกับตนเอง | ทุกบทบาทใน NCR |
-| 2 | `ncr.create` | สร้างรายงาน NCR ฉบับร่าง | NCR Reporter |
-| 3 | `ncr.update` | แก้ไขฉบับร่างหรือ NCR ที่ถูกส่งกลับ | NCR Reporter |
-| 4 | `ncr.submit` | ส่ง NCR เข้ากระบวนการตรวจสอบ | NCR Reporter |
-| 5 | `ncr.review` | ตรวจสอบความครบถ้วนของรายงาน | NCR Initial Reviewer / QA |
-| 6 | `ncr.disposition.manage` | เสนอหรือแก้ไข Disposition และกำหนดหน่วยงานรับผิดชอบ | NCR Initial Reviewer / QA |
-| 7 | `ncr.disposition.approve` | อนุมัติหรือปฏิเสธ Disposition | Plant Manager / Deputy Managing Director (บุคคลเดียวกัน) |
-| 8 | `ncr.action.manage` | จัดทำ แก้ไข และดำเนินการ Corrective Action ตาม workflow | ผู้ใช้ที่ได้รับสิทธิ์นี้ |
-| 9 | `ncr.action.approve` | อนุมัติหรือปฏิเสธ Corrective Action | Deputy Managing Director |
+| 2 | `ncr.view.all` | ดู NCR ทุกใบ (ไม่จำกัดตามการมองเห็น) รวมคิว Initial Review | ผู้บริหาร / QA |
+| 3 | `ncr.create` | สร้างรายงาน NCR ฉบับร่าง | NCR Reporter |
+| 4 | `ncr.update` | แก้ไขฉบับร่างหรือ NCR ที่ถูกส่งกลับ | NCR Reporter |
+| 5 | `ncr.submit` | ส่ง NCR เข้ากระบวนการตรวจสอบ | NCR Reporter |
+| 6 | `ncr.review` | ตรวจสอบความครบถ้วนของรายงาน | NCR Initial Reviewer / QA |
+| 7 | `ncr.disposition.manage` | เสนอหรือแก้ไข Disposition และกำหนดหน่วยงานรับผิดชอบ | NCR Initial Reviewer / QA |
+| 8 | `ncr.disposition.approve` | อนุมัติหรือปฏิเสธ Disposition | Plant Manager / Deputy Managing Director (บุคคลเดียวกัน) |
+| 9 | `ncr.action.manage` | จัดทำ แก้ไข และดำเนินการ Corrective Action ตาม workflow; ผู้อนุมัติแผนคือหัวหน้าแผนกที่รับผิดชอบ (ไม่มี permission แยก) | หัวหน้า/สมาชิกแผนกที่รับผิดชอบ |
 | 10 | `ncr.destruction.approve` | อนุมัติหรือปฏิเสธการทำลายเฉพาะกรณี `Disposition = S/SCRAP` | Managing Director |
 | 11 | `ncr.action.verify` | ตรวจยืนยันผลการดำเนิน Corrective Action | QA / Action Verifier |
 | 12 | `ncr.qa.followup` | ติดตามผลหลังการดำเนินการ | QA |
@@ -200,11 +200,10 @@ ncr.create
 → ncr.review
 → ncr.disposition.manage
 → ncr.disposition.approve
-→ ncr.action.manage
-→ ncr.action.approve
+→ ncr.action.manage (หัวหน้าแผนกที่รับผิดชอบอนุมัติแผน)
 ```
 
-หลังรองกรรมการผู้จัดการอนุมัติ Corrective Action:
+หลังหัวหน้าแผนกที่รับผิดชอบอนุมัติ Corrective Action:
 
 - `Disposition != S/SCRAP` → ดำเนิน Corrective Action ต่อได้
 - `Disposition = S/SCRAP` → ต้องผ่าน `ncr.destruction.approve` โดยกรรมการผู้จัดการก่อน

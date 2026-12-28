@@ -1,6 +1,6 @@
 # VertexPL NCR — สถานะโครงการ (รวมศูนย์)
 
-อัปเดต: 2026-12-21 · เอกสารนี้แทน HANDOFF, SUMMARY, อ่าน, Permission Review, Scale Readiness, User Improvement Plan และ Proposal 2 ฉบับ (ลบแล้ว กู้ได้จาก git history)
+อัปเดต: 2026-12-28 · เอกสารนี้แทน HANDOFF, SUMMARY, อ่าน, Permission Review, Scale Readiness, User Improvement Plan และ Proposal 2 ฉบับ (ลบแล้ว กู้ได้จาก git history)
 
 **ลำดับการอ่าน:** กติกา workflow ปัจจุบัน → [NCR-CURRENT-FLOWCHART.md](NCR-CURRENT-FLOWCHART.md) · คำศัพท์ → `../CONTEXT.md` · แผนและความเสี่ยง → [planning/](planning/) · เอกสารเก่าเพื่อ audit เท่านั้น → [NCR-DOCUMENTATION.md](NCR-DOCUMENTATION.md)
 
@@ -15,9 +15,9 @@
 - ต้องการส่งออก Excel (ยังไม่ได้กำหนดคอลัมน์/role) — ดู planning/06
 - ข้อมูล NCR ใน `vertex_pl` เป็นข้อมูลทดสอบ ล้างได้หลัง backup
 
-## 2. สถานะระบบ (ล่าสุดที่ตรวจ 2026-12-10)
+## 2. สถานะระบบ (ล่าสุดที่ตรวจ 2026-12-28)
 
-PHPUnit 301/301 ผ่าน (MySQL `vertex_pl_test`), Playwright workflow 6/6 (TC01, TC03–TC07), smoke 1/1, `composer analyse` และ theme test ผ่าน
+PHPUnit 309/309 ผ่าน (MySQL `vertex_pl_test`, 2026-12-28); ผลตรวจด้านล่างที่เหลือคือ 2026-12-10: Playwright workflow 6/6 (TC01, TC03–TC07), smoke 1/1, `composer analyse` และ theme test ผ่าน
 
 **Workflow ปัจจุบัน** ตัด `SUBMITTED`, `PENDING_QA_CLOSURE`, `CANCELLED` และ Manager closure approval ออกแล้ว (2026-09-28): ส่ง NCR เข้า `INITIAL_REVIEW` ตรง, QA Follow-up ผล `EFFECTIVE` ปิดเป็น `CLOSED` ตรงโดยผู้ใช้ต้องมี `ncr.close` ประวัติเดิมเก็บไว้เป็น audit trail
 
@@ -38,7 +38,7 @@ PHPUnit 301/301 ผ่าน (MySQL `vertex_pl_test`), Playwright workflow 6/6 (
 | วันขึ้นใช้งานจริง, สเปก server, ผู้ดูแล backup | ยังไม่มีคำตอบ (สำคัญเพราะเก็บข้อมูลตลอดไป) |
 | หน้า "งานของฉัน" | ยังแสดง NCR ที่ผู้ใช้ *มองเห็น* และไม่ใช่ DRAFT/CLOSED (`NcrTaskController`) ไม่ได้กรองเฉพาะงานที่ต้องทำจริง — ยังไม่มีคำตัดสิน |
 | โหลดข้อมูลไม่จำกัด | `options()`/รายการอ้างอิงใช้ `get()` ทั้งหมด; `show()` โหลดผู้ใช้ active ของแผนกที่รับผิดชอบ — ไม่เร่งที่ ≤100 ผู้ใช้ แต่ควรวัดถ้าทะเบียนโต |
-| Notification | listener ทำงานใน request เดียว (ไม่ queue) — ยอมรับตาม Q5 |
+| Notification | listener ทำงานใน request เดียว (ไม่ queue) — ยอมรับตาม Q5. ตั้งแต่ 2026-12-21: แจ้งเฉพาะสมาชิกแผนกที่มีสิทธิ์ทำงานต่อ (`ncr.notification_permissions`), ไม่แจ้งผู้ทำ action, ปิด NCR แล้วทำ alert เดิมเป็นอ่านแล้ว, มี badge ใน nav |
 | Index/search | `LIKE '%term%'`, `whereDate(report_date)`, ไม่มี index `report_date` — วัดด้วย `EXPLAIN` บน MySQL จริงก่อนแก้ |
 | Refactor | `NcrWorkflowService` ~970 บรรทัด; ควรแยกเมื่อมีงานแก้ใหญ่ถัดไป (presenter ของหน้า show แยกแล้วที่ `NcrWorkspacePresenter`) |
 
