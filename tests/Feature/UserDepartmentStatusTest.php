@@ -66,7 +66,7 @@ class UserDepartmentStatusTest extends TestCase
         $this->assertSame($few, $many, 'Department queries must not grow with the number of users');
     }
 
-    public function test_dev_login_groups_show_department_status_for_all_four_cases(): void
+    public function test_dev_login_groups_show_department_status_except_closed_departments(): void
     {
         $active = Department::create(['code' => 'D-ACT', 'name_th' => 'หน่วยงานเปิด', 'is_active' => true]);
         $inactive = Department::create(['code' => 'D-INA', 'name_th' => 'หน่วยงานปิด', 'is_active' => false]);
@@ -78,17 +78,19 @@ class UserDepartmentStatusTest extends TestCase
 
         $html = $this->get('/dev')->assertOk()->getContent();
 
-        foreach ([['หน่วยงานเปิด', 'active', 'เปิด'], ['หน่วยงานปิด', 'inactive', 'ปิด'], ['ไม่มีหน่วยงาน', 'none', 'ไม่มี'], ['หน่วยงานที่ถูกลบ', 'deleted', 'ถูกลบ']] as [$name, $status, $label]) {
+        foreach ([['หน่วยงานเปิด', 'active', 'เปิด'], ['ไม่มีหน่วยงาน', 'none', 'ไม่มี'], ['หน่วยงานที่ถูกลบ', 'deleted', 'ถูกลบ']] as [$name, $status, $label]) {
             $this->assertMatchesRegularExpression(
                 '/aria-label="บัญชีทดสอบหน่วยงาน '.preg_quote($name, '/').'"[^>]*data-department-status="'.$status.'".*?<span[^>]*>\s*'.preg_quote($label, '/').'\s*<\/span>/su',
                 $html
             );
         }
+        // Accounts in a closed department are hidden from the list.
+        $this->assertStringNotContainsString('b@mock.vertexpl.local', $html);
         // The deleted department keeps its own group instead of merging into "no department".
         $this->assertSame(1, substr_count($html, 'aria-label="บัญชีทดสอบหน่วยงาน ไม่มีหน่วยงาน"'));
     }
 
-    public function test_dev_login_blocks_accounts_in_closed_department(): void
+    public function test_dev_login_hides_and_blocks_accounts_in_closed_department(): void
     {
         $open = Department::create(['code' => 'D-OPEN', 'name_th' => 'หน่วยงานเปิด', 'is_active' => true]);
         $closed = Department::create(['code' => 'D-CLOSED', 'name_th' => 'หน่วยงานปิด', 'is_active' => false]);
@@ -96,7 +98,7 @@ class UserDepartmentStatusTest extends TestCase
         $blocked = User::factory()->create(['email' => 'closed@mock.vertexpl.local', 'department_id' => $closed->id, 'is_active' => true]);
 
         $html = $this->get('/dev')->assertOk()->getContent();
-        $this->assertMatchesRegularExpression('/data-login-disabled="true"[^>]*grayscale.*?closed@mock\.vertexpl\.local.*?<button type="button" disabled/su', $html);
+        $this->assertStringNotContainsString('closed@mock.vertexpl.local', $html);
         $this->assertStringNotContainsString('name="user_id" value="'.$blocked->id.'"', $html);
         $this->assertStringContainsString('name="user_id" value="'.$allowed->id.'"', $html);
 

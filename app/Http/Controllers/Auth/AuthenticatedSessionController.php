@@ -28,7 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         $users = $this->devLoginUsers()->with(['roles', 'departmentWithTrashed', 'departmentRole'])
             ->orderBy('name')
-            ->get();
+            ->get()
+            // Accounts in a closed (inactive) department cannot log in, so they are not listed.
+            ->reject(fn (User $user) => $user->departmentStatus() === 'inactive')
+            ->values();
         // Group by department id (deleted departments included) so a deleted
         // department is not merged into "no department" or a same-named one.
         $usersByDepartment = $users
