@@ -13,6 +13,7 @@ Consolidated on 2026-09-22. The embedded source documents are preserved for audi
 - FINAL_REPORT covers historical 2026-09-16 acceptance and reports 176 tests passed then; MySQL concurrency was blocked. No tests were run during documentation cleanup.
 - Historical supervisor notes date mainly to 2026-09-17. Do not treat previous PASS/ACTIVE/BLOCKED statuses as live results.
 - Original Markdown files and pre-change README are backed up in ../.doc-archive/vertexpl-markdown-originals-20260922-105340.zip. Backup verified by SHA256 after extraction.
+- Sources 09–14 and the `.codex/...` paths cited throughout this archive come from `.codex/`, a local AI-agent working directory. It is not part of this repository (it is git-ignored), so those paths do not resolve here. The embedded copies below are the only versions kept in the repo; the originals are also in the backup archive above.
 - At the 2026-09-22 consolidation, legacy filenames/references were left intact and application code, routes, tests, DB, and business rules were not changed. The current implementation update below records later changes.
 
 ## Current workflow — verified from source on 2026-09-28
