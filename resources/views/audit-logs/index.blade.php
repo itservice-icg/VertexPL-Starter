@@ -77,7 +77,7 @@
                     </div>
                     <div>
                         <label for="date_to" class="mb-1.5 block text-sm font-semibold text-slate-700">ถึงวันที่</label>
-                    <input id="date_to" name="date_to" type="date" value="{{ old('date_to', $filters['date_to'] ?? '') }}" class="block w-full rounded-lg border-slate-300 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <input id="date_to" name="date_to" type="date" min="{{ old('date_from', $filters['date_from'] ?? '') }}" value="{{ old('date_to', $filters['date_to'] ?? '') }}" class="block w-full rounded-lg border-slate-300 py-2.5 text-sm focus:border-indigo-500 focus:ring-indigo-500">
                     @error('date_to') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
@@ -165,7 +165,7 @@
                     @endforeach
                 </div>
 
-                <div class="border-t border-slate-200 px-4 py-3">{{ $logs->links() }}</div>
+                <div class="border-t border-slate-200 px-4 py-3">{{ $logs->links('pagination.thai') }}</div>
             @else
                 <div class="px-6 py-16 text-center">
                     <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">

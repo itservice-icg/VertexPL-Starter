@@ -16,6 +16,10 @@ class AuditLogController extends Controller
             'action' => ['nullable', 'string', 'max:100'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
+        ], [
+            'date_from.date' => 'วันที่เริ่มต้นไม่ถูกต้อง',
+            'date_to.date' => 'วันที่สิ้นสุดไม่ถูกต้อง',
+            'date_to.after_or_equal' => 'วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น กรุณาเลือกวันที่ใหม่',
         ]);
 
         $logs = AuditLog::query()
