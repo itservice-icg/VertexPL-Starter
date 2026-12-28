@@ -53,7 +53,8 @@
 /tests/e2e/reports/*.webm
 /tests/e2e/reports/*.har
 /tests/e2e/reports/*.trace
-tests/
+# Dated archives of earlier generated E2E runs.
+/tests/e2e/reports/archive-*/
 # Project archives and rollback copies are local backups, not source files.
 *.zip
 /VertexPL-old/
@@ -122,3 +123,29 @@ yarn-error.log
 DESIGN.md
 /screenshots
 AGENTS.md
+
+# Local, non-project files: document archives.
+/.doc-archive/
+
+# AI agent tools: config, skills, hooks, memory and state of Claude Code, Codex,
+# Impeccable, Serena, Cursor, Gemini, Copilot, Windsurf, Cline and similar.
+/.claude/
+/.codex/
+/.agents/
+/.impeccable/
+/.serena/
+/.cursor/
+/.gemini/
+/.windsurf/
+/.cline/
+/.clinerules
+/.roo/
+/.continue/
+/.aider*
+/.kiro/
+/.opencode/
+/.playwright-mcp/
+/.mcp.json
+/.github/copilot-instructions.md
+/GEMINI.md
+CLAUDE.local.md
